@@ -2378,3 +2378,16 @@ Object.assign(I18N.es, {
 "19p51st": "<p class=\"small muted\">Si tienes problemas de equilibrio, de rodillas o de espalda, haz la prueba solo con alguien a tu lado, o no la hagas. El dolor, el mareo o la falta de aire son una señal para parar y consultar a un médico o fisioterapeuta.</p>",
 "pmjpvb": "<b>Autoevaluación de la fuerza de las piernas (no incluida en el modelo):</b> Cooper R. et al. Objectively measured physical capability levels and mortality: systematic review and meta-analysis. <i>BMJ</i> 2010;341:c4467. <span class=\"hrnote\">Levantarse de la silla, más lentos frente a más rápidos: 1,96 (1,56–2,46), en estudios con una edad media superior a 70 años. No se usa en el cálculo</span>"
 });
+
+Object.assign(I18N.es, {
+"6q07pm": "Meditación y mindfulness: qué se sabe y qué no",
+"7hxs2w": "En una revisión de 47 ensayos controlados (Goyal, JAMA Intern Med 2014), los programas de mindfulness mejoraron de forma moderada la ansiedad, la depresión y el dolor. No se encontró un efecto claro sobre el sueño, el estado de ánimo positivo ni el peso, y no se vio que los programas fueran mejores que otros tratamientos activos, como la medicación, el ejercicio o las terapias conductuales.",
+"6iibft": "En cuanto al corazón, la Asociación Americana del Corazón concluyó en 2017 que los estudios sugieren un posible beneficio, pero que su calidad y cantidad son modestas, y que la meditación puede considerarse como complemento del tratamiento. En la presión arterial, el efecto descrito es pequeño, y la evidencia a favor del ejercicio aeróbico es mucho más sólida.",
+"28hs7f": "No hay buena evidencia sobre la esperanza de vida. Dos estudios pequeños sobre la Meditación Trascendental, cada uno con unos 200 participantes, informaron de menos muertes, pero ambos los realizaron investigadores de una universidad fundada por el creador del método. Conviene esperar a estudios grandes e independientes.",
+"1dptqke": "La meditación alarga la vida",
+"1u1qsxg": "No hay buena evidencia de ello. Hay evidencia moderada de que ayuda con la ansiedad, la depresión y el dolor, lo que es un buen motivo para probarla, como complemento y no en lugar de un tratamiento.",
+"1dgtrde": "Goyal 2014: programas de meditación y estrés psicológico (JAMA Intern Med)",
+"2migkq": "Asociación Americana del Corazón 2017: meditación y riesgo cardiovascular",
+"m3hd1a": "Asociación Americana del Corazón 2013: enfoques alternativos para bajar la presión arterial",
+"1l9qdo8": "Schneider 2012: Meditación Trascendental en pacientes cardíacos"
+});

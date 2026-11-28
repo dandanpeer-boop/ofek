@@ -2380,3 +2380,16 @@ Object.assign(I18N.en, {
 "19p51st": "<p class=\"small muted\">If you have problems with balance, your knees or your back, do the test only with someone next to you, or do not do it at all. Pain, dizziness or shortness of breath are a sign to stop and consult a doctor or physiotherapist.</p>",
 "pmjpvb": "<b>Leg strength self-check (not in the model):</b> Cooper R. et al. Objectively measured physical capability levels and mortality: systematic review and meta-analysis. <i>BMJ</i> 2010;341:c4467. <span class=\"hrnote\">Chair rising, slowest vs fastest: 1.96 (1.56–2.46), in studies with a mean age over 70. Not used in the calculation</span>"
 });
+
+Object.assign(I18N.en, {
+"6q07pm": "Meditation and mindfulness: what is known and what is not",
+"7hxs2w": "In a review of 47 controlled trials (Goyal, JAMA Intern Med 2014), mindfulness programmes moderately improved anxiety, depression and pain. No clear effect was found on sleep, positive mood or weight, and the programmes were not found to be better than other active treatments such as medication, exercise or behavioural therapies.",
+"6iibft": "For the heart, the American Heart Association concluded in 2017 that studies suggest a possible benefit, but their quality and quantity are modest, and that meditation may be considered as an addition to treatment. For blood pressure, the reported effect is small, and the evidence for aerobic exercise is much stronger.",
+"28hs7f": "There is no good evidence for life expectancy. Two small studies of Transcendental Meditation, each with about 200 participants, reported fewer deaths, but both were carried out by researchers from a university founded by the founder of the method. It is worth waiting for large, independent studies.",
+"1dptqke": "Meditation extends life",
+"1u1qsxg": "There is no good evidence for this. There is moderate evidence that it helps with anxiety, depression and pain, which is a good reason to try it, as an addition to treatment and not instead of it.",
+"1dgtrde": "Goyal 2014: meditation programmes and psychological stress (JAMA Intern Med)",
+"2migkq": "American Heart Association 2017: meditation and cardiovascular risk",
+"m3hd1a": "American Heart Association 2013: alternative approaches to lowering blood pressure",
+"1l9qdo8": "Schneider 2012: Transcendental Meditation in heart patients"
+});

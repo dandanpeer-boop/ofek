@@ -2378,3 +2378,16 @@ Object.assign(I18N.fr, {
 "19p51st": "<p class=\"small muted\">Si vous avez des problèmes d'équilibre, de genoux ou de dos, faites le test seulement avec quelqu'un à côté de vous, ou ne le faites pas. Une douleur, des vertiges ou un essoufflement sont un signal pour arrêter et consulter un médecin ou un kinésithérapeute.</p>",
 "pmjpvb": "<b>Auto-test de la force des jambes (non inclus dans le modèle) :</b> Cooper R. et al. Objectively measured physical capability levels and mortality: systematic review and meta-analysis. <i>BMJ</i> 2010;341:c4467. <span class=\"hrnote\">Lever de chaise, les plus lents face aux plus rapides : 1,96 (1,56–2,46), dans des études où l'âge moyen dépasse 70 ans. Non utilisé dans le calcul</span>"
 });
+
+Object.assign(I18N.fr, {
+"6q07pm": "Méditation et pleine conscience : ce que l'on sait et ce que l'on ignore",
+"7hxs2w": "Dans une revue de 47 essais contrôlés (Goyal, JAMA Intern Med 2014), les programmes de pleine conscience ont amélioré de façon modérée l'anxiété, la dépression et la douleur. Aucun effet clair n'a été trouvé sur le sommeil, l'humeur positive ou le poids, et les programmes ne se sont pas révélés meilleurs que d'autres traitements actifs, comme les médicaments, l'exercice ou les thérapies comportementales.",
+"6iibft": "Pour le cœur, l'Association américaine du cœur a conclu en 2017 que les études suggèrent un bénéfice possible, mais que leur qualité et leur nombre restent modestes, et que la méditation peut être envisagée en complément d'un traitement. Pour la tension artérielle, l'effet rapporté est faible, et les preuves en faveur de l'exercice aérobie sont bien plus solides.",
+"28hs7f": "Il n'y a pas de bonnes preuves pour l'espérance de vie. Deux petites études sur la Méditation transcendantale, chacune avec environ 200 participants, ont rapporté moins de décès, mais toutes deux ont été menées par des chercheurs d'une université fondée par le fondateur de la méthode. Mieux vaut attendre de grandes études indépendantes.",
+"1dptqke": "La méditation allonge la vie",
+"1u1qsxg": "Il n'y a pas de bonnes preuves de cela. Il existe des preuves modérées qu'elle aide contre l'anxiété, la dépression et la douleur, ce qui est une bonne raison d'essayer, en complément et non à la place d'un traitement.",
+"1dgtrde": "Goyal 2014 : programmes de méditation et stress psychologique (JAMA Intern Med)",
+"2migkq": "Association américaine du cœur 2017 : méditation et risque cardiovasculaire",
+"m3hd1a": "Association américaine du cœur 2013 : approches alternatives pour baisser la tension artérielle",
+"1l9qdo8": "Schneider 2012 : Méditation transcendantale chez des patients cardiaques"
+});
