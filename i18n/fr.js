@@ -2359,3 +2359,13 @@ Object.assign(I18N.fr, {
 "9ai8hf": "Qui est derrière le site, et combien ça coûte ?",
 "rbm5su": "Le site a été créé par un particulier. Aucune compagnie d'assurance ni entreprise de compléments alimentaires n'est derrière, et il n'y a pas de publicité. Le calculateur et les guides sont gratuits et le resteront."
 });
+
+Object.assign(I18N.fr, {
+"19xmad6": "<h3>Les 10 prochaines années</h3>",
+"1gwjpi3": "moins de 1",
+"cxjqhd": "Sur 100 personnes ayant des données comme les vôtres, environ ",
+"1peo21b": " mourront au cours des dix prochaines années. Moyenne – ",
+"1m0q6c1": " : environ ",
+"1yme8yj": " sur 100.",
+"ba781t": "C'est la partie la plus directement vérifiée : sur des données de mortalité américaines, le nombre de décès à 5 et 10 ans attendu par le modèle était proche du nombre observé, à 3 à 4 pour cent près. Cela reste une estimation pour un groupe de personnes semblables, pas pour une personne précise."
+});

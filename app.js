@@ -1289,6 +1289,17 @@
   }
 
   // "מה הלאה?": הכפתורים התחתונים היו רחוקים ונסתרים; כאן הם בולטים ליד "איך אפשר לשפר". החוברת: עברית בלבד, בדיקת ביקוש (ראו דף "בקרוב").
+  // 10 השנים הקרובות (28.11.2026, בקשת דן): סיכון לטווח קצר בתדירויות טבעיות ("מתוך 100"), מעקומת ההישרדות הקיימת. בלי שינוי בחישוב.
+  // זה הפלט שנבדק ישירות בתיקוף (תמותה ל-5 ול-10 שנים ב-NHANES וב-NHIS; research/validation/RESULTS.md).
+  function tenYearHTML(r, who) {
+    var pc = r.personal.curve, bc = r.baseline.curve;
+    if (!pc || pc.length <= 10 || !bc || bc.length <= 10) return '';
+    function per100(s) { var d = (1 - s) * 100; return d < 1 ? L('פחות מ-1') : String(Math.round(d)); }
+    return L('<h3>10 השנים הקרובות</h3>') +
+      '<p>' + L('מתוך 100 אנשים עם נתונים כמו שלך, כ-') + '<b>' + per100(pc[10]) + '</b>' + L(' ימותו בעשר השנים הקרובות. אצל ') + who + L(' בממוצע: כ-') + per100(bc[10]) + L(' מתוך 100.') + '</p>' +
+      '<p class="small muted">' + L('זה החלק שנבדק הכי ישירות: על נתוני תמותה אמריקאיים, מספר מקרי המוות ל-5 ול-10 שנים שהמודל צפה היה קרוב לנצפה, בהפרש של 3 עד 4 אחוזים. זו עדיין הערכה לקבוצה של אנשים דומים, לא לאדם מסוים.') + '</p>';
+  }
+
   function nextStepsHTML() {
     return '<h3>' + L('מה הלאה?') + '</h3><p class="small muted">' + L('אפשר לקחת את התוצאה לביקור אצל הרופא או הרופאה, או לשמור אותה.') + '</p>' +
       '<div class="nav" style="justify-content:flex-start;flex-wrap:wrap;gap:10px"><button type="button" class="primary" id="nsdoc">' + L('דוח הכנה לרופא או לרופאה') + '</button><button type="button" id="nsprint">' + L('הדפסה / שמירה כ-PDF') + '</button></div>' +
@@ -1370,6 +1381,7 @@
       '<div dir="ltr">' + rangeChart(r) + '</div>' +
       L('<div class="legend"><span><i class="band"></i>50% מהמקרים</span><span><i class="band wide"></i>80% מהמקרים</span></div>') +
       (stats ? '<div class="stats" style="margin-top:18px">' + stats + '</div>' : '') +
+      tenYearHTML(r, who) +
 
       planHTML(inp, r) +
       trainingHTML(inp) +

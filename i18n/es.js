@@ -2359,3 +2359,13 @@ Object.assign(I18N.es, {
 "9ai8hf": "¿Quién está detrás del sitio y cuánto cuesta?",
 "rbm5su": "El sitio fue creado por una persona particular. No hay detrás ninguna aseguradora ni empresa de suplementos, y no tiene anuncios. La calculadora y las guías son gratuitas y seguirán siéndolo."
 });
+
+Object.assign(I18N.es, {
+"19xmad6": "<h3>Los próximos 10 años</h3>",
+"1gwjpi3": "menos de 1",
+"cxjqhd": "De cada 100 personas con datos como los tuyos, unas ",
+"1peo21b": " morirán en los próximos diez años. Media de ",
+"1m0q6c1": ": unas ",
+"1yme8yj": " de cada 100.",
+"ba781t": "Esta es la parte que se comprobó de forma más directa: con datos de mortalidad estadounidenses, el número de muertes a 5 y 10 años que esperaba el modelo fue cercano al observado, con una diferencia del 3 al 4 por ciento. Sigue siendo una estimación para un grupo de personas parecidas, no para una persona concreta."
+});

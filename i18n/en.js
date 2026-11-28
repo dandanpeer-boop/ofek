@@ -2361,3 +2361,13 @@ Object.assign(I18N.en, {
 "9ai8hf": "Who is behind the site, and how much does it cost?",
 "rbm5su": "The site was built by a private individual. There is no insurance company or supplement company behind it, and it has no ads. The calculator and the guides are free and will stay free."
 });
+
+Object.assign(I18N.en, {
+"19xmad6": "<h3>The next 10 years</h3>",
+"1gwjpi3": "fewer than 1",
+"cxjqhd": "Out of 100 people with data like yours, about ",
+"1peo21b": " will die in the next ten years. For an average ",
+"1m0q6c1": ": about ",
+"1yme8yj": " out of 100.",
+"ba781t": "This is the part that was checked most directly: on American mortality data, the number of deaths over 5 and 10 years that the model expected was close to the number observed, within 3 to 4 percent. It is still an estimate for a group of similar people, not for a specific person."
+});
