@@ -2429,3 +2429,16 @@ Object.assign(I18N.es, {
 Object.assign(I18N.es, {
 "jdfgwq": "Qué se sabe"
 });
+
+Object.assign(I18N.es, {
+"arkhv9": "150 minutos de actividad a la semana",
+"kxvub": "5 raciones de fruta y verdura al día",
+"uojg32": "Dormir de 6 a 9 horas",
+"1ntij92": "Ejemplo de resultado",
+"kymm1p": "Ejemplo: un hombre ficticio de 50 años",
+"e2ittq": "Estimación para personas con un perfil como el suyo",
+"d1b8q": "La mitad de las personas como él viven hasta entre los 78 y los 92 años",
+"1tgs4m6": "Qué se podría sumar",
+"143zoic": "Los tres juntos: unos ",
+"ugucrw": "Datos ficticios, calculados con la propia calculadora. Es una estimación estadística, no un pronóstico ni una promesa."
+});

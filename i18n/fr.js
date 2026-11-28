@@ -2429,3 +2429,16 @@ Object.assign(I18N.fr, {
 Object.assign(I18N.fr, {
 "jdfgwq": "Ce que l'on sait"
 });
+
+Object.assign(I18N.fr, {
+"arkhv9": "150 minutes d'activité par semaine",
+"kxvub": "5 portions de fruits et légumes par jour",
+"uojg32": "6 à 9 heures de sommeil",
+"1ntij92": "Exemple de résultat",
+"kymm1p": "Exemple : un homme fictif de 50 ans",
+"e2ittq": "Estimation pour les personnes ayant un profil comme le sien",
+"d1b8q": "La moitié des personnes comme lui vivent jusqu'à un âge compris entre 78 et 92 ans",
+"1tgs4m6": "Ce qui pourrait être ajouté",
+"143zoic": "Les trois ensemble : environ ",
+"ugucrw": "Données fictives, calculées avec le calculateur lui-même. C'est une estimation statistique, ni une prévision ni une promesse."
+});

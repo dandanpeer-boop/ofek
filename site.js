@@ -51,20 +51,23 @@ var SiteRender = (function () {
   }
 
   /* כרטיס המוצר בדף הבית: עקומת הישרדות כללית (בלי מספרים) ושלוש תגיות בידול */
+  // דף הבית: כרטיס "דוגמה" של תוצאה (28.11.2026, בחירת דן). המספרים מהמודל האמיתי (model.js, v105) לאדם בדוי:
+  // גבר בן 50 בישראל, 175 ס"מ, 88 ק"ג, לא מעשן, לא פעיל, ישן פחות מ-6 שעות, מנה אחת של פירות וירקות ביום, שתייה מעטה.
+  // תוצאה 84.1 (חצי בין 78.3 ל-91.8). פעילות בינונית +1.65, 5 מנות +0.76, שינה 6-9 שעות +0.43, שלושתם יחד +2.76.
+  // אם המודל משתנה, לחשב מחדש (node, LifeModel.compute) ולעדכן כאן.
   function heroArt() {
-    return '<div class="hero-art"><div class="hero-art-svg" aria-hidden="true">' +
-    '<svg viewBox="0 0 520 300" role="presentation">' +
-    '<defs><linearGradient id="survfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>' +
-    '<path d="M30 40 C150 42 230 60 300 110 S420 220 490 250 V270 H30Z" fill="url(#survfill)"/>' +
-    '<path d="M30 40 C150 42 230 60 300 110 S420 220 490 250" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>' +
-    '<line x1="30" y1="270" x2="490" y2="270" stroke="var(--line-art)" stroke-width="2" opacity=".5"/>' +
-    '<circle cx="300" cy="110" r="8" fill="var(--sun1)" stroke="var(--accent)" stroke-width="3"/>' +
-    '</svg></div>' +
-    '<div class="hero-art-copy"><p class="hero-art-title">' + L('מה מקבלים כאן') + '</p><ul>' +
-      '<li>' + L('הערכה אישית של כמה שנים צפויות לך, כטווח ולא כמספר בודד.') + '</li>' +
-      '<li>' + L('תמונה של ההרגלים שמשפיעים על ההערכה, ומה כל אחד מהם משנה בה.') + '</li>' +
-      '<li>' + L('בחינם, בלי הרשמה, והחישוב נעשה בדפדפן שלך.') + '</li></ul>' +
-      '<p class="hero-art-note">' + L('זו הערכה סטטיסטית, לא תחזית ולא הבטחה.') + '</p></div></div>';
+    function n(x) { return (LANG === 'es' || LANG === 'fr' || LANG === 'ru') ? String(x).replace('.', ',') : String(x); }
+    var rows = [[L('פעילות של 150 דקות בשבוע'), '1.7'], [L('5 מנות פירות וירקות ביום'), '0.8'], [L('שינה של 6 עד 9 שעות'), '0.4']];
+    return '<div class="hero-art sample" aria-label="' + L('דוגמה לתוצאה') + '">' +
+      '<span class="sample-tag">' + L('דוגמה: גבר בדוי בן 50') + '</span>' +
+      '<div class="sample-big">84</div>' +
+      '<div class="sample-sub">' + L('הערכה לאנשים עם פרופיל כמו שלו') + '</div>' +
+      '<div class="sample-range" dir="ltr" aria-hidden="true"><span class="sr-lo">78</span><span class="sr-bar"><i></i><b></b></span><span class="sr-hi">92</span></div>' +
+      '<div class="sample-cap">' + L('חצי מהאנשים כמוהו חיים עד גיל שבין 78 ל-92') + '</div>' +
+      '<p class="sample-h">' + L('מה אפשר להוסיף') + '</p><ul class="sample-list">' +
+      rows.map(function (r) { return '<li><span>' + r[0] + '</span><b dir="ltr">+' + n(r[1]) + '</b></li>'; }).join('') + '</ul>' +
+      '<p class="sample-tot">' + L('שלושתם יחד: כ-') + n('2.8') + L(' שנים') + '</p>' +
+      '<p class="hero-art-note">' + L('נתונים בדויים, מחושבים במחשבון עצמו. זו הערכה סטטיסטית, לא תחזית ולא הבטחה.') + '</p></div>';
   }
 
   /* ---------- עמוד הבית ---------- */
@@ -89,6 +92,16 @@ var SiteRender = (function () {
   }
 
   function calcLabel(fresh) { return hasData() ? L('לתוצאה שלי') : fresh; }
+
+  // דף הבית: שישה מדריכים מומלצים, והשאר מאחורי כפתור (28.11.2026, החלטת דן). כל הכרטיסים נמצאים ב-HTML, בשביל מנועי חיפוש.
+  var FEATURED = ['sleep', 'nutrition', 'movement', 'habits', 'weight', 'brain'];
+  function topicsGrid() {
+    var feat = FEATURED.map(byId).filter(Boolean), rest = TOPICS.filter(function (t) { return FEATURED.indexOf(t.id) < 0; });
+    if (!rest.length) return '<div class="tgrid">' + feat.map(topicCard).join('') + '</div>';
+    return '<div class="tgrid collapsed" id="tgridAll">' + feat.map(topicCard).join('') +
+      rest.map(function (t) { return topicCard(t).replace('<a class="tcard"', '<a class="tcard more"'); }).join('') + '</div>' +
+      '<div class="alltopics"><button type="button" class="btn ghost" data-alltopics>' + icon('book') + L('כל המדריכים') + ' (' + (feat.length + rest.length) + ')</button></div>';
+  }
 
   function home() {
     var myths = [];
@@ -122,7 +135,7 @@ var SiteRender = (function () {
       '<section class="sec" id="topics"><div class="sec-head"><p class="eyebrow">' + L('המדריכים') + '</p><h2>' + L('מה משפיע על אורך החיים, ומה עושים עם זה') + '</h2>' +
         '<p class="trustline">' + L('כל מספר כאן מגיע ממחקר, עם קישור למקור.') + '</p>' +
         '<p class="muted">' + L('אין כאן דעות מהמותן. כל מספר נכתב בעברית פשוטה, ומי שרוצה יכול לפתוח את המחקר עצמו. כשהראיות חלשות או סותרות, כותבים את זה בגלוי. בכל מדריך: מה המחקר מצא, צעדים קטנים שאפשר לסמן, מיתוסים נפוצים ומקורות.') + '</p></div>' +
-        '<div class="tgrid">' + TOPICS.map(topicCard).join('') + '</div></section>' +
+        topicsGrid() + '</section>' +
 
       '<section class="sec calc-promo"><div class="promo">' +
         '<div class="promo-text"><p class="eyebrow">' + L('הכלי המרכזי') + '</p><h2>' + L('מחשבון תוחלת חיים אישי') + '</h2>' +
@@ -231,7 +244,7 @@ var SiteRender = (function () {
     if (!/^[\w-]{11}$/.test(id || '')) return '';
     return '<section class="video"><h2>' + L('הסבר קצר בווידאו') + '</h2>' +
       '<button type="button" class="video-play" data-yt="' + id + '" aria-label="' + L('הפעלת הסרטון') + '">' + icon('play') + '<span>' + L('הפעלת הסרטון') + '</span></button>' +
-      '<p class="small muted">' + L('ההפעלה טוענת את הנגן מיוטיוב. עד הלחיצה לא נשלח דבר.') + '</p></section>';
+      '<p class="small muted video-note">' + L('ההפעלה טוענת את הנגן מיוטיוב. עד הלחיצה לא נשלח דבר.') + '</p></section>';
   }
 
   /* ---------- איך זה עובד ---------- */
@@ -471,6 +484,14 @@ var SiteRender = (function () {
     f.setAttribute('allowfullscreen', '');
     f.referrerPolicy = 'strict-origin-when-cross-origin'; // יוטיוב דורש מקור (Referer), אחרת שגיאה 153
     f.className = 'video-frame';
+    var note = b.parentNode.querySelector('.video-note'); if (note) note.remove(); // אחרי ההפעלה ההסבר כבר לא רלוונטי
     b.parentNode.replaceChild(f, b);
+  });
+  // דף הבית: כפתור "כל המדריכים"
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-alltopics]');
+    if (!b) return;
+    var g = document.getElementById('tgridAll'); if (g) g.classList.remove('collapsed');
+    b.parentNode.remove();
   });
 })();

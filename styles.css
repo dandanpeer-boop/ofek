@@ -553,3 +553,25 @@ a { color: var(--accent); }
 .faq summary { cursor: pointer; font-weight: 600; padding: 16px 0; }
 .faq details[open] summary { border-bottom: 1px solid var(--line); }
 .faq details p { margin: 12px 0 16px; line-height: 1.7; }
+
+/* דף הבית: שישה מדריכים, השאר מאחורי כפתור */
+.tgrid.collapsed .tcard.more { display: none; }
+.alltopics { display: flex; justify-content: center; margin-top: 22px; }
+/* הסבר מתחת לנגן הווידאו, ממורכז ברוחב הנגן */
+.video-note { max-width: 340px; margin: 10px auto 0; text-align: center; }
+
+/* דף הבית: כרטיס דוגמה של תוצאה */
+.hero-art.sample { padding: 24px 26px; display: flex; flex-direction: column; gap: 4px; }
+.sample-tag { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 12px; }
+.sample-big { font-family: Rubik, Heebo, sans-serif; font-size: 72px; font-weight: 700; line-height: 1; margin-top: 10px; color: var(--ink); }
+.sample-sub { font-size: 15px; color: var(--muted); }
+.sample-range { display: flex; align-items: center; gap: 10px; margin: 16px 0 4px; font-size: 14px; color: var(--muted); }
+.sr-bar { position: relative; flex: 1; height: 10px; border-radius: 999px; background: var(--line); }
+.sr-bar i { position: absolute; inset: 0 12% 0 12%; border-radius: 999px; background: var(--accent); opacity: .55; }
+.sr-bar b { position: absolute; top: -4px; left: 43%; width: 18px; height: 18px; border-radius: 50%; background: var(--sun1, #ffd27a); border: 3px solid var(--accent); }
+.sample-cap { font-size: 14px; color: var(--muted); }
+.sample-h { font-weight: 700; margin: 16px 0 6px; }
+.sample-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.sample-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; background: var(--accent-soft); font-size: 15px; }
+.sample-list b { color: var(--pos, #2c7a57); font-size: 16px; }
+.sample-tot { font-size: 15px; margin: 10px 0 0; }

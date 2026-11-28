@@ -2431,3 +2431,16 @@ Object.assign(I18N.en, {
 Object.assign(I18N.en, {
 "jdfgwq": "What is known"
 });
+
+Object.assign(I18N.en, {
+"arkhv9": "150 minutes of activity a week",
+"kxvub": "5 servings of fruit and vegetables a day",
+"uojg32": "6 to 9 hours of sleep",
+"1ntij92": "Example result",
+"kymm1p": "Example: a fictional man aged 50",
+"e2ittq": "Estimate for people with a profile like his",
+"d1b8q": "Half of people like him live to between 78 and 92",
+"1tgs4m6": "What could be added",
+"143zoic": "All three together: about ",
+"ugucrw": "Fictional data, calculated with the calculator itself. This is a statistical estimate, not a forecast and not a promise."
+});
