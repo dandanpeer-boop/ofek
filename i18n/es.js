@@ -2369,3 +2369,12 @@ Object.assign(I18N.es, {
 "1yme8yj": " de cada 100.",
 "ba781t": "Esta es la parte que se comprobó de forma más directa: con datos de mortalidad estadounidenses, el número de muertes a 5 y 10 años que esperaba el modelo fue cercano al observado, con una diferencia del 3 al 4 por ciento. Sigue siendo una estimación para un grupo de personas parecidas, no para una persona concreta."
 });
+
+Object.assign(I18N.es, {
+"vy1z05": "Autoevaluación: fuerza de las piernas en medio minuto",
+"1kj3dng": "<p class=\"small\"><b>Cómo hacerla:</b> una silla firme sin reposabrazos, apoyada contra la pared. Siéntate en el centro del asiento, con los pies apoyados en el suelo y los brazos cruzados sobre el pecho. Ponte de pie del todo y vuelve a sentarte, una y otra vez, tantas veces como puedas en 30 segundos, y cuenta.</p>",
+"10hyrtq": "<p class=\"small\"><b>Qué significa:</b> la prueba mide la fuerza y la función de las piernas. En los estudios, quienes se levantaban más despacio tenían un mayor riesgo de muerte, sobre todo a partir de los 70 años. A edades más jóvenes hay menos investigación. Es una asociación, no una prueba, y el resultado no se incluye en el cálculo.</p>",
+"lglezc": "<p class=\"small\"><b>Qué hacer con el número:</b> anótalo y repite la prueba cada pocos meses, con la misma silla. Tu propia tendencia importa más que un solo número. El entrenamiento de fuerza, como levantarse y sentarse en una silla, mejora la fuerza de las piernas.</p>",
+"19p51st": "<p class=\"small muted\">Si tienes problemas de equilibrio, de rodillas o de espalda, haz la prueba solo con alguien a tu lado, o no la hagas. El dolor, el mareo o la falta de aire son una señal para parar y consultar a un médico o fisioterapeuta.</p>",
+"pmjpvb": "<b>Autoevaluación de la fuerza de las piernas (no incluida en el modelo):</b> Cooper R. et al. Objectively measured physical capability levels and mortality: systematic review and meta-analysis. <i>BMJ</i> 2010;341:c4467. <span class=\"hrnote\">Levantarse de la silla, más lentos frente a más rápidos: 1,96 (1,56–2,46), en estudios con una edad media superior a 70 años. No se usa en el cálculo</span>"
+});

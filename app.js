@@ -947,9 +947,23 @@
         exFig('sit', L('קימה וישיבה מכיסא')) + exFig('wall', L('שכיבות סמיכה על קיר')) + exFig('bridge', L('גשר עכוז')) + exFig('row', L('חתירה עם גומיית התנגדות')) +
         (old ? exFig('leg', L('עמידה על רגל אחת ליד משענת')) + exFig('heel', L('הליכה עקב-אגודל')) : '') +
         '</div>' + L('<p class="small muted">איורים סכמטיים, לא הדרכה לביצוע. אם משהו לא ברור או כואב, שווה לשאול מאמן או מאמנת או פיזיותרפיסט או פיזיותרפיסטית.</p>') + '</details>' +
+      chairTestHTML(a) +
       (chronic ? L('<p class="small">יש לך מצב כרוני (סוכרת או לחץ דם), ולכן כדאי לשאול את הרופא או הרופאה איזו עצימות מתאימה לך לפני שמגבירים.</p>') : '') +
       L('<p class="small muted">כאב בחזה, סחרחורת או קוצר נשימה חריג באמצע מאמץ הם סימן לעצור ולפנות לרופא או לרופאה. זה מידע כללי ולא ייעוץ רפואי.</p>') +
       '<a class="small" href="' + SiteURL('topic', 'movement') + '">' + L('למדריך: תנועה וכושר') + arrow + '</a></div>';
+  }
+
+  // בדיקה עצמית של כוח הרגליים (28.11.2026, החלטת דן): מבחן קימה מכיסא ל-30 שניות. לא נכנס לחישוב.
+  // מקורות: Cooper, BMJ 2010 (מטא-אנליזה; קימה איטית מול מהירה HR 1.96, בעיקר בגיל 70+), Tromsø, BMC Med 2023 (גילאי 40-84).
+  // בכוונה בלי נורמות או ספים: לא אומתו מול מקור (research/physical-function-2026-11-28.md).
+  function chairTestHTML(age) {
+    if (!(age >= 40)) return '';
+    return '<details class="exfigs"><summary>' + L('בדיקה עצמית: כוח הרגליים בחצי דקה') + '</summary>' +
+      L('<p class="small"><b>איך עושים:</b> כיסא יציב בלי ידיות, צמוד לקיר. יושבים באמצע הכיסא, כפות הרגליים על הרצפה והידיים משוכלות על החזה. קמים לעמידה מלאה ומתיישבים, שוב ושוב, כמה שיותר פעמים ב-30 שניות, וסופרים.</p>') +
+      L('<p class="small"><b>מה זה אומר:</b> הבדיקה מודדת כוח ותפקוד של הרגליים. במחקרים, מי שקם לאט יותר היה בסיכון תמותה גבוה יותר, בעיקר בגיל 70 ומעלה. בגילים צעירים יותר יש פחות מחקר. זה קשר ולא הוכחה, והתוצאה לא נכנסת לחישוב כאן.</p>') +
+      L('<p class="small"><b>מה עושים עם המספר:</b> רושמים וחוזרים על הבדיקה כל כמה חודשים, באותו כיסא. המגמה אצלך חשובה יותר ממספר אחד. אימוני כוח, כמו קימה וישיבה מכיסא, משפרים את כוח הרגליים.</p>') +
+      L('<p class="small muted">אם יש בעיה בשיווי המשקל, בברכיים או בגב, עושים את הבדיקה רק עם מישהו לידך, או לא עושים אותה בכלל. כאב, סחרחורת או קוצר נשימה הם סימן לעצור ולהתייעץ עם רופא או רופאה או פיזיותרפיסט או פיזיותרפיסטית.</p>') +
+      '</details>';
   }
 
   // בדיקות ששווה לשאול עליהן את הרופא/ה: רק מה שחסר ומתאים לגיל ולמה שהוזן, לפי ההנחיות המקובלות
@@ -1462,7 +1476,8 @@
     L('<b>שנים בריאות (לא נכלל במודל):</b> Li Y. et al. Healthy lifestyle and life expectancy free of cancer, cardiovascular disease, and type 2 diabetes: prospective cohort study. <i>BMJ</i> 2020;368:l6669. <span class="hrnote">בגיל 50, ארבעה או חמישה הרגלים בריאים: 31.1 שנים ללא מחלה בגברים (לעומת 23.5 ללא הרגלים), 34.4 בנשים (לעומת 23.7). לא משמש בחישוב</span>'),
     L('<b>שנים בריאות (לא נכלל במודל):</b> Stenholm S. et al. Smoking, physical inactivity and obesity as predictors of healthy and disease-free life expectancy between ages 50 and 75: a multicohort study. <i>Int J Epidemiol</i> 2016;45:1260–70. <span class="hrnote">ללא גורמי סיכון מול שניים ומעלה: כ-7.6 (גברים) ו-7.2 (נשים) שנים נוספות בבריאות טובה, ו-5.7 ו-5.2 שנים ללא מחלה כרונית, בין הגילים 50 ל-75. לא משמש בחישוב</span>'),
     L('<b>שנים בריאות (לא נכלל במודל):</b> Nyberg S.T. et al. Association of Healthy Lifestyle With Years Lived Without Major Chronic Diseases. <i>JAMA Intern Med</i> 2020;180:760–8. <span class="hrnote">ציון אורח חיים הטוב ביותר מול הגרוע ביותר: 9.9 שנים נוספות ללא מחלה כרונית בגברים ו-9.4 בנשים, בין הגילים 40 ל-75 (לפי התקציר). לא משמש בחישוב</span>'),
-    L('<b>בדיקת סבירות לשילוב הגורמים:</b> Li Y. et al. Impact of Healthy Lifestyle Factors on Life Expectancies in the US Population. <i>Circulation</i> 2018;138:345–55.')
+    L('<b>בדיקת סבירות לשילוב הגורמים:</b> Li Y. et al. Impact of Healthy Lifestyle Factors on Life Expectancies in the US Population. <i>Circulation</i> 2018;138:345–55.'),
+    L('<b>בדיקה עצמית של כוח הרגליים (לא נכלל במודל):</b> Cooper R. et al. Objectively measured physical capability levels and mortality: systematic review and meta-analysis. <i>BMJ</i> 2010;341:c4467. <span class="hrnote">קימה מכיסא, האיטיים מול המהירים: 1.96 (1.56–2.46), במחקרים שבהם הגיל הממוצע מעל 70. לא בשימוש בחישוב</span>')
   ];
 
   function renderGuide() {

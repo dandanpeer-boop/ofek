@@ -2371,3 +2371,12 @@ Object.assign(I18N.en, {
 "1yme8yj": " out of 100.",
 "ba781t": "This is the part that was checked most directly: on American mortality data, the number of deaths over 5 and 10 years that the model expected was close to the number observed, within 3 to 4 percent. It is still an estimate for a group of similar people, not for a specific person."
 });
+
+Object.assign(I18N.en, {
+"vy1z05": "Self-check: leg strength in half a minute",
+"1kj3dng": "<p class=\"small\"><b>How to do it:</b> a sturdy chair without armrests, against a wall. Sit in the middle of the seat, feet flat on the floor and arms crossed over your chest. Stand up fully and sit back down, again and again, as many times as you can in 30 seconds, and count.</p>",
+"10hyrtq": "<p class=\"small\"><b>What it means:</b> the test measures leg strength and function. In studies, people who rose more slowly had a higher risk of death, mainly at age 70 and over. There is less research at younger ages. It is an association, not proof, and the result is not included in the calculation here.</p>",
+"lglezc": "<p class=\"small\"><b>What to do with the number:</b> write it down and repeat the test every few months, with the same chair. Your own trend matters more than a single number. Strength training, such as standing up from and sitting down on a chair, improves leg strength.</p>",
+"19p51st": "<p class=\"small muted\">If you have problems with balance, your knees or your back, do the test only with someone next to you, or do not do it at all. Pain, dizziness or shortness of breath are a sign to stop and consult a doctor or physiotherapist.</p>",
+"pmjpvb": "<b>Leg strength self-check (not in the model):</b> Cooper R. et al. Objectively measured physical capability levels and mortality: systematic review and meta-analysis. <i>BMJ</i> 2010;341:c4467. <span class=\"hrnote\">Chair rising, slowest vs fastest: 1.96 (1.56–2.46), in studies with a mean age over 70. Not used in the calculation</span>"
+});

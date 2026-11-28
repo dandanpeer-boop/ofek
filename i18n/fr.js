@@ -2369,3 +2369,12 @@ Object.assign(I18N.fr, {
 "1yme8yj": " sur 100.",
 "ba781t": "C'est la partie la plus directement vérifiée : sur des données de mortalité américaines, le nombre de décès à 5 et 10 ans attendu par le modèle était proche du nombre observé, à 3 à 4 pour cent près. Cela reste une estimation pour un groupe de personnes semblables, pas pour une personne précise."
 });
+
+Object.assign(I18N.fr, {
+"vy1z05": "Auto-test : la force des jambes en une demi-minute",
+"1kj3dng": "<p class=\"small\"><b>Comment faire :</b> une chaise stable sans accoudoirs, contre un mur. Asseyez-vous au milieu du siège, les pieds à plat au sol et les bras croisés sur la poitrine. Levez-vous complètement puis rasseyez-vous, encore et encore, autant de fois que possible en 30 secondes, et comptez.</p>",
+"10hyrtq": "<p class=\"small\"><b>Ce que cela signifie :</b> le test mesure la force et la fonction des jambes. Dans les études, les personnes qui se levaient plus lentement avaient un risque de décès plus élevé, surtout à partir de 70 ans. Il y a moins de recherches aux âges plus jeunes. C'est une association, pas une preuve, et le résultat n'est pas pris en compte dans le calcul.</p>",
+"lglezc": "<p class=\"small\"><b>Que faire du chiffre :</b> notez-le et refaites le test tous les quelques mois, avec la même chaise. Votre propre évolution compte plus qu'un chiffre isolé. Le renforcement musculaire, comme se lever d'une chaise et s'y rasseoir, améliore la force des jambes.</p>",
+"19p51st": "<p class=\"small muted\">Si vous avez des problèmes d'équilibre, de genoux ou de dos, faites le test seulement avec quelqu'un à côté de vous, ou ne le faites pas. Une douleur, des vertiges ou un essoufflement sont un signal pour arrêter et consulter un médecin ou un kinésithérapeute.</p>",
+"pmjpvb": "<b>Auto-test de la force des jambes (non inclus dans le modèle) :</b> Cooper R. et al. Objectively measured physical capability levels and mortality: systematic review and meta-analysis. <i>BMJ</i> 2010;341:c4467. <span class=\"hrnote\">Lever de chaise, les plus lents face aux plus rapides : 1,96 (1,56–2,46), dans des études où l'âge moyen dépasse 70 ans. Non utilisé dans le calcul</span>"
+});
