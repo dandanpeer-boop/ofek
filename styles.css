@@ -566,3 +566,14 @@ a { color: var(--accent); }
 .hero-steps { list-style: none; margin: 0; padding: 18px 22px 22px; display: grid; gap: 12px; }
 .hero-steps li { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; }
 .hero-steps i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; background: var(--accent); color: var(--accent-ink); }
+
+/* וידאו: תמונת תצוגה שמורה באתר, כפתור הפעלה עגול, תיבה קטנה יותר */
+.video-play, .video-frame { max-width: 300px; }
+.video-play { position: relative; overflow: hidden; padding: 0; border: 0; background: #f3ede2; }
+.video-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 45%); }
+.vp-btn { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 20px rgba(0,0,0,.3); transition: transform .15s; }
+.vp-btn .ic { width: 34px; height: 34px; margin-inline-start: 4px; }
+.video-play:hover .vp-btn { transform: scale(1.08); }
+.vp-label { position: absolute; z-index: 1; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.video-note { max-width: 300px; }

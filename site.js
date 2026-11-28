@@ -226,13 +226,16 @@ var SiteRender = (function () {
   }
 
   /* ---------- וידאו (נטען רק בלחיצה, בלי בקשה ליוטיוב לפני כן) ---------- */
+  // תמונת התצוגה של כל סרטון שמורה באתר (img/video-he.webp, img/video-en.webp, חיתוך של התמונה הממוזערת של יוטיוב), כדי שלא תישלח בקשה ליוטיוב לפני הלחיצה.
   // מזהי YouTube (11 תווים). עברית = he; en משמש אנגלית, ספרדית וצרפתית. ריק = הבלוק לא מוצג בשפות האלה.
   var VIDEOS = { he: 'WJw5Fs7ixhk', en: 'Bm5xFWMFuFE' };
   function videoHTML() {
     var id = LANG === 'he' ? VIDEOS.he : VIDEOS.en; // לא מציגים סרטון בשפה אחרת מהעמוד
     if (!/^[\w-]{11}$/.test(id || '')) return '';
     return '<section class="video"><h2>' + L('הסבר קצר בווידאו') + '</h2>' +
-      '<button type="button" class="video-play" data-yt="' + id + '" aria-label="' + L('הפעלת הסרטון') + '">' + icon('play') + '<span>' + L('הפעלת הסרטון') + '</span></button>' +
+      '<button type="button" class="video-play" data-yt="' + id + '" aria-label="' + L('הפעלת הסרטון') + '">' +
+        '<img src="/img/video-' + (LANG === 'he' ? 'he' : 'en') + '.webp" width="404" height="720" alt="" loading="lazy">' +
+        '<span class="vp-btn">' + icon('play') + '</span><span class="vp-label">' + L('הפעלת הסרטון') + '</span></button>' +
       '<p class="small muted video-note">' + L('ההפעלה טוענת את הנגן מיוטיוב. עד הלחיצה לא נשלח דבר.') + '</p></section>';
   }
 
