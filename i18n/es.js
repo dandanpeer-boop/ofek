@@ -2442,3 +2442,10 @@ Object.assign(I18N.es, {
 "143zoic": "Los tres juntos: unos ",
 "ugucrw": "Datos ficticios, calculados con la propia calculadora. Es una estimación estadística, no un pronóstico ni una promesa."
 });
+
+Object.assign(I18N.es, {
+"1pfxd6o": "Responde unas pocas preguntas, en un minuto",
+"155foxf": "Recibe una estimación personal, como un rango de años",
+"1jk73qm": "Descubre qué puedes mejorar, y cuántos años",
+"prgyj1": "Ilustración: una persona sentada en una colina mirando el amanecer en el horizonte"
+});

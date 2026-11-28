@@ -2442,3 +2442,10 @@ Object.assign(I18N.fr, {
 "143zoic": "Les trois ensemble : environ ",
 "ugucrw": "Données fictives, calculées avec le calculateur lui-même. C'est une estimation statistique, ni une prévision ni une promesse."
 });
+
+Object.assign(I18N.fr, {
+"1pfxd6o": "Répondez à quelques questions, environ une minute",
+"155foxf": "Recevez une estimation personnelle, sous forme de fourchette d'années",
+"1jk73qm": "Voyez ce que vous pouvez améliorer, et de combien d'années",
+"prgyj1": "Illustration : une personne assise sur une colline regardant le lever du soleil à l'horizon"
+});

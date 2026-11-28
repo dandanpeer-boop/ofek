@@ -2444,3 +2444,10 @@ Object.assign(I18N.en, {
 "143zoic": "All three together: about ",
 "ugucrw": "Fictional data, calculated with the calculator itself. This is a statistical estimate, not a forecast and not a promise."
 });
+
+Object.assign(I18N.en, {
+"1pfxd6o": "Answer a few questions, about a minute",
+"155foxf": "Get a personal estimate, as a range of years",
+"1jk73qm": "See what you can improve, and by how many years",
+"prgyj1": "Illustration: a person sitting on a hill, watching the sunrise on the horizon"
+});

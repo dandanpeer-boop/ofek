@@ -560,18 +560,9 @@ a { color: var(--accent); }
 /* הסבר מתחת לנגן הווידאו, ממורכז ברוחב הנגן */
 .video-note { max-width: 340px; margin: 10px auto 0; text-align: center; }
 
-/* דף הבית: כרטיס דוגמה של תוצאה */
-.hero-art.sample { padding: 24px 26px; display: flex; flex-direction: column; gap: 4px; }
-.sample-tag { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 12px; }
-.sample-big { font-family: Rubik, Heebo, sans-serif; font-size: 72px; font-weight: 700; line-height: 1; margin-top: 10px; color: var(--ink); }
-.sample-sub { font-size: 15px; color: var(--muted); }
-.sample-range { display: flex; align-items: center; gap: 10px; margin: 16px 0 4px; font-size: 14px; color: var(--muted); }
-.sr-bar { position: relative; flex: 1; height: 10px; border-radius: 999px; background: var(--line); }
-.sr-bar i { position: absolute; inset: 0 12% 0 12%; border-radius: 999px; background: var(--accent); opacity: .55; }
-.sr-bar b { position: absolute; top: -4px; left: 43%; width: 18px; height: 18px; border-radius: 50%; background: var(--sun1, #ffd27a); border: 3px solid var(--accent); }
-.sample-cap { font-size: 14px; color: var(--muted); }
-.sample-h { font-weight: 700; margin: 16px 0 6px; }
-.sample-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.sample-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; background: var(--accent-soft); font-size: 15px; }
-.sample-list b { color: var(--pos, #2c7a57); font-size: 16px; }
-.sample-tot { font-size: 15px; margin: 10px 0 0; }
+/* דף הבית: איור ושלושה צעדים */
+.hero-art.pic { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.hero-art.pic img { display: block; width: 100%; height: auto; background: #f6efe2; }
+.hero-steps { list-style: none; margin: 0; padding: 18px 22px 22px; display: grid; gap: 12px; }
+.hero-steps li { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; }
+.hero-steps i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; background: var(--accent); color: var(--accent-ink); }

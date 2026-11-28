@@ -51,23 +51,12 @@ var SiteRender = (function () {
   }
 
   /* כרטיס המוצר בדף הבית: עקומת הישרדות כללית (בלי מספרים) ושלוש תגיות בידול */
-  // דף הבית: כרטיס "דוגמה" של תוצאה (28.11.2026, בחירת דן). המספרים מהמודל האמיתי (model.js, v105) לאדם בדוי:
-  // גבר בן 50 בישראל, 175 ס"מ, 88 ק"ג, לא מעשן, לא פעיל, ישן פחות מ-6 שעות, מנה אחת של פירות וירקות ביום, שתייה מעטה.
-  // תוצאה 84.1 (חצי בין 78.3 ל-91.8). פעילות בינונית +1.65, 5 מנות +0.76, שינה 6-9 שעות +0.43, שלושתם יחד +2.76.
-  // אם המודל משתנה, לחשב מחדש (node, LifeModel.compute) ולעדכן כאן.
+  // דף הבית: איור + שלושה צעדים פשוטים (28.11.2026, בחירת דן: "להאכיל בכפית"). האיור נוצר בג'מיני על ידי דן (img/hero-horizon*.webp).
   function heroArt() {
-    function n(x) { return (LANG === 'es' || LANG === 'fr' || LANG === 'ru') ? String(x).replace('.', ',') : String(x); }
-    var rows = [[L('פעילות של 150 דקות בשבוע'), '1.7'], [L('5 מנות פירות וירקות ביום'), '0.8'], [L('שינה של 6 עד 9 שעות'), '0.4']];
-    return '<div class="hero-art sample" aria-label="' + L('דוגמה לתוצאה') + '">' +
-      '<span class="sample-tag">' + L('דוגמה: גבר בדוי בן 50') + '</span>' +
-      '<div class="sample-big">84</div>' +
-      '<div class="sample-sub">' + L('הערכה לאנשים עם פרופיל כמו שלו') + '</div>' +
-      '<div class="sample-range" dir="ltr" aria-hidden="true"><span class="sr-lo">78</span><span class="sr-bar"><i></i><b></b></span><span class="sr-hi">92</span></div>' +
-      '<div class="sample-cap">' + L('חצי מהאנשים כמוהו חיים עד גיל שבין 78 ל-92') + '</div>' +
-      '<p class="sample-h">' + L('מה אפשר להוסיף') + '</p><ul class="sample-list">' +
-      rows.map(function (r) { return '<li><span>' + r[0] + '</span><b dir="ltr">+' + n(r[1]) + '</b></li>'; }).join('') + '</ul>' +
-      '<p class="sample-tot">' + L('שלושתם יחד: כ-') + n('2.8') + L(' שנים') + '</p>' +
-      '<p class="hero-art-note">' + L('נתונים בדויים, מחושבים במחשבון עצמו. זו הערכה סטטיסטית, לא תחזית ולא הבטחה.') + '</p></div>';
+    var steps = [L('עונים על כמה שאלות, בערך דקה'), L('מקבלים הערכה אישית, כטווח של שנים'), L('רואים מה אפשר לשפר, ובכמה שנים')];
+    return '<div class="hero-art pic">' +
+      '<img src="/img/hero-horizon.webp" srcset="/img/hero-horizon-720.webp 720w, /img/hero-horizon.webp 1200w" sizes="(max-width: 900px) 92vw, 480px" width="1200" height="896" alt="' + L('איור: אדם יושב על גבעה ומביט בזריחה באופק') + '" fetchpriority="high">' +
+      '<ol class="hero-steps">' + steps.map(function (t, i) { return '<li><i>' + (i + 1) + '</i><span>' + t + '</span></li>'; }).join('') + '</ol></div>';
   }
 
   /* ---------- עמוד הבית ---------- */
