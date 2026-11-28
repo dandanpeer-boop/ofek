@@ -2391,3 +2391,41 @@ Object.assign(I18N.es, {
 "m3hd1a": "Asociación Americana del Corazón 2013: enfoques alternativos para bajar la presión arterial",
 "1l9qdo8": "Schneider 2012: Meditación Trascendental en pacientes cardíacos"
 });
+
+Object.assign(I18N.es, {
+"og60nv": "La mayoría de los hábitos de aquí, como la presión arterial, el tabaco, la actividad y la soledad, también se relacionan con el riesgo de deterioro cognitivo.",
+"5k4uqu": "A la guía: salud cerebral",
+"19rv1b8": "Salud cerebral",
+"wr3l1q": "Deterioro cognitivo y demencia: qué se puede hacer para reducir el riesgo",
+"1o1erd0": "Qué dice la investigación sobre cómo reducir el riesgo de deterioro cognitivo y demencia.",
+"14psukk": "En 2024, la Comisión Lancet enumeró catorce factores de riesgo de demencia modificables, entre ellos la presión arterial, la pérdida de audición, el tabaco, la inactividad física y el aislamiento social.",
+"1uujul9": "La demencia no es una consecuencia inevitable de la edad. Parte del riesgo está ligada a factores en los que se puede influir, y la mayoría son los mismos que afectan al corazón y a la esperanza de vida.",
+"2buyx4": "factores",
+"8wc7qy": "factores de riesgo de demencia modificables, según la Comisión Lancet 2024",
+"razith": "en el ensayo FINGER: un programa combinado de dos años mejoró ligeramente la función cognitiva",
+"1ebx12v": "La Comisión Lancet, que resume la investigación en este campo, enumera estos factores de riesgo: menos educación, pérdida de audición, hipertensión, tabaco, obesidad, depresión, inactividad física, diabetes, consumo excesivo de alcohol, lesiones en la cabeza, contaminación del aire y aislamiento social. El informe de 2024 añadió la pérdida de visión no tratada y el LDL alto.",
+"h8odto": "Según la Comisión, la evidencia de que actuar sobre estos factores reduce el riesgo se ha reforzado, y en los países de ingresos altos la tasa de demencia por edad ya ha bajado. La mayoría de los estudios son observacionales, así que son factores de riesgo, no una promesa.",
+"xq0txy": "Qué han mostrado los ensayos",
+"rixiw1": "En el ensayo FINGER en Finlandia, 1.260 personas de 60 a 77 años con riesgo aumentado recibieron durante dos años un programa combinado: dieta, ejercicio, entrenamiento cognitivo y control de los factores de riesgo cardíaco. Su función cognitiva mejoró algo más que en el grupo de control. La diferencia fue pequeña, pero significativa.",
+"1t32jar": "En el ensayo SPRINT MIND, un control estricto de la presión arterial (objetivo sistólico por debajo de 120 en lugar de 140) redujo el deterioro cognitivo leve. La reducción de la demencia en sí no fue significativa, quizá porque el ensayo se detuvo antes de tiempo.",
+"4ubra4": "En el ensayo ACHIEVE, los audífonos para personas de 70 a 84 años no cambiaron el deterioro cognitivo en tres años en el conjunto de participantes. En un análisis secundario, puede que hubiera un beneficio en los participantes de mayor riesgo.",
+"1b2i24y": "Cuándo acudir al médico",
+"ujl3v4": "Un cambio en la memoria o en el funcionamiento que interfiere en el día a día, o que notan las personas cercanas, es motivo para acudir al médico de familia. Algunas causas de los problemas de memoria tienen tratamiento, como la depresión, los efectos secundarios de medicamentos o un problema de tiroides.",
+"1krodii": "Revisar la audición y la vista",
+"226pz0": "Y tratar lo que haga falta. Ambas están en la lista de factores de riesgo.",
+"1je7hnw": "Conocer mi presión arterial",
+"cxbg0w": "Y tratarla si es alta, junto con el médico.",
+"1ma2eeg": "Moverse con otras personas",
+"1aqjiwf": "Caminatas en grupo, baile o una clase: actividad física y contacto social a la vez.",
+"193ecp1": "La demencia es una parte inevitable del envejecimiento",
+"byx6qm": "Es más frecuente con la edad, pero la Comisión Lancet enumera 14 factores de riesgo modificables, y en los países de ingresos altos la tasa por edad ha bajado.",
+"rp4z5c": "No se calcula por separado aquí: la calculadora estima la esperanza de vida, no el riesgo de demencia. Pero la mayoría de los factores de riesgo, como la presión arterial, la diabetes, el tabaco, la actividad y la soledad, ya se miden en ella.",
+"1ujb85g": "Livingston 2024: Comisión Lancet sobre prevención de la demencia",
+"1q94eof": "Ngandu 2015: ensayo FINGER (Lancet)",
+"68o47y": "SPRINT MIND 2019: presión arterial y demencia (JAMA)",
+"qvssr0": "Lin 2023: ensayo ACHIEVE, audífonos (Lancet)"
+});
+
+Object.assign(I18N.es, {
+"jdfgwq": "Qué se sabe"
+});

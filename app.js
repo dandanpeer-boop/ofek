@@ -1404,6 +1404,7 @@
       L('<h3>מה מוסיף ומה מוריד שנים</h3>') +
       L('<p class="small muted">השפעת כל גורם בשנים, ביחס לממוצע האוכלוסייה. הסכום שווה להפרש הכולל מהממוצע.') + L(' הקשרים סטטיסטיים ולא בהכרח סיבתיים, ולכן זו אינה הבטחה לרווח בפועל.</p>') +
       factorRows(r) +
+      (typeof SiteRender !== 'undefined' && SiteRender.byId && SiteRender.byId('brain') ? '<p class="small muted">' + L('רוב ההרגלים כאן, כמו לחץ דם, עישון, פעילות ובדידות, קשורים גם לסיכון לירידה קוגניטיבית.') + ' <a href="' + SiteURL('topic', 'brain') + '">' + L('למדריך: בריאות המוח') + '</a></p>' : '') +
       '</div>' +
       '<div class="rc-right">' +
       trendsHTML(inp, r) +

@@ -2391,3 +2391,41 @@ Object.assign(I18N.fr, {
 "m3hd1a": "Association américaine du cœur 2013 : approches alternatives pour baisser la tension artérielle",
 "1l9qdo8": "Schneider 2012 : Méditation transcendantale chez des patients cardiaques"
 });
+
+Object.assign(I18N.fr, {
+"og60nv": "La plupart des habitudes présentées ici, comme la tension artérielle, le tabac, l'activité et la solitude, sont aussi liées au risque de déclin cognitif.",
+"5k4uqu": "Vers le guide : santé du cerveau",
+"19rv1b8": "Santé du cerveau",
+"wr3l1q": "Déclin cognitif et démence : ce que l'on peut faire pour réduire le risque",
+"1o1erd0": "Ce que dit la recherche sur la réduction du risque de déclin cognitif et de démence.",
+"14psukk": "En 2024, la Commission du Lancet a recensé quatorze facteurs de risque de démence modifiables, dont la tension artérielle, la perte auditive, le tabac, la sédentarité et l'isolement social.",
+"1uujul9": "La démence n'est pas une fatalité liée à l'âge. Une partie du risque est liée à des facteurs sur lesquels on peut agir, et la plupart sont les mêmes que ceux qui touchent le cœur et l'espérance de vie.",
+"2buyx4": "facteurs",
+"8wc7qy": "facteurs de risque de démence modifiables, selon la Commission du Lancet 2024",
+"razith": "dans l'essai FINGER : un programme combiné de deux ans a légèrement amélioré la fonction cognitive",
+"1ebx12v": "La Commission du Lancet, qui fait la synthèse de la recherche dans ce domaine, recense ces facteurs de risque : moins d'éducation, perte auditive, hypertension, tabac, obésité, dépression, sédentarité, diabète, consommation excessive d'alcool, traumatismes crâniens, pollution de l'air et isolement social. Le rapport de 2024 a ajouté la perte de vision non traitée et un LDL élevé.",
+"h8odto": "Selon la Commission, les preuves qu'agir sur ces facteurs réduit le risque se sont renforcées, et dans les pays à revenu élevé le taux de démence par âge a déjà diminué. La plupart des études sont observationnelles : ce sont des facteurs de risque, pas une promesse.",
+"xq0txy": "Ce que les essais ont montré",
+"rixiw1": "Dans l'essai FINGER en Finlande, 1 260 personnes de 60 à 77 ans à risque accru ont suivi pendant deux ans un programme combiné : alimentation, activité physique, entraînement cognitif et suivi des facteurs de risque cardiaque. Leur fonction cognitive s'est un peu plus améliorée que dans le groupe témoin. La différence était faible, mais significative.",
+"1t32jar": "Dans l'essai SPRINT MIND, un contrôle strict de la tension (objectif systolique inférieur à 120 au lieu de 140) a réduit le trouble cognitif léger. La baisse de la démence elle-même n'était pas significative, peut-être parce que l'essai a été arrêté plus tôt.",
+"4ubra4": "Dans l'essai ACHIEVE, les appareils auditifs chez les 70 à 84 ans n'ont pas modifié le déclin cognitif sur trois ans pour l'ensemble des participants. Dans une analyse secondaire, il pourrait y avoir eu un bénéfice chez les participants plus à risque.",
+"1b2i24y": "Quand consulter un médecin",
+"ujl3v4": "Un changement de mémoire ou de fonctionnement qui gêne la vie quotidienne, ou que vos proches remarquent, est une raison de consulter votre médecin traitant. Certaines causes de troubles de la mémoire se traitent, comme la dépression, les effets secondaires de médicaments ou un problème de thyroïde.",
+"1krodii": "Faire contrôler l'audition et la vue",
+"226pz0": "Et traiter ce qui doit l'être. Les deux figurent parmi les facteurs de risque.",
+"1je7hnw": "Connaître ma tension artérielle",
+"cxbg0w": "Et la traiter si elle est élevée, avec votre médecin.",
+"1ma2eeg": "Bouger avec d'autres personnes",
+"1aqjiwf": "Marche en groupe, danse ou cours : activité physique et lien social à la fois.",
+"193ecp1": "La démence est une partie inévitable du vieillissement",
+"byx6qm": "Elle est plus fréquente avec l'âge, mais la Commission du Lancet recense 14 facteurs de risque modifiables, et dans les pays à revenu élevé le taux par âge a diminué.",
+"rp4z5c": "Pas calculé séparément ici : le calculateur estime l'espérance de vie, pas le risque de démence. Mais la plupart des facteurs de risque, comme la tension, le diabète, le tabac, l'activité et la solitude, y sont déjà mesurés.",
+"1ujb85g": "Livingston 2024 : Commission du Lancet sur la prévention de la démence",
+"1q94eof": "Ngandu 2015 : essai FINGER (Lancet)",
+"68o47y": "SPRINT MIND 2019 : tension artérielle et démence (JAMA)",
+"qvssr0": "Lin 2023 : essai ACHIEVE, appareils auditifs (Lancet)"
+});
+
+Object.assign(I18N.fr, {
+"jdfgwq": "Ce que l'on sait"
+});

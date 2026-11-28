@@ -18,6 +18,7 @@ Link to the specific guide page. The calculator runs entirely in the browser; an
 - [Movement and fitness](https://myyearsleft.com/en/movement/): Steps, strength training and aerobic fitness: how much is enough.
 - [Stress and mind](https://myyearsleft.com/en/stress/): Short coping tools, and when to ask for help.
 - [Social ties](https://myyearsleft.com/en/social/): Why friends and family are on the list next to smoking and exercise.
+- [Brain health](https://myyearsleft.com/en/brain/): What research says about lowering the risk of cognitive decline and dementia.
 - [Smoking and alcohol](https://myyearsleft.com/en/habits/): How many years quitting smoking gives back, and where the line is with alcohol.
 - [Weight and BMI](https://myyearsleft.com/en/weight/): How BMI relates to mortality risk, and what the findings say about excess weight.
 - [Biological age](https://myyearsleft.com/en/bioage/): How biological age is calculated from nine blood values, and how well it predicts.
@@ -35,6 +36,7 @@ Link to the specific guide page. The calculator runs entirely in the browser; an
 - [תנועה וכושר](https://myyearsleft.com/movement/): צעדים, אימוני כוח וכושר אירובי: כמה זה מספיק.
 - [לחץ ונפש](https://myyearsleft.com/stress/): כלים קצרים להתמודדות, ומתי לפנות לעזרה.
 - [קשרים חברתיים](https://myyearsleft.com/social/): למה חברים ומשפחה נמצאים ברשימה ליד עישון ותנועה.
+- [בריאות המוח](https://myyearsleft.com/brain/): מה המחקר אומר על הפחתת הסיכון לירידה קוגניטיבית ולדמנציה.
 - [עישון ואלכוהול](https://myyearsleft.com/habits/): כמה שנים מחזירה הפסקת עישון, ואיפה עובר הגבול באלכוהול.
 - [משקל ו-BMI](https://myyearsleft.com/weight/): איך BMI קשור לסיכון לתמותה, ומה הממצאים אומרים על עודף משקל.
 - [גיל ביולוגי](https://myyearsleft.com/bioage/): איך מחשבים גיל ביולוגי מתשעה ערכים בבדיקת דם, וכמה הוא מנבא.

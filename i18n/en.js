@@ -2393,3 +2393,41 @@ Object.assign(I18N.en, {
 "m3hd1a": "American Heart Association 2013: alternative approaches to lowering blood pressure",
 "1l9qdo8": "Schneider 2012: Transcendental Meditation in heart patients"
 });
+
+Object.assign(I18N.en, {
+"og60nv": "Most of the habits here, such as blood pressure, smoking, activity and loneliness, are also linked to the risk of cognitive decline.",
+"5k4uqu": "To the guide: brain health",
+"19rv1b8": "Brain health",
+"wr3l1q": "Cognitive decline and dementia: what you can do to lower the risk",
+"1o1erd0": "What research says about lowering the risk of cognitive decline and dementia.",
+"14psukk": "In 2024 the Lancet Commission listed fourteen modifiable risk factors for dementia, including blood pressure, hearing loss, smoking, physical inactivity and social isolation.",
+"1uujul9": "Dementia is not an inevitable part of age. Part of the risk is linked to factors you can influence, and most of them are the same factors that affect the heart and life expectancy.",
+"2buyx4": "factors",
+"8wc7qy": "modifiable risk factors for dementia, according to the Lancet Commission 2024",
+"razith": "in the FINGER trial: a combined two-year programme slightly improved cognitive function",
+"1ebx12v": "The Lancet Commission, which summarises research in the field, lists these risk factors: less education, hearing loss, high blood pressure, smoking, obesity, depression, physical inactivity, diabetes, excessive alcohol, head injuries, air pollution and social isolation. The 2024 report added untreated vision loss and high LDL.",
+"h8odto": "According to the Commission, the evidence that tackling these factors lowers the risk has grown stronger, and in high-income countries the age-specific rate of dementia has already fallen. Most studies are observational, so these are risk factors, not a promise.",
+"xq0txy": "What trials have shown",
+"rixiw1": "In the FINGER trial in Finland, 1,260 people aged 60 to 77 at increased risk received a combined two-year programme: diet, exercise, cognitive training and monitoring of heart risk factors. Their cognitive function improved slightly more than in the control group. The difference was small but statistically significant.",
+"1t32jar": "In the SPRINT MIND trial, strict blood pressure control (a systolic target below 120 instead of 140) reduced mild cognitive impairment. The reduction in dementia itself was not statistically significant, perhaps because the trial was stopped early.",
+"4ubra4": "In the ACHIEVE trial, hearing aids for people aged 70 to 84 did not change cognitive decline over three years across all participants. In a secondary analysis, there may have been a benefit for participants at higher risk.",
+"1b2i24y": "When to see a doctor",
+"ujl3v4": "A change in memory or functioning that gets in the way of daily life, or that people close to you notice, is a reason to see your family doctor. Some causes of memory problems are treatable, such as depression, medication side effects or a thyroid problem.",
+"1krodii": "Get hearing and vision checked",
+"226pz0": "And treat what needs treating. Both are on the list of risk factors.",
+"1je7hnw": "Know my blood pressure",
+"cxbg0w": "And treat it if it is high, together with your doctor.",
+"1ma2eeg": "Move with other people",
+"1aqjiwf": "Group walks, dancing or a class: physical activity and social contact together.",
+"193ecp1": "Dementia is an inevitable part of ageing",
+"byx6qm": "It is more common with age, but the Lancet Commission lists 14 modifiable risk factors, and in high-income countries the age-specific rate has fallen.",
+"rp4z5c": "Not calculated separately here: the calculator estimates life expectancy, not dementia risk. But most of the risk factors, such as blood pressure, diabetes, smoking, activity and loneliness, are already measured in it.",
+"1ujb85g": "Livingston 2024: Lancet Commission on dementia prevention",
+"1q94eof": "Ngandu 2015: FINGER trial (Lancet)",
+"68o47y": "SPRINT MIND 2019: blood pressure and dementia (JAMA)",
+"qvssr0": "Lin 2023: ACHIEVE trial, hearing aids (Lancet)"
+});
+
+Object.assign(I18N.en, {
+"jdfgwq": "What is known"
+});
