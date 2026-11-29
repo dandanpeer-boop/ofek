@@ -208,7 +208,6 @@
         L('<label class="filebtn"><input type="file" id="labfile" multiple accept="application/pdf,.pdf,.txt,text/plain"><span>בחירת קובצי PDF</span></label>') +
         L('<details><summary>או הדבקת טקסט מתוך הבדיקות</summary><textarea id="labtext" rows="5" dir="auto" aria-label="טקסט הבדיקות"></textarea>') +
         L('<button type="button" id="labparse">שליפת ערכים מהטקסט</button></details>') +
-        (LANG === 'he' ? '<p class="small muted">רוצים מסמך מסודר שמסכם את הבדיקות, עם מגמות ושאלות לרופא? <a href="' + ROOT + 'soon/">בואו לראות מה מתוכנן</a>.</p>' : '') +
         '<div id="labdocs"></div><div id="labresult" aria-live="polite"></div></div>';
     }
     if (f.type === 'garmin') {
@@ -272,6 +271,7 @@
       DISCLAIMER +
       '<label class="remember"><input type="checkbox" id="remember"' + (remember ? ' checked' : '') + L('> לזכור את הנתונים שלי במכשיר הזה, כדי שלא אצטרך להזין שוב</label>') +
       L('<p class="small muted">🔒 פרטיות: כל החישוב נעשה בדפדפן שלך, והתשובות שלך לא נשלחות לשום מקום. אם בחרת לזכור, הנתונים נשמרים רק בדפדפן הזה, ואפשר למחוק אותם בכל רגע בכפתור "מחיקת הנתונים" למעלה. במחשב משותף עדיף לא לסמן.</p>') +
+      '<p class="small"><a href="#booklet-sample" id="bksample">' + L('מה מקבלים בסוף? דוגמה לחוברת האישית') + '</a></p>' +
       L('<div class="guidelink"><button type="button" id="guideOpen">📖 מדריכים: שינה, תזונה, צום, סוכר ועוד <span class="small muted">(בלי להזין נתונים)</span></button></div>') +
       '<div class="nav">' + (returning ? L('<button id="edit">עדכון הנתונים</button><button class="primary" id="next">לתוצאה שלי</button>')
         : L('<button id="full">שאלון מלא, כ-4 דקות</button><button class="primary" id="next">חישוב מהיר, כדקה</button>')) + '</div></div>';
@@ -283,6 +283,7 @@
     document.getElementById('next').onclick = function () { if (!returning) setMode('quick'); step = returning ? steps().length + 1 : 1; render(); };
     if (!returning) document.getElementById('full').onclick = function () { setMode('full'); step = 1; render(); };
     document.getElementById('guideOpen').onclick = function () { location.href = SiteURL('topics'); };
+    document.getElementById('bksample').onclick = function (e) { e.preventDefault(); history.replaceState(null, '', '#booklet-sample'); openSample(); };
     if (returning) document.getElementById('edit').onclick = function () { setMode('full'); step = 1; render(); };
   }
 
@@ -1029,6 +1030,134 @@
       '</div>';
   }
 
+  // ---------- החוברת האישית (29.11.2026, החלטת דן): כל התוצאה במסמך אחד להדפסה, לפי התשובות ----------
+  // נבנית מאותם חלקים של מסך התוצאה, בדפדפן בלבד. בלי אבחנה ובלי המלצה על טיפול. sample = דוגמה בדויה.
+  var SAMPLE = { country: DEF_COUNTRY, sex: 'm', age: '50', height: '176', weight: '78', smoking: 'never', alcohol: 'light', activity: 'none', sleep: 'short', fruitveg: '1', _mode: 'quick' };
+  function optLabel(id, v) { var f = F(id), o = f && f.options ? f.options.filter(function (x) { return x[0] === v; })[0] : null; return o ? o[1] : ''; }
+  function bookletHTML(inp, r, sample) {
+    var p = r.personal, b = r.baseline, diff = p.expectedAge - b.expectedAge;
+    var who = (inp.sex === 'f' ? L('אישה בת ') : L('גבר בן ')) + r.age + L(' ב') + LIFE_TABLES[inp.country].name;
+    var arrow = LANGS[LANG].dir === 'rtl' ? ' ←' : ' →';
+    var li = function (t) { return '<li>' + esc(t) + '</li>'; };
+    var all = improvements(inp, r), hasAct = all.some(function (x) { return x.id === 'activity'; });
+    var top = all.filter(function (x) { return !(hasAct && x.id === 'walkpace'); }).slice(0, 5);
+    var total = 0;
+    if (all.length) { var o = {}; all.forEach(function (x) { Object.assign(o, x.over); }); total = LifeModel.estimate(Object.assign({}, inp, o)) - p.expectedAge; }
+    var pos = r.contributions.filter(function (c) { return c.years >= 0.15; }).sort(function (a, c) { return c.years - a.years; }).slice(0, 3);
+    var neg = r.contributions.filter(function (c) { return c.years <= -0.15; }).sort(function (a, c) { return a.years - c.years; }).slice(0, 3);
+    var refs = referrals(inp, r);
+    var yrs = function (x) { return '<b class="' + (x >= 0 ? 'pos' : 'neg') + '" dir="ltr">' + signed(x) + '</b> ' + L('שנים'); };
+    var frow = function (c) { return '<li>' + esc(c.label) + ': ' + yrs(c.years) + '</li>'; };
+    var date = new Date().toLocaleDateString(LANGS[LANG].locale);
+    var lines = function (n) { var h = ''; for (var i = 0; i < n; i++) h += '<div class="docline"></div>'; return h; };
+
+    // עמוד 1: תקציר
+    var s1 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 1 · התקציר') + '</p><h2>' + L('החוברת האישית שלך') + '</h2>' +
+      '<p class="small muted">' + esc(who) + ' · ' + date + ' · myyearsleft.com</p>' +
+      '<div class="bk-kpis">' +
+        '<div><span>' + L('הגיל המשוער') + '</span><b>' + fmt(p.expectedAge) + '</b></div>' +
+        '<div><span>' + L('חצי מהאנשים כמוך חיים עד גיל') + '</span><b dir="ltr">' + Math.round(p.p25) + '–' + Math.round(p.p75) + '</b></div>' +
+        '<div><span>' + L('לעומת הממוצע') + '</span><b dir="ltr" class="' + (diff >= 0 ? 'pos' : 'neg') + '">' + signed(diff) + '</b></div>' +
+        (total >= 0.1 ? '<div><span>' + L('מה אפשר להוסיף בשינוי הרגלים') + '</span><b dir="ltr" class="pos">' + signed(total) + '</b></div>' : '') +
+      '</div>' +
+      tenYearHTML(r, who) +
+      (pos.length ? '<h3>' + L('מה עובד לטובתך') + '</h3><ul class="notes">' + pos.map(frow).join('') + '</ul>' : '') +
+      (neg.length ? '<h3>' + L('מה מוריד שנים') + '</h3><ul class="notes">' + neg.map(frow).join('') + '</ul>' : '') +
+      '<p class="small muted">' + L('המספרים הם הערכה סטטיסטית לאנשים עם נתונים כמו שלך, לא תחזית לאדם מסוים. בעמודים הבאים: מה משפיע אצלך, התוכנית שלך, מה לשאול את הרופא או הרופאה, ודף מעקב.') + '</p></section>';
+
+    // עמוד 2: כל הגורמים
+    var s2 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 2 · מה משפיע אצלך') + '</p><h2>' + L('כל גורם, ובכמה שנים') + '</h2>' +
+      '<p class="small muted">' + L('ההשפעה של כל גורם בשנים, ביחס לממוצע האוכלוסייה. הסכום שווה להפרש הכולל מהממוצע. אלה קשרים סטטיסטיים, לא בהכרח סיבתיים.') + '</p>' +
+      factorRows(r).replace('<details class="frowmore">', '<details class="frowmore" open>') + '</section>';
+
+    // עמוד 3: התוכנית
+    var plan = '';
+    if (refs.length) plan += '<div class="planref"><b>' + L('לפני הכול: שווה לדבר עם רופא או רופאה') + '</b><ul>' + refs.map(li).join('') + '</ul></div>';
+    if (top.length) {
+      plan += '<p class="small muted">' + L('השינויים שהמודל מעריך שישפיעו אצלך הכי הרבה, מהגדול לקטן. לכל אחד: צעד ראשון לשבוע הקרוב, ועוד רעיונות מהמדריך באתר.') + '</p>' +
+        top.map(function (x, k) {
+          var f = FIRST[x.id] || ['', 'numbers'], t = typeof SiteRender !== 'undefined' && SiteRender.byId ? SiteRender.byId(f[1]) : null;
+          var more = t && t.actions ? t.actions.slice(0, 3) : [];
+          return '<div class="bk-step"><h3>' + (k + 1) + '. ' + esc(x.label) + ' <span class="small pos" dir="ltr">' + signed(x.gain) + '</span></h3>' +
+            (f[0] ? '<p><b>' + L('צעד ראשון:') + '</b> ' + esc(f[0]) + '</p>' : '') +
+            (more.length ? '<p class="small"><b>' + L('עוד רעיונות מהמדריך:') + '</b></p><ul class="small">' + more.map(function (a) { return '<li><b>' + esc(a.t) + '.</b> ' + esc(a.h) + '</li>'; }).join('') + '</ul>' : '') +
+            '<a class="small" href="' + SiteURL('topic', f[1]) + '">' + L('למדריך המלא') + arrow + '</a></div>';
+        }).join('') +
+        (all.length > 1 ? '<p><b>' + L('כל השינויים יחד:') + '</b> ' + yrs(total) + '. <span class="small muted">' + L('הסכום קטן מחיבור השורות, כי ההשפעות חופפות זו לזו.') + '</span></p>' : '');
+    } else {
+      plan += '<p>' + L('לפי מה שהזנת, ההרגלים שלך כבר בטווח הטוב, ואין שינוי שהמודל מעריך שיוסיף יותר מעשירית שנה. הצעד הבא: לשמור עליהם, ולבדוק את המספרים שלך (לחץ דם, סוכר ושומנים) פעם בשנה.') + '</p>';
+    }
+    var s3 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 3 · התוכנית שלך') + '</p><h2>' + L('מה לשנות, ובאיזה סדר') + '</h2>' + plan + healthspanHTML(inp) +
+      '<p class="small muted">' + L('אלה קשרים ממחקרי תצפית. הם מראים שאנשים עם ההרגלים האלה חיים בממוצע יותר, לא שהשינוי מבטיח את התוספת לאדם מסוים.') + '</p></section>';
+
+    // עמוד 4: תנועה
+    var s4 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 4 · תנועה וכוח') + '</p>' + trainingHTML(inp).replace(/<details class="exfigs">/g, '<details class="exfigs" open>') + '</section>';
+
+    // עמוד 5: לרופא/ה
+    var q = [L('האם יש בדיקה שחסרה לי, לפי הגיל וההיסטוריה המשפחתית שלי?')];
+    var ids = top.map(function (x) { return x.id; });
+    if (ids.indexOf('bp') >= 0) q.push(L('מה היעד המתאים לי בלחץ הדם, ואיך כדאי לעקוב אחריו?'));
+    if (ids.indexOf('chol') >= 0) q.push(L('מה היעד המתאים לי בכולסטרול, ומתי לבדוק שוב?'));
+    if (ids.indexOf('glucose') >= 0) q.push(L('ערך הסוכר שלי מעט מעל הטווח. מתי לחזור על הבדיקה, ומה כדאי לעשות בינתיים?'));
+    if (inp.famHeart === 'yes') q.push(L('יש לי היסטוריה משפחתית של מחלת לב בגיל צעיר. האם זה משנה משהו בבדיקות או ביעדים שלי?'));
+    if (inp.smoking === 'current') q.push(L('איזה טיפול או תמיכה יכולים לעזור לי להפסיק לעשן?'));
+    if (inp.activity === 'none' || inp.activity === 'low') q.push(L('אני רוצה להתחיל להתאמן. יש משהו שכדאי לבדוק לפני כן, או עצימות שעדיף להימנע ממנה?'));
+    var s5 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 5 · לפגישה עם הרופא או הרופאה') + '</p><h2>' + L('מה להביא לשיחה') + '</h2>' +
+      '<h3>' + L('ערכים שכדאי לדון בהם') + '</h3>' +
+      (refs.length ? '<ul>' + refs.map(li).join('') + '</ul>' : '<p class="small">' + L('לא זוהו ערכים חריגים לפי ספי ההפניה הרגילים, על סמך מה שהוזן.') + '</p>') +
+      '<h3>' + L('שאלות שאפשר לשאול') + '</h3><ol>' + q.map(li).join('') + '</ol>' +
+      '<p class="small muted">' + L('השאלות הן הצעה לשיחה, לא המלצה על טיפול.') + '</p>' +
+      testsHTML(inp) +
+      '<h3>' + L('השאלות שלי') + '</h3>' + lines(3) + '</section>';
+
+    // עמוד 6: מעקב
+    var bmi = inp.height && inp.weight ? inp.weight / Math.pow(inp.height / 100, 2) : null, rows = [];
+    var tr = function (label, today) { rows.push('<tr><td>' + esc(label) + '</td><td dir="auto">' + esc(today) + '</td><td></td><td></td></tr>'); };
+    tr(L('משקל (ק"ג)'), inp.weight !== undefined ? String(inp.weight) + (bmi !== null ? ' (BMI ' + fmt(bmi) + ')' : '') : '');
+    tr(L('היקף מותניים (ס"מ)'), inp.waist !== undefined ? String(inp.waist) : '');
+    tr(L('לחץ דם'), inp.sbp !== undefined ? inp.sbp + '/' + (inp.dbp || '?') : '');
+    tr(L('פעילות גופנית בשבוע'), inp.activity ? optLabel('activity', inp.activity) : '');
+    tr(L('שעות שינה בלילה'), inp.sleep ? optLabel('sleep', inp.sleep) : '');
+    tr(L('מנות פירות וירקות ביום'), inp.fruitveg !== undefined ? String(inp.fruitveg) : '');
+    if (inp.age >= 40) tr(L('קימות מכיסא ב-30 שניות'), '');
+    var s6 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 6 · מעקב') + '</p><h2>' + L('איפה אני היום, ואיפה בעוד כמה חודשים') + '</h2>' +
+      '<p class="small muted">' + L('העמודה הראשונה היא מה שהזנת היום. את האחרות ממלאים ביד. אחרי שלושה חודשים אפשר למלא שוב את המחשבון ולראות מה השתנה.') + '</p>' +
+      '<table class="doctable bk-track"><thead><tr><th></th><th>' + L('היום') + '</th><th>' + L('בעוד 3 חודשים') + '</th><th>' + L('בעוד 6 חודשים') + '</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' +
+      '<h3>' + L('הערות') + '</h3>' + lines(3) + '</section>';
+
+    // עמוד 7: חשוב לדעת
+    var s7 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 7 · חשוב לדעת') + '</p>' + DISCLAIMER +
+      '<p class="small">' + L('החוברת נוצרה בדפדפן שלך, מהתשובות שהזנת. שום נתון לא נשלח לשום מקום. התשובות לא אומתו, וזו אינה אבחנה רפואית.') + '</p>' +
+      '<p class="small">' + L('השיטה והמקורות לכל גורם מופיעים באתר:') + ' <a href="' + SiteURL('sources') + '">' + L('מקורות ושיטה') + '</a></p></section>';
+
+    var banner = sample ? '<div class="welcome"><b>' + L('דוגמה בדויה.') + '</b> ' + L('כך נראית החוברת שמקבלים בסוף המחשבון. כל הנתונים כאן בדויים: גבר בן 50 שלא עושה פעילות גופנית, ישן פחות מ-6 שעות ואוכל מעט פירות וירקות. החוברת שלך תיבנה מהתשובות שלך.') + '</div>' : '';
+    var nav = '<div class="nav">' + (sample ? '<button id="bkback">' + L('חזרה') + '</button><button class="primary" id="bkstart">' + L('למילוי השאלון') + '</button>'
+      : '<button id="bkback">' + L('חזרה לתוצאות') + '</button><button class="primary" id="bkprint">' + L('הדפסה / שמירה כ-PDF') + '</button>') + '</div>';
+    return '<div class="card booklet">' + banner + s1 + s2 + s3 + s4 + s5 + s6 + s7 + nav + '</div>';
+  }
+
+  function trackBooklet(sample) { try { if (window.gtag) window.gtag('event', 'booklet_open', { sample: sample ? 1 : 0 }); } catch (e) { /* */ } }
+
+  function openBooklet(inp, r) {
+    app.innerHTML = bookletHTML(inp, r, false); window.scrollTo(0, 0); trackBooklet(false);
+    document.getElementById('bkback').onclick = renderResult;
+    document.getElementById('bkprint').onclick = function () { window.print(); };
+  }
+
+  // הדוגמה לא נוגעת בנתונים השמורים: מחליפים את data רק לזמן הבנייה, בלי save()
+  function openSample() {
+    var real = data, html;
+    data = Object.assign({}, SAMPLE);
+    try { var inp = collect(), r = LifeModel.compute(inp); html = bookletHTML(inp, r, true); } finally { data = real; }
+    app.innerHTML = html; window.scrollTo(0, 0); trackBooklet(true);
+    var clear = function () { history.replaceState(null, '', location.pathname); };
+    document.getElementById('bkback').onclick = function () { clear(); step = 0; render(); };
+    document.getElementById('bkstart').onclick = function () {
+      clear(); var ret = num(data.age) !== undefined && !!data.sex;
+      if (!ret) setMode('quick'); step = ret ? steps().length + 1 : 1; render();
+    };
+  }
+
   // ---------- שיתוף התוצאה: כרטיס תמונה בלי שום נתון בריאות, רק המספר ----------
 
   function shareGain(inp, r) {
@@ -1315,9 +1444,8 @@
   }
 
   function nextStepsHTML() {
-    return '<h3>' + L('מה הלאה?') + '</h3><p class="small muted">' + L('אפשר לקחת את התוצאה לביקור אצל הרופא או הרופאה, או לשמור אותה.') + '</p>' +
-      '<div class="nav" style="justify-content:flex-start;flex-wrap:wrap;gap:10px"><button type="button" class="primary" id="nsdoc">' + L('דוח הכנה לרופא או לרופאה') + '</button><button type="button" id="nsprint">' + L('הדפסה / שמירה כ-PDF') + '</button></div>' +
-      (LANG === 'he' ? '<p class="small muted" style="margin-top:12px">חוברת אישית מעמיקה, בקרוב: ההרגלים, התוצאה והבדיקות שלך במסמך אחד, עם שאלות לרופא. היא עדיין לא פתוחה, ובודקים אם יש בזה עניין. <a href="' + ROOT + 'soon/">לפרטים על החוברת</a></p>' : '');
+    return '<h3>' + L('מה הלאה?') + '</h3><p class="small muted">' + L('החוברת האישית מרכזת את כל התוצאה במסמך אחד להדפסה: מה משפיע אצלך, התוכנית שלך, שאלות לרופא או לרופאה ודף מעקב.') + '</p>' +
+      '<div class="nav" style="justify-content:flex-start;flex-wrap:wrap;gap:10px"><button type="button" class="primary" id="nsbook">' + L('החוברת האישית שלי') + '</button><button type="button" id="nsdoc">' + L('דוח הכנה לרופא או לרופאה') + '</button><button type="button" id="nsprint">' + L('הדפסה / שמירה כ-PDF') + '</button></div>';
   }
 
   // סקר מיקרו אנונימי (גרסת פיתוח): שתי לחיצות שנספרות ב-GA כאירועים, בלי שמירת מידע ובלי מזהה.
@@ -1442,6 +1570,7 @@
     };
     wireMicroSurvey();
     var nsd = document.getElementById('nsdoc'); if (nsd) nsd.onclick = function () { db.onclick(); };
+    var nsb = document.getElementById('nsbook'); if (nsb) nsb.onclick = function () { openBooklet(inp, r); };
     var nsp = document.getElementById('nsprint'); if (nsp) nsp.onclick = function () { window.print(); };
   }
 
@@ -1511,6 +1640,7 @@
   // האתר (site.js) מנתב בין העמודים, ומבקש מהמחשבון להציג את עצמו כשעוברים אליו
   window.Calc = {
     open: function (s) { if (s !== undefined) step = s; render(); },
-    hasData: function () { return num(data.age) !== undefined && !!data.sex; }
+    hasData: function () { return num(data.age) !== undefined && !!data.sex; },
+    sample: openSample
   };
 })();

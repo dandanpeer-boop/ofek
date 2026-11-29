@@ -532,7 +532,15 @@ a { color: var(--accent); }
 .hero-art-copy li::before { content: ""; position: absolute; inset-inline-start: 0; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 .hero-art-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
-/* דוגמה לחוברת (דף soon/sample/): כל "עמוד" ככרטיס; בהדפסה כל עמוד על דף נפרד */
+/* החוברת האישית (במחשבון): כל "עמוד" ככרטיס; בהדפסה כל עמוד על דף נפרד */
+.bk-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
+.bk-kpis div { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.bk-kpis span { display: block; font-size: 13px; color: var(--muted); }
+.bk-kpis b { font-size: 28px; }
+.bk-step { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
+.bk-step h3 { margin-top: 0; }
+.bk-track td, .bk-track th { min-width: 70px; }
+.bk-track td:nth-child(3), .bk-track td:nth-child(4) { border-bottom: 1px solid var(--line); }
 .booklet .sheet { border: 1px solid var(--line, #2a3a39); border-radius: 14px; padding: 20px; margin-top: 20px; }
 @media print {
   .site-top, .site-foot, .booklet .cta-row { display: none !important; }
