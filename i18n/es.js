@@ -2515,3 +2515,8 @@ Object.assign(I18N.es, {
 "192y52": "Al final de la calculadora recibes un cuadernillo imprimible: qué influye en tu caso, un plan de pasos por orden de importancia, preguntas para tu médico y una hoja de seguimiento. Gratis, y todo se crea en tu navegador.",
 "1j83fu7": "Ver un cuadernillo de ejemplo"
 });
+
+Object.assign(I18N.es, {
+"1jbqg10": "En un análisis de 51 ensayos con unos 357.000 participantes (NEJM 2026), cada descenso de 5 mm Hg en la presión sistólica con medicación se asoció a un riesgo un 10% menor de infarto, ictus o insuficiencia cardíaca, incluso en personas con riesgo bajo. El beneficio real depende del riesgo: para evitar un evento en cinco años había que tratar a 255 personas en el grupo de menor riesgo y a 38 en el de mayor. El tratamiento también trajo más episodios de presión baja, pulso lento y caídas. Si el tratamiento es adecuado para ti se decide con un médico.",
+"cgcmzo": "Bidel 2026: reducción de la presión arterial en todos los niveles de riesgo (NEJM)"
+});

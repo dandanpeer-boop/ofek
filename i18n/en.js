@@ -2517,3 +2517,8 @@ Object.assign(I18N.en, {
 "192y52": "At the end of the calculator you get a printable booklet: what affects you, a step-by-step plan in order of importance, questions for your doctor and a tracking sheet. Free, and all built in your browser.",
 "1j83fu7": "See a sample booklet"
 });
+
+Object.assign(I18N.en, {
+"1jbqg10": "In an analysis of 51 trials with about 357,000 participants (NEJM 2026), each 5 mm Hg drop in systolic blood pressure on medication was linked to about a 10% lower risk of a heart attack, stroke or heart failure, even in people whose risk was low. The actual benefit depends on the risk: to prevent one event over five years, 255 people had to be treated in the lowest-risk group, and 38 in the highest. Treatment also brought more episodes of low blood pressure, slow heart rate and falls. Whether treatment is right for you is something to decide with a doctor.",
+"cgcmzo": "Bidel 2026: blood pressure lowering across all levels of risk (NEJM)"
+});

@@ -2515,3 +2515,8 @@ Object.assign(I18N.fr, {
 "192y52": "À la fin du calculateur, vous recevez un livret à imprimer : ce qui influe chez vous, un plan par étapes classées par importance, des questions pour votre médecin et une fiche de suivi. Gratuit, et entièrement construit dans votre navigateur.",
 "1j83fu7": "Voir un exemple de livret"
 });
+
+Object.assign(I18N.fr, {
+"1jbqg10": "Dans une analyse de 51 essais portant sur environ 357 000 participants (NEJM 2026), chaque baisse de 5 mm Hg de la pression systolique sous traitement était associée à un risque inférieur d'environ 10 % d'infarctus, d'AVC ou d'insuffisance cardiaque, y compris chez les personnes à faible risque. Le bénéfice réel dépend du risque : pour éviter un événement en cinq ans, il fallait traiter 255 personnes dans le groupe le moins à risque, et 38 dans le plus à risque. Le traitement entraînait aussi davantage d'épisodes d'hypotension, de pouls lent et de chutes. C'est avec un médecin qu'on décide si un traitement vous convient.",
+"cgcmzo": "Bidel 2026 : baisse de la tension à tous les niveaux de risque (NEJM)"
+});
