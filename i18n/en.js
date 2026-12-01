@@ -2546,3 +2546,16 @@ Object.assign(I18N.en, {
 "1ocjvki": "In a review by Ekelund (Lancet 2016) that pooled data from 13 cohort studies with over a million participants, sitting and physical activity were examined together. People who sat more than 8 hours a day and were barely active (the lowest activity quartile) had a 59% higher risk of death than people who sat under 4 hours and were in the most active group.",
 "1yn00ik": "Among people who sat more than 8 hours a day but were in the most active group, about 60–75 minutes a day of moderate-intensity activity, no increased risk was found (HR 1.04, range 0.99–1.10). According to the researchers, activity at that level appears to cancel the extra risk from sitting. That is higher than the minimum in the guidelines. People who watched TV for 3 hours a day or more stayed at higher risk even when active, and in the most active group the risk rose only from 5 hours a day (HR 1.16). The data come from observational studies and self-report."
 });
+
+Object.assign(I18N.en, {
+"j4w2yz": "Catching up on sleep at the weekend",
+"muvat6": "Catching up on sleep at the weekend is common, and the findings are mixed. In a study by Åkerstedt (2019) of about 44,000 people followed for 13 years, those who slept little on weekdays and long at weekends did not differ in mortality from those who slept 6–7 hours consistently, among people under 65. Those who slept up to 5 hours even at weekends had a 52% higher risk than the 7-hour reference group.",
+"jqq4hn": "By contrast, in a study by Chaput (2024) of about 73,000 British adults wearing a wrist accelerometer, weekend catch-up sleep was not linked to mortality (HR 1.17, range 0.97–1.41) or to heart disease. So there is no proof that catching up does harm, and no proof that it protects. These are observational studies, so it is better to focus on a fixed wake-up time and 7 hours of sleep or more.",
+"894gwk": "Catching up helps how you feel, but the findings on mortality are mixed. A consistent length every night and a fixed wake-up time are the better choice.",
+"k8i29g": "Åkerstedt 2019: weekday and weekend sleep duration and mortality (J Sleep Res)",
+"b1xfmd": "Chaput 2024: weekend catch-up sleep, mortality and heart disease (Sleep)",
+"btf4m8": "Why a glass of wine seems to protect",
+"g8053t": "Older studies showed a J-shaped curve: people who drank a little looked healthier than people who did not drink at all. A systematic review with meta-regression of 87 studies and about 4 million participants (Stockwell 2016) found that one reason is the group they are compared with. The non-drinkers included people who had stopped drinking, often because of illness, and they are at higher risk (RR 1.22).",
+"1hq71ri": "Without correction, light drinkers (up to about 25 grams of alcohol a day) appeared to have a 14% lower risk (RR 0.86). After correcting for this bias and for study quality, no significant difference was found (RR 0.97, range 0.88–1.07), including in the highest-quality studies. The researchers conclude that light drinking has no mortality benefit compared with abstaining. This is a meta-analysis of observational studies, and it does not prove that a small amount does harm.",
+"shgy8w": "Stockwell 2016: do light drinkers live longer? A meta-analysis (J Stud Alcohol Drugs)"
+});
