@@ -2522,3 +2522,14 @@ Object.assign(I18N.en, {
 "1jbqg10": "In an analysis of 51 trials with about 357,000 participants (NEJM 2026), each 5 mm Hg drop in systolic blood pressure on medication was linked to about a 10% lower risk of a heart attack, stroke or heart failure, even in people whose risk was low. The actual benefit depends on the risk: to prevent one event over five years, 255 people had to be treated in the lowest-risk group, and 38 in the highest. Treatment also brought more episodes of low blood pressure, slow heart rate and falls. Whether treatment is right for you is something to decide with a doctor.",
 "cgcmzo": "Bidel 2026: blood pressure lowering across all levels of risk (NEJM)"
 });
+
+Object.assign(I18N.en, {
+"1wleobi": "The Blue Zones: what the data really say",
+"skez2i": "The Blue Zones is a name given to regions of the world with a high concentration of centenarians and people in their nineties. The idea is popular because it offers a picture of a whole way of life: daily movement, family, community and older people who stay part of everyday life.",
+"13v0wzr": "The data are more complicated. A review published in 2026 found ten regions that appear in the literature under this name. Only in three of them (Ogliastra in Sardinia, Okinawa and Nicoya in Costa Rica) is life expectancy clearly higher than the national average. In other regions the data are inconclusive, and in one of them the number of centenarians is actually below average.",
+"1cmf7q0": "There is also a dispute about the ages themselves. A 2019 preprint (before peer review) pointed to patterns suggesting clerical errors and pension fraud in records of exceptional ages. The researchers who worked on the regions reply that the ages were checked against several independent documentary sources, and the dispute has not been settled.",
+"7cdynw": "What matters for us? The best-supported ingredient is also the simplest: broad, good-quality social connection. That is what the large observational studies in this guide found, and you do not need to believe a story about any particular place to adopt it.",
+"14moeth": "Candal-Pedreira 2026: Blue Zones, a review of the evidence (Aging Dis)",
+"v8e01w": "Austad and Pes 2025: the validity of age data in the Blue Zones, a response to critiques (Gerontologist)",
+"1xoupnl": "Newman 2019: exceptional age records and clerical errors (preprint, bioRxiv)"
+});

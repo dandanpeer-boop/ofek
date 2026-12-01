@@ -2520,3 +2520,14 @@ Object.assign(I18N.es, {
 "1jbqg10": "En un análisis de 51 ensayos con unos 357.000 participantes (NEJM 2026), cada descenso de 5 mm Hg en la presión sistólica con medicación se asoció a un riesgo un 10% menor de infarto, ictus o insuficiencia cardíaca, incluso en personas con riesgo bajo. El beneficio real depende del riesgo: para evitar un evento en cinco años había que tratar a 255 personas en el grupo de menor riesgo y a 38 en el de mayor. El tratamiento también trajo más episodios de presión baja, pulso lento y caídas. Si el tratamiento es adecuado para ti se decide con un médico.",
 "cgcmzo": "Bidel 2026: reducción de la presión arterial en todos los niveles de riesgo (NEJM)"
 });
+
+Object.assign(I18N.es, {
+"1wleobi": "Las zonas azules: qué dicen realmente los datos",
+"skez2i": "Las zonas azules (Blue Zones) son regiones del mundo con una alta concentración de centenarios y de personas de noventa y tantos años. La idea es popular porque ofrece una imagen de una vida entera: movimiento cotidiano, familia, comunidad y mayores que siguen siendo parte de la vida diaria.",
+"13v0wzr": "Los datos son más complejos. Una revisión publicada en 2026 encontró diez regiones que aparecen en la bibliografía con este nombre. Solo en tres de ellas (Ogliastra en Cerdeña, Okinawa y Nicoya en Costa Rica) la esperanza de vida es claramente superior a la media nacional. En otras regiones los datos no son concluyentes, y en una de ellas el número de centenarios es incluso inferior a la media.",
+"1cmf7q0": "También hay una discusión sobre las propias edades. Un preprint de 2019 (antes de la revisión por pares) señaló patrones que sugieren errores de registro y fraude de pensiones en los registros de edades excepcionales. Los investigadores que trabajaron en las regiones responden que las edades se comprobaron con varias fuentes documentales independientes, y la discusión no está resuelta.",
+"7cdynw": "¿Qué nos importa? El ingrediente mejor respaldado es también el más sencillo: una conexión social amplia y de calidad. Es lo que encontraron los grandes estudios observacionales de esta guía, y no hace falta creer una historia sobre un lugar concreto para adoptarlo.",
+"14moeth": "Candal-Pedreira 2026: las zonas azules, una revisión de la evidencia (Aging Dis)",
+"v8e01w": "Austad y Pes 2025: la validez de los datos de edad en las zonas azules, respuesta a las críticas (Gerontologist)",
+"1xoupnl": "Newman 2019: registros de edad excepcionales y errores de registro (preprint, bioRxiv)"
+});

@@ -2520,3 +2520,14 @@ Object.assign(I18N.fr, {
 "1jbqg10": "Dans une analyse de 51 essais portant sur environ 357 000 participants (NEJM 2026), chaque baisse de 5 mm Hg de la pression systolique sous traitement était associée à un risque inférieur d'environ 10 % d'infarctus, d'AVC ou d'insuffisance cardiaque, y compris chez les personnes à faible risque. Le bénéfice réel dépend du risque : pour éviter un événement en cinq ans, il fallait traiter 255 personnes dans le groupe le moins à risque, et 38 dans le plus à risque. Le traitement entraînait aussi davantage d'épisodes d'hypotension, de pouls lent et de chutes. C'est avec un médecin qu'on décide si un traitement vous convient.",
 "cgcmzo": "Bidel 2026 : baisse de la tension à tous les niveaux de risque (NEJM)"
 });
+
+Object.assign(I18N.fr, {
+"1wleobi": "Les zones bleues : ce que disent vraiment les données",
+"skez2i": "Les zones bleues (Blue Zones) sont des régions du monde où l'on trouve une forte concentration de centenaires et de personnes de plus de quatre-vingt-dix ans. L'idée est populaire parce qu'elle offre l'image d'un mode de vie entier : mouvement quotidien, famille, communauté et personnes âgées qui restent partie prenante de la vie de tous les jours.",
+"13v0wzr": "Les données sont plus complexes. Une revue publiée en 2026 a recensé dix régions qui apparaissent dans la littérature sous ce nom. Dans trois seulement (l'Ogliastra en Sardaigne, Okinawa et Nicoya au Costa Rica), l'espérance de vie est nettement supérieure à la moyenne nationale. Dans les autres régions, les données ne sont pas concluantes, et dans l'une d'elles le nombre de centenaires est même inférieur à la moyenne.",
+"1cmf7q0": "Il y a aussi un débat sur les âges eux-mêmes. Une prépublication de 2019 (avant évaluation par les pairs) a relevé des schémas qui laissent penser à des erreurs d'enregistrement et à des fraudes aux pensions dans les registres d'âges exceptionnels. Les chercheurs qui ont travaillé sur ces régions répondent que les âges ont été vérifiés auprès de plusieurs sources documentaires indépendantes, et le débat n'est pas tranché.",
+"7cdynw": "Qu'est-ce qui compte pour nous ? L'ingrédient le mieux étayé est aussi le plus simple : des liens sociaux larges et de qualité. C'est ce qu'ont trouvé les grandes études d'observation de ce guide, et nul besoin de croire une histoire sur un lieu précis pour l'adopter.",
+"14moeth": "Candal-Pedreira 2026 : les zones bleues, une revue des preuves (Aging Dis)",
+"v8e01w": "Austad et Pes 2025 : la validité des données d'âge dans les zones bleues, réponse aux critiques (Gerontologist)",
+"1xoupnl": "Newman 2019 : registres d'âges exceptionnels et erreurs d'enregistrement (prépublication, bioRxiv)"
+});
