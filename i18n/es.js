@@ -2531,3 +2531,16 @@ Object.assign(I18N.es, {
 "v8e01w": "Austad y Pes 2025: la validez de los datos de edad en las zonas azules, respuesta a las críticas (Gerontologist)",
 "1xoupnl": "Newman 2019: registros de edad excepcionales y errores de registro (preprint, bioRxiv)"
 });
+
+Object.assign(I18N.es, {
+"1sgr37s": "Alimentos ultraprocesados",
+"1gbv2fq": "Estar sentado mucho tiempo y qué puedes hacer",
+"ac68": "Hall 2019: alimentos ultraprocesados y exceso de ingesta, ensayo con ingreso (Cell Metab)",
+"r59dtx": "Liang 2025: alimentos ultraprocesados y mortalidad, metaanálisis (Syst Rev)",
+"aky8ni": "Ekelund 2016: sedentarismo, actividad y mortalidad (Lancet)",
+"pkkaav": "Un alimento ultraprocesado es un producto industrial hecho sobre todo de ingredientes refinados y aditivos. En el ensayo de Hall (2019) en los Institutos Nacionales de Salud de EE. UU., 20 adultos permanecieron en un centro clínico y comieron dos semanas un menú ultraprocesado y dos semanas un menú no procesado, en orden aleatorio. Las comidas se igualaron en calorías presentadas, densidad energética, carbohidratos, grasa, proteína, azúcar, sodio y fibra, y los participantes comieron lo que quisieron.",
+"18thwx6": "Con el menú ultraprocesado comieron unas 508 calorías más al día y ganaron unos 0,9 kg, y con el menú no procesado perdieron unos 0,9 kg. Es un ensayo pequeño y corto, pero sugiere que el tipo de alimento influye en cuánto se come, incluso cuando los valores nutricionales declarados son similares.",
+"b604q8": "En un metaanálisis de 18 estudios de cohortes con alrededor de 1,15 millones de participantes (Liang 2025), quienes consumían más alimentos ultraprocesados tenían un riesgo de muerte un 15% mayor que quienes consumían menos (HR 1,15). La variación entre estudios fue alta y son estudios observacionales, así que muestran una asociación, no una prueba de causa. Parte del vínculo puede deberse a otras diferencias en el estilo de vida.",
+"1ocjvki": "En una revisión de Ekelund (Lancet 2016) que reunió datos de 13 estudios de cohortes con más de un millón de participantes, se examinaron juntos el tiempo sentado y la actividad física. Quienes pasaban más de 8 horas al día sentados y casi no hacían actividad (el cuartil de menor actividad) tenían un riesgo de muerte un 59% mayor que quienes estaban sentados menos de 4 horas y pertenecían al grupo más activo.",
+"1yn00ik": "Entre quienes pasaban más de 8 horas al día sentados pero estaban en el grupo más activo, unos 60–75 minutos al día de actividad moderada, no se encontró un riesgo aumentado (HR 1,04, rango 0,99–1,10). Según los investigadores, una actividad de ese nivel parece anular el riesgo adicional de estar sentado. Es más alto que el mínimo de las guías. Quienes veían la televisión 3 horas al día o más seguían con mayor riesgo incluso siendo activos, y en el grupo más activo el riesgo subía solo desde las 5 horas al día (HR 1,16). Los datos provienen de estudios observacionales y de autoinforme."
+});

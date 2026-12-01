@@ -2533,3 +2533,16 @@ Object.assign(I18N.en, {
 "v8e01w": "Austad and Pes 2025: the validity of age data in the Blue Zones, a response to critiques (Gerontologist)",
 "1xoupnl": "Newman 2019: exceptional age records and clerical errors (preprint, bioRxiv)"
 });
+
+Object.assign(I18N.en, {
+"1sgr37s": "Ultra-processed food",
+"1gbv2fq": "Prolonged sitting and what you can do",
+"ac68": "Hall 2019: ultra-processed food and overeating, an inpatient trial (Cell Metab)",
+"r59dtx": "Liang 2025: ultra-processed food and mortality, a meta-analysis (Syst Rev)",
+"aky8ni": "Ekelund 2016: sitting, activity and mortality (Lancet)",
+"pkkaav": "An ultra-processed food is an industrial product made mostly of refined ingredients and additives. In Hall's 2019 trial at the US National Institutes of Health, 20 adults stayed at a clinical center and ate an ultra-processed menu for two weeks and an unprocessed menu for two weeks, in random order. The meals were matched for presented calories, energy density, carbohydrate, fat, protein, sugar, sodium and fiber, and participants ate as much as they wanted.",
+"18thwx6": "On the ultra-processed menu they ate about 508 more calories a day and gained about 0.9 kg, and on the unprocessed menu they lost about 0.9 kg. This is a small, short trial, but it suggests that the type of food affects how much people eat, even when the listed nutrition values are similar.",
+"b604q8": "In a meta-analysis of 18 cohort studies with about 1.15 million participants (Liang 2025), people who ate the most ultra-processed food had a 15% higher risk of death than those who ate the least (HR 1.15). The variation between studies was high, and these are observational studies, so they show an association, not proof of cause. Part of the link may come from other differences in lifestyle.",
+"1ocjvki": "In a review by Ekelund (Lancet 2016) that pooled data from 13 cohort studies with over a million participants, sitting and physical activity were examined together. People who sat more than 8 hours a day and were barely active (the lowest activity quartile) had a 59% higher risk of death than people who sat under 4 hours and were in the most active group.",
+"1yn00ik": "Among people who sat more than 8 hours a day but were in the most active group, about 60–75 minutes a day of moderate-intensity activity, no increased risk was found (HR 1.04, range 0.99–1.10). According to the researchers, activity at that level appears to cancel the extra risk from sitting. That is higher than the minimum in the guidelines. People who watched TV for 3 hours a day or more stayed at higher risk even when active, and in the most active group the risk rose only from 5 hours a day (HR 1.16). The data come from observational studies and self-report."
+});

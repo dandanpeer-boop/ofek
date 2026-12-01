@@ -2531,3 +2531,16 @@ Object.assign(I18N.fr, {
 "v8e01w": "Austad et Pes 2025 : la validité des données d'âge dans les zones bleues, réponse aux critiques (Gerontologist)",
 "1xoupnl": "Newman 2019 : registres d'âges exceptionnels et erreurs d'enregistrement (prépublication, bioRxiv)"
 });
+
+Object.assign(I18N.fr, {
+"1sgr37s": "Aliments ultra-transformés",
+"1gbv2fq": "Rester longtemps assis et ce que vous pouvez faire",
+"ac68": "Hall 2019 : aliments ultra-transformés et excès alimentaire, essai en hospitalisation (Cell Metab)",
+"r59dtx": "Liang 2025 : aliments ultra-transformés et mortalité, méta-analyse (Syst Rev)",
+"aky8ni": "Ekelund 2016 : sédentarité, activité et mortalité (Lancet)",
+"pkkaav": "Un aliment ultra-transformé est un produit industriel fait surtout d'ingrédients raffinés et d'additifs. Dans l'essai de Hall (2019) aux Instituts nationaux de la santé américains, 20 adultes sont restés dans un centre clinique et ont mangé deux semaines un menu ultra-transformé et deux semaines un menu non transformé, dans un ordre aléatoire. Les repas étaient appariés pour les calories affichées, la densité énergétique, les glucides, les lipides, les protéines, le sucre, le sodium et les fibres, et les participants mangeaient à leur faim.",
+"18thwx6": "Avec le menu ultra-transformé, ils ont mangé environ 508 calories de plus par jour et pris environ 0,9 kg, et avec le menu non transformé ils ont perdu environ 0,9 kg. C'est un essai petit et court, mais il suggère que le type d'aliment influence la quantité mangée, même quand les valeurs nutritionnelles affichées sont proches.",
+"b604q8": "Dans une méta-analyse de 18 études de cohorte portant sur environ 1,15 million de participants (Liang 2025), ceux qui consommaient le plus d'aliments ultra-transformés avaient un risque de décès supérieur de 15 % à ceux qui en consommaient le moins (HR 1,15). La variation entre les études était élevée et il s'agit d'études d'observation : elles montrent une association, pas une preuve de cause. Une partie du lien peut venir d'autres différences de mode de vie.",
+"1ocjvki": "Dans une revue d'Ekelund (Lancet 2016) qui a regroupé les données de 13 études de cohorte portant sur plus d'un million de participants, la position assise et l'activité physique ont été examinées ensemble. Les personnes assises plus de 8 heures par jour et à peine actives (le quartile d'activité le plus bas) avaient un risque de décès supérieur de 59 % à celles assises moins de 4 heures et appartenant au groupe le plus actif.",
+"1yn00ik": "Chez les personnes assises plus de 8 heures par jour mais appartenant au groupe le plus actif, soit environ 60 à 75 minutes par jour d'activité d'intensité modérée, aucun risque accru n'a été trouvé (HR 1,04, intervalle 0,99–1,10). Selon les chercheurs, une activité de ce niveau semble annuler le risque supplémentaire lié à la position assise. C'est plus que le minimum des recommandations. Ceux qui regardaient la télévision 3 heures par jour ou plus restaient à risque accru même actifs, et dans le groupe le plus actif le risque n'augmentait qu'à partir de 5 heures par jour (HR 1,16). Les données proviennent d'études d'observation et d'auto-déclarations."
+});
