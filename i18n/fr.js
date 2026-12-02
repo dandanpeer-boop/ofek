@@ -2557,3 +2557,12 @@ Object.assign(I18N.fr, {
 "1hq71ri": "Sans correction, les petits buveurs (jusqu'à environ 25 grammes d'alcool par jour) semblaient avoir un risque inférieur de 14 % (RR 0,86). Après correction de ce biais et de la qualité des études, aucune différence significative n'a été trouvée (RR 0,97, intervalle 0,88–1,07), y compris dans les études de meilleure qualité. Les chercheurs concluent que boire peu n'apporte aucun avantage sur la mortalité par rapport à l'abstinence. C'est une méta-analyse d'études d'observation, et elle ne prouve pas qu'une petite quantité nuise.",
 "shgy8w": "Stockwell 2016 : les petits buveurs vivent-ils plus longtemps ? Méta-analyse (J Stud Alcohol Drugs)"
 });
+
+Object.assign(I18N.fr, {
+"1410rdd": "Force de préhension : une mesure simple de la force générale",
+"4h0c2x": "Dans une revue de 42 études de cohorte portant sur environ 3 millions de participants (Wu 2017), en comparant le groupe ayant la force de préhension la plus faible à celui ayant la plus forte, le risque de décès toutes causes était supérieur de 41 % (HR 1,41) et le risque de maladie cardiovasculaire supérieur de 63 % (HR 1,63). Chaque baisse de 5 kg de la force de préhension était associée à un risque de décès supérieur de 16 % (HR 1,16). Aucun lien significatif avec le cancer n'a été trouvé.",
+"14g08se": "Le lien persistait même après exclusion des personnes atteintes de maladie cardiaque ou de cancer au début des études, et il ne différait pas entre femmes et hommes. Ce sont des études d'observation, et la force de préhension est un marqueur de la force générale, pas nécessairement une cause en soi. Elle ne fait pas partie de la calculatrice, et la revue n'a pas testé si améliorer la force de préhension elle-même allonge la vie.",
+"14nvw7i": "Une méta-analyse actualisée de 107 études de cohorte portant sur environ 4,8 millions de participants (Zhao 2023) aboutit à un tableau similaire. Après correction des biais, aucune réduction significative du risque de mortalité n'a été trouvée chez les buveurs occasionnels (RR 0,96) ni chez les petits buveurs, jusqu'à 24 grammes par jour (RR 0,93). À 45–64 grammes par jour le risque était supérieur de 19 % (RR 1,19), et à 65 grammes ou plus de 35 % (RR 1,35).",
+"pk84uz": "Wu 2017 : force de préhension et mortalité, méta-analyse (J Am Med Dir Assoc)",
+"mo94zw": "Zhao 2023 : consommation quotidienne d'alcool et mortalité, méta-analyse (JAMA Netw Open)"
+});

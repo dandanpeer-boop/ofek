@@ -2559,3 +2559,12 @@ Object.assign(I18N.en, {
 "1hq71ri": "Without correction, light drinkers (up to about 25 grams of alcohol a day) appeared to have a 14% lower risk (RR 0.86). After correcting for this bias and for study quality, no significant difference was found (RR 0.97, range 0.88–1.07), including in the highest-quality studies. The researchers conclude that light drinking has no mortality benefit compared with abstaining. This is a meta-analysis of observational studies, and it does not prove that a small amount does harm.",
 "shgy8w": "Stockwell 2016: do light drinkers live longer? A meta-analysis (J Stud Alcohol Drugs)"
 });
+
+Object.assign(I18N.en, {
+"1410rdd": "Grip strength: a simple measure of overall strength",
+"4h0c2x": "In a review of 42 cohort studies with about 3 million participants (Wu 2017), comparing the group with the lowest grip strength to the group with the highest, the risk of death from any cause was 41% higher (HR 1.41), and the risk of cardiovascular disease was 63% higher (HR 1.63). Each 5 kg drop in grip strength was linked to a 16% higher risk of death (HR 1.16). No significant link to cancer was found.",
+"14g08se": "The link held even after excluding people who had heart disease or cancer at the start of the studies, and it did not differ between women and men. These are observational studies, and grip strength is a marker of overall strength, not necessarily a cause in itself. It is not part of the calculator, and the review did not test whether improving grip strength itself extends life.",
+"14nvw7i": "An updated meta-analysis of 107 cohort studies with about 4.8 million participants (Zhao 2023) reached a similar picture. After correcting for biases, no significant reduction in mortality risk was found among occasional drinkers (RR 0.96) or low-volume drinkers, up to 24 grams a day (RR 0.93). At 45–64 grams a day the risk was 19% higher (RR 1.19), and at 65 grams or more it was 35% higher (RR 1.35).",
+"pk84uz": "Wu 2017: grip strength and mortality, a meta-analysis (J Am Med Dir Assoc)",
+"mo94zw": "Zhao 2023: daily alcohol intake and mortality, a meta-analysis (JAMA Netw Open)"
+});

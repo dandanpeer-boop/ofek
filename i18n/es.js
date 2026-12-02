@@ -2557,3 +2557,12 @@ Object.assign(I18N.es, {
 "1hq71ri": "Sin corrección, quienes bebían poco (hasta unos 25 gramos de alcohol al día) parecían tener un riesgo un 14% menor (RR 0,86). Tras corregir este sesgo y la calidad de los estudios, no se encontró una diferencia significativa (RR 0,97, rango 0,88–1,07), tampoco en los estudios de mayor calidad. Los investigadores concluyen que beber poco no aporta ventaja en mortalidad frente a abstenerse. Es un metaanálisis de estudios observacionales y no demuestra que una cantidad pequeña perjudique.",
 "shgy8w": "Stockwell 2016: ¿viven más los bebedores moderados? Metaanálisis (J Stud Alcohol Drugs)"
 });
+
+Object.assign(I18N.es, {
+"1410rdd": "Fuerza de agarre: una medida sencilla de la fuerza general",
+"4h0c2x": "En una revisión de 42 estudios de cohortes con unos 3 millones de participantes (Wu 2017), al comparar el grupo con menor fuerza de agarre con el de mayor fuerza, el riesgo de muerte por cualquier causa fue un 41% mayor (HR 1,41) y el de enfermedad cardiovascular un 63% mayor (HR 1,63). Cada descenso de 5 kg en la fuerza de agarre se asoció con un riesgo de muerte un 16% mayor (HR 1,16). No se encontró una asociación significativa con el cáncer.",
+"14g08se": "La asociación se mantuvo incluso tras excluir a las personas que tenían enfermedad cardiaca o cáncer al inicio de los estudios, y no difirió entre mujeres y hombres. Son estudios observacionales, y la fuerza de agarre es un indicador de la fuerza general, no necesariamente una causa en sí misma. No forma parte de la calculadora, y la revisión no comprobó si mejorar la propia fuerza de agarre alarga la vida.",
+"14nvw7i": "Un metaanálisis actualizado de 107 estudios de cohortes con unos 4,8 millones de participantes (Zhao 2023) llegó a un panorama similar. Tras corregir los sesgos, no se encontró una reducción significativa del riesgo de mortalidad entre los bebedores ocasionales (RR 0,96) ni entre los de bajo consumo, hasta 24 gramos al día (RR 0,93). Con 45–64 gramos al día el riesgo fue un 19% mayor (RR 1,19), y con 65 gramos o más, un 35% mayor (RR 1,35).",
+"pk84uz": "Wu 2017: fuerza de agarre y mortalidad, metaanálisis (J Am Med Dir Assoc)",
+"mo94zw": "Zhao 2023: consumo diario de alcohol y mortalidad, metaanálisis (JAMA Netw Open)"
+});
