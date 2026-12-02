@@ -2566,3 +2566,11 @@ Object.assign(I18N.fr, {
 "pk84uz": "Wu 2017 : force de préhension et mortalité, méta-analyse (J Am Med Dir Assoc)",
 "mo94zw": "Zhao 2023 : consommation quotidienne d'alcool et mortalité, méta-analyse (JAMA Netw Open)"
 });
+
+Object.assign(I18N.fr, {
+"81it62": "Espérance de vie en bonne santé : combien d'années en pleine santé",
+"xpgm9w": "L'Organisation mondiale de la santé publie aussi l'espérance de vie en bonne santé (HALE) : le nombre d'années qu'une personne peut espérer vivre en pleine santé, après prise en compte des années vécues avec une maladie ou un handicap. Selon les estimations de l'OMS pour Israël en 2023, la HALE à la naissance était de 70,1 ans pour les hommes et de 71,9 pour les femmes (71,0 pour l'ensemble de la population). Dans la même base, l'espérance de vie à la naissance était de 80,2 pour les hommes et de 84,9 pour les femmes (82,6 pour l'ensemble).",
+"1ajzd5q": "L'écart entre les deux est d'environ 10,1 ans pour les hommes, 13,0 pour les femmes et 11,6 pour l'ensemble de la population : des années vécues, en moyenne, avec une santé moins que pleine. Entre 2015 et 2023, l'espérance de vie globale dans la base est passée de 82,0 à 82,6, alors que la HALE est restée à 71,0. Ce sont des estimations modélisées de l'OMS, et non un comptage direct, et leurs chiffres d'espérance de vie diffèrent légèrement des données du bureau central de statistique (CBS) présentées plus haut. La calculatrice estime l'espérance de vie, pas l'espérance de vie en bonne santé.",
+"1sh6fz7": "Organisation mondiale de la santé : espérance de vie en bonne santé (HALE) à la naissance, Israël 2015-2023 (GHO API)",
+"1a07fpi": "Organisation mondiale de la santé : espérance de vie à la naissance, Israël 2015-2023 (GHO API)"
+});

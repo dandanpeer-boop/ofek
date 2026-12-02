@@ -2568,3 +2568,11 @@ Object.assign(I18N.en, {
 "pk84uz": "Wu 2017: grip strength and mortality, a meta-analysis (J Am Med Dir Assoc)",
 "mo94zw": "Zhao 2023: daily alcohol intake and mortality, a meta-analysis (JAMA Netw Open)"
 });
+
+Object.assign(I18N.en, {
+"81it62": "Healthy life expectancy: how many of the years are in full health",
+"xpgm9w": "The World Health Organization also publishes healthy life expectancy (HALE): the number of years a person is expected to live in full health, after accounting for years lived with illness or disability. According to WHO estimates for Israel in 2023, HALE at birth was 70.1 years for men and 71.9 for women (71.0 for the whole population). In the same dataset, life expectancy at birth was 80.2 for men and 84.9 for women (82.6 for the whole population).",
+"1ajzd5q": "The difference between the two is about 10.1 years for men, 13.0 for women and 11.6 for the whole population: years that, on average, are lived with less than full health. Between 2015 and 2023, overall life expectancy in the dataset rose from 82.0 to 82.6, while HALE stayed at 71.0. These are modelled WHO estimates, not a direct count, and their life-expectancy figures differ slightly from the CBS data shown above. The calculator estimates life expectancy, not healthy life expectancy.",
+"1sh6fz7": "World Health Organization: healthy life expectancy (HALE) at birth, Israel 2015-2023 (GHO API)",
+"1a07fpi": "World Health Organization: life expectancy at birth, Israel 2015-2023 (GHO API)"
+});

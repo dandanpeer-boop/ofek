@@ -2566,3 +2566,11 @@ Object.assign(I18N.es, {
 "pk84uz": "Wu 2017: fuerza de agarre y mortalidad, metaanálisis (J Am Med Dir Assoc)",
 "mo94zw": "Zhao 2023: consumo diario de alcohol y mortalidad, metaanálisis (JAMA Netw Open)"
 });
+
+Object.assign(I18N.es, {
+"81it62": "Esperanza de vida saludable: cuántos de los años son en plena salud",
+"xpgm9w": "La Organización Mundial de la Salud también publica la esperanza de vida saludable (HALE): el número de años que se espera que una persona viva en plena salud, descontando los años vividos con enfermedad o discapacidad. Según las estimaciones de la OMS para Israel en 2023, la HALE al nacer fue de 70,1 años en hombres y 71,9 en mujeres (71,0 en toda la población). En el mismo conjunto de datos, la esperanza de vida al nacer fue de 80,2 en hombres y 84,9 en mujeres (82,6 en toda la población).",
+"1ajzd5q": "La diferencia entre ambas es de unos 10,1 años en hombres, 13,0 en mujeres y 11,6 en toda la población: años que, en promedio, se viven con menos de plena salud. Entre 2015 y 2023, la esperanza de vida general en el conjunto de datos subió de 82,0 a 82,6, mientras que la HALE se mantuvo en 71,0. Son estimaciones modeladas de la OMS, no un recuento directo, y sus cifras de esperanza de vida difieren ligeramente de los datos de la oficina de estadística (CBS) que se muestran arriba. La calculadora estima la esperanza de vida, no la esperanza de vida saludable.",
+"1sh6fz7": "Organización Mundial de la Salud: esperanza de vida saludable (HALE) al nacer, Israel 2015-2023 (GHO API)",
+"1a07fpi": "Organización Mundial de la Salud: esperanza de vida al nacer, Israel 2015-2023 (GHO API)"
+});
