@@ -2621,3 +2621,38 @@ Object.assign(I18N.en, {
 "2zrblk": "Selected developments in longevity research, each with a date, a level of evidence and what it does not say, plus an explanation of epigenetic clocks.",
 "4sg85h": "Longevity: what is new"
 });
+
+Object.assign(I18N.en, {
+"1ecqvxj": "Here we collect new research on longevity, in plain language. For each study we say when it was published, how much you can rely on it, and what it does not prove. We do not write about supplements or anti-aging drugs that have not been tested in people.",
+"xd8o4c": "The epigenetic clock: what it is, and why one result should not impress you",
+"egtz5n": "An epigenetic clock is a test that tries to estimate your biological age: how young or old your body seems compared with the age on your ID. The test measures tiny chemical marks on the DNA in a blood sample. There are several clocks, each with a different method: some are built to guess age (Horvath and Hannum, 2013), one combines marks of proteins in the blood and of smoking and tries to predict mortality (GrimAge, 2019), and one measures how fast the body is aging (DunedinPACE, 2022).",
+"nt12yc": "The problem: the data on how accurate the clocks are come mostly from the groups that developed them. A 2022 study found that the very same sample can give results that differ by up to 9 years because of noise in the lab, and that this can be cut to about a year and a half with a new method. A 2026 study found that even when the same person is tested several times under different conditions, for example after a meal or on a stressful day, the result is not stable. So a single result from a commercial test does not say much about your body.",
+"1p283mq": "The calculator on this site does not use an epigenetic clock. It calculates phenotypic age (PhenoAge) from ordinary blood tests, like those done at a health fund.",
+"1ma22eg": "New studies",
+"g999u0": "Blood pressure: lowering it helps even people at low risk",
+"1by5ee7": "Researchers pooled 51 trials with about 357,000 people. Each 5-point drop in the upper blood pressure number, using medication, cut the risk of a heart attack, stroke or heart failure by about 10%.",
+"6hrx67": "A summary of trials",
+"8zics1": "People at low risk gain less, and there are side effects such as blood pressure that is too low, and falls. Whether to treat is decided together with a doctor.",
+"8zuwhp": "The Blue Zones: not everywhere do people really live longer",
+"igmxn1": "Some regions of the world are known as places where many people reach the age of one hundred. A 2026 review looked at ten of them, and only in three (Sardinia, Okinawa and Nicoya in Costa Rica) do people clearly live longer than the national average.",
+"fzpw6m": "A review of existing studies",
+"11cfzc4": "This is a review, not a trial. There is still a dispute over whether the ages recorded in these regions are accurate.",
+"s0x94q": "Epigenetic clock: the result changes from test to test",
+"14qpiye": "Researchers tested 18 types of clocks. For most of them the same sample gave a similar result when the lab tested it again. But when the same people were measured several times under different conditions, for example around a meal or stress, the results were not stable.",
+"1obeduh": "A study of how reliable the test is",
+"mw3p3k": "This does not mean an epigenetic clock is worthless. It means that a single result for one person can change.",
+"qybxbc": "Highly processed food: people eat more of it",
+"z9xttq": "In a small trial, 20 adults ate a highly processed menu for two weeks and an unprocessed menu for two weeks. On the processed menu they ate about 508 more calories a day. In a summary of 18 follow-up studies, people who ate the most of this food had a 15% higher risk of dying during the follow-up period.",
+"zwiwqp": "A small trial and a summary of follow-up studies",
+"1gmybkm": "The link to mortality was found in follow-up studies, not in a trial, so it does not prove that the food itself causes it.",
+"rchk9s": "Years in poorer health: the gap exists all over the world",
+"h9fxg3": "An analysis of World Health Organization data in 183 countries found that in every region of the world people live more years than they are healthy. The size of the gap differs between regions, and according to the researchers forecast it will grow until 2100.",
+"11jm7tm": "An analysis of country data",
+"1addkyp": "These are estimates by country, not a follow-up of individuals, and the forecast is uncertain.",
+"imj2lt": "In Israel: about 11.6 years in poorer health",
+"6e34ej": "According to the World Health Organization estimate for 2023, life expectancy at birth in Israel is 82.6 years, of which 71.0 are in full health. The gap is about 10.1 years for men and about 13.0 for women.",
+"5in5k8": "An estimate by the World Health Organization",
+"1jy3gg1": "This is a calculated estimate, not a direct count, and the numbers differ slightly from those of the CBS.",
+"16quncr": "New research on longevity in plain language: each with a date, how much you can rely on it and what it does not prove, plus an explanation of epigenetic clocks.",
+"rtk2u": "Longevity"
+});

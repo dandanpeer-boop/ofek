@@ -2619,3 +2619,38 @@ Object.assign(I18N.es, {
 "2zrblk": "Novedades seleccionadas en la investigación de la longevidad, cada una con fecha, nivel de evidencia y lo que no dice, y una explicación de los relojes epigenéticos.",
 "4sg85h": "Longevity: novedades"
 });
+
+Object.assign(I18N.es, {
+"1ecqvxj": "Aquí reunimos investigaciones nuevas sobre la longevidad, en lenguaje sencillo. De cada estudio decimos cuándo se publicó, cuánto se puede confiar en él y qué no demuestra. No escribimos sobre suplementos ni fármacos antienvejecimiento que no se hayan probado en personas.",
+"xd8o4c": "El reloj epigenético: qué es y por qué no conviene fiarse de un solo resultado",
+"egtz5n": "Un reloj epigenético es una prueba que intenta estimar tu edad biológica: lo joven o mayor que parece tu cuerpo respecto a la edad de tu documento de identidad. La prueba mide pequeñas marcas químicas en el ADN de una muestra de sangre. Hay varios relojes, cada uno con un método distinto: algunos están hechos para adivinar la edad (Horvath y Hannum, 2013), uno combina marcas de proteínas en la sangre y del tabaquismo e intenta predecir la mortalidad (GrimAge, 2019), y otro mide a qué velocidad envejece el cuerpo (DunedinPACE, 2022).",
+"nt12yc": "El problema: los datos sobre la precisión de los relojes provienen sobre todo de los grupos que los desarrollaron. Un estudio de 2022 encontró que la misma muestra puede dar resultados que difieren hasta 9 años por el ruido del laboratorio, y que esto se puede reducir a un año y medio con un método nuevo. Un estudio de 2026 encontró que incluso cuando se analiza a la misma persona varias veces en condiciones distintas, por ejemplo tras una comida o en un día de estrés, el resultado no es estable. Por eso un solo resultado de una prueba comercial no dice mucho sobre tu cuerpo.",
+"1p283mq": "La calculadora de este sitio no usa un reloj epigenético. Calcula la edad fenotípica (PhenoAge) a partir de análisis de sangre habituales, como los que se hacen en la seguridad social.",
+"1ma22eg": "Estudios nuevos",
+"g999u0": "Presión arterial: bajarla ayuda incluso a quienes tienen poco riesgo",
+"1by5ee7": "Los investigadores reunieron 51 ensayos con unas 357.000 personas. Cada descenso de 5 puntos en el número alto de la presión arterial, con medicación, redujo en un 10% aproximadamente el riesgo de infarto, ictus o insuficiencia cardiaca.",
+"6hrx67": "Un resumen de ensayos",
+"8zics1": "Quienes tienen poco riesgo se benefician menos, y hay efectos secundarios como presión demasiado baja y caídas. Si tratar o no se decide junto con un médico.",
+"8zuwhp": "Las zonas azules: no en todas las personas viven realmente más",
+"igmxn1": "Hay regiones del mundo conocidas como lugares donde mucha gente llega a los cien años. Una revisión de 2026 examinó diez de ellas, y solo en tres (Cerdeña, Okinawa y Nicoya en Costa Rica) la gente vive claramente más que la media nacional.",
+"fzpw6m": "Una revisión de estudios existentes",
+"11cfzc4": "Es una revisión y no un ensayo. Todavía se discute si las edades registradas en estas regiones son exactas.",
+"s0x94q": "Reloj epigenético: el resultado cambia de una prueba a otra",
+"14qpiye": "Los investigadores probaron 18 tipos de relojes. En la mayoría, la misma muestra dio un resultado similar cuando el laboratorio la analizó de nuevo. Pero cuando se midió a las mismas personas varias veces en condiciones distintas, por ejemplo alrededor de una comida o del estrés, los resultados no fueron estables.",
+"1obeduh": "Un estudio sobre la fiabilidad de la prueba",
+"mw3p3k": "Esto no significa que un reloj epigenético carezca de valor. Significa que un solo resultado de una persona puede cambiar.",
+"qybxbc": "Alimentos muy procesados: se come más de ellos",
+"z9xttq": "En un ensayo pequeño, 20 adultos comieron dos semanas un menú muy procesado y dos semanas un menú no procesado. Con el menú procesado comieron unas 508 calorías más al día. En un resumen de 18 estudios de seguimiento, quienes más comían de estos alimentos tenían un riesgo un 15% mayor de morir durante el seguimiento.",
+"zwiwqp": "Un ensayo pequeño y un resumen de estudios de seguimiento",
+"1gmybkm": "La asociación con la mortalidad se encontró en estudios de seguimiento y no en un ensayo, por lo que no demuestra que el alimento en sí lo cause.",
+"rchk9s": "Años con peor salud: la brecha existe en todo el mundo",
+"h9fxg3": "Un análisis de datos de la Organización Mundial de la Salud en 183 países encontró que en todas las regiones del mundo la gente vive más años de los que está sana. El tamaño de la brecha difiere entre regiones y, según la proyección de los investigadores, seguirá creciendo hasta 2100.",
+"11jm7tm": "Un análisis de datos de países",
+"1addkyp": "Son estimaciones por países y no un seguimiento de personas, y la proyección es incierta.",
+"imj2lt": "En Israel: unos 11,6 años con peor salud",
+"6e34ej": "Según la estimación de la Organización Mundial de la Salud para 2023, la esperanza de vida al nacer en Israel es de 82,6 años, de los cuales 71,0 son en plena salud. La brecha es de unos 10,1 años en hombres y unos 13,0 en mujeres.",
+"5in5k8": "Una estimación de la Organización Mundial de la Salud",
+"1jy3gg1": "Es una estimación calculada y no un recuento directo, y las cifras difieren ligeramente de las de la oficina de estadística (CBS).",
+"16quncr": "Investigaciones nuevas sobre la longevidad en lenguaje sencillo: cada una con fecha, cuánto se puede confiar en ella y qué no demuestra, y una explicación de los relojes epigenéticos.",
+"rtk2u": "Longevity"
+});

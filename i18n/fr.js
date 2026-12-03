@@ -2619,3 +2619,38 @@ Object.assign(I18N.fr, {
 "2zrblk": "Nouveautés choisies de la recherche sur la longévité, chacune avec une date, un niveau de preuve et ce qu'elle ne dit pas, avec une explication des horloges épigénétiques.",
 "4sg85h": "Longevity : nouveautés"
 });
+
+Object.assign(I18N.fr, {
+"1ecqvxj": "Nous réunissons ici des recherches récentes sur la longévité, en langage simple. Pour chaque étude, nous indiquons quand elle a été publiée, dans quelle mesure on peut s'y fier et ce qu'elle ne prouve pas. Nous n'écrivons pas sur les compléments ni les médicaments antivieillissement qui n'ont pas été testés chez l'humain.",
+"xd8o4c": "L'horloge épigénétique : ce que c'est, et pourquoi un seul résultat ne doit pas vous impressionner",
+"egtz5n": "Une horloge épigénétique est un test qui tente d'estimer votre âge biologique : à quel point votre corps paraît plus jeune ou plus vieux que l'âge de votre pièce d'identité. Le test mesure de minuscules marques chimiques sur l'ADN d'un échantillon de sang. Il existe plusieurs horloges, chacune avec une méthode différente : certaines servent à deviner l'âge (Horvath et Hannum, 2013), l'une combine des marques de protéines dans le sang et du tabagisme et tente de prédire la mortalité (GrimAge, 2019), et une autre mesure la vitesse à laquelle le corps vieillit (DunedinPACE, 2022).",
+"nt12yc": "Le problème : les données sur la précision des horloges viennent surtout des groupes qui les ont conçues. Une étude de 2022 a montré qu'un même échantillon peut donner des résultats qui diffèrent jusqu'à 9 ans à cause du bruit de laboratoire, et qu'on peut réduire cela à environ un an et demi avec une nouvelle méthode. Une étude de 2026 a montré que même lorsqu'on teste la même personne plusieurs fois dans des conditions différentes, par exemple après un repas ou un jour de stress, le résultat n'est pas stable. Un résultat isolé d'un test commercial ne dit donc pas grand-chose sur votre corps.",
+"1p283mq": "La calculatrice de ce site n'utilise pas d'horloge épigénétique. Elle calcule l'âge phénotypique (PhenoAge) à partir de bilans sanguins ordinaires, comme ceux que l'on fait en caisse de santé.",
+"1ma22eg": "Nouvelles études",
+"g999u0": "Tension artérielle : la baisser aide même les personnes à faible risque",
+"1by5ee7": "Les chercheurs ont regroupé 51 essais portant sur environ 357 000 personnes. Chaque baisse de 5 points du chiffre supérieur de la tension, avec un traitement, réduisait d'environ 10 % le risque d'infarctus, d'AVC ou d'insuffisance cardiaque.",
+"6hrx67": "Une synthèse d'essais",
+"8zics1": "Les personnes à faible risque y gagnent moins, et il y a des effets secondaires comme une tension trop basse et des chutes. Traiter ou non se décide avec un médecin.",
+"8zuwhp": "Les zones bleues : on n'y vit pas vraiment plus longtemps partout",
+"igmxn1": "Certaines régions du monde sont connues comme des lieux où beaucoup de gens atteignent cent ans. Une revue de 2026 en a examiné dix, et dans trois seulement (la Sardaigne, Okinawa et Nicoya au Costa Rica) on vit nettement plus longtemps que la moyenne nationale.",
+"fzpw6m": "Une revue d'études existantes",
+"11cfzc4": "C'est une revue et non un essai. On débat encore de l'exactitude des âges enregistrés dans ces régions.",
+"s0x94q": "Horloge épigénétique : le résultat change d'un test à l'autre",
+"14qpiye": "Les chercheurs ont testé 18 types d'horloges. Pour la plupart, le même échantillon donnait un résultat semblable quand le laboratoire le retestait. Mais quand on mesurait les mêmes personnes plusieurs fois dans des conditions différentes, par exemple autour d'un repas ou du stress, les résultats n'étaient pas stables.",
+"1obeduh": "Une étude sur la fiabilité du test",
+"mw3p3k": "Cela ne veut pas dire qu'une horloge épigénétique est sans valeur. Cela veut dire qu'un résultat isolé chez une personne peut varier.",
+"qybxbc": "Aliments très transformés : on en mange davantage",
+"z9xttq": "Dans un petit essai, 20 adultes ont mangé pendant deux semaines un menu très transformé et pendant deux semaines un menu non transformé. Avec le menu transformé, ils ont mangé environ 508 calories de plus par jour. Dans une synthèse de 18 études de suivi, ceux qui en mangeaient le plus avaient un risque de décès supérieur de 15 % pendant la période de suivi.",
+"zwiwqp": "Un petit essai et une synthèse d'études de suivi",
+"1gmybkm": "Le lien avec la mortalité a été trouvé dans des études de suivi et non dans un essai, il ne prouve donc pas que l'aliment lui-même en soit la cause.",
+"rchk9s": "Années en moins bonne santé : l'écart existe partout dans le monde",
+"h9fxg3": "Une analyse des données de l'Organisation mondiale de la santé dans 183 pays a montré que dans toutes les régions du monde, les gens vivent plus d'années qu'ils ne sont en bonne santé. La taille de l'écart varie selon les régions et, d'après la projection des chercheurs, il continuera de croître jusqu'en 2100.",
+"11jm7tm": "Une analyse de données par pays",
+"1addkyp": "Ce sont des estimations par pays et non un suivi d'individus, et la projection est incertaine.",
+"imj2lt": "En Israël : environ 11,6 ans en moins bonne santé",
+"6e34ej": "Selon l'estimation de l'Organisation mondiale de la santé pour 2023, l'espérance de vie à la naissance en Israël est de 82,6 ans, dont 71,0 en pleine santé. L'écart est d'environ 10,1 ans pour les hommes et d'environ 13,0 pour les femmes.",
+"5in5k8": "Une estimation de l'Organisation mondiale de la santé",
+"1jy3gg1": "C'est une estimation calculée et non un comptage direct, et les chiffres diffèrent légèrement de ceux du bureau central de statistique (CBS).",
+"16quncr": "Recherches récentes sur la longévité en langage simple : chacune avec une date, dans quelle mesure on peut s'y fier et ce qu'elle ne prouve pas, avec une explication des horloges épigénétiques.",
+"rtk2u": "Longevity"
+});
