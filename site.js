@@ -291,6 +291,30 @@ var SiteRender = (function () {
   }
 
   /* ---------- מקורות ושיטה ---------- */
+  function news() {
+    var d = new Date(NEWS_UPDATED + 'T12:00:00');
+    var ext = function (u, l) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + l + '</a>'; };
+    var items = NEWS.map(function (x) {
+      var tp = byId(x.g);
+      return '<article class="news-item"><p class="eyebrow">' + x.d + ' · ' + x.lv + '</p><h3>' + x.t + '</h3>' +
+        '<p>' + x.f + '</p>' +
+        '<p><b class="known">' + L('מה זה לא אומר:') + '</b> ' + x.no + '</p>' +
+        '<p class="small muted">' + L('מקור:') + ' ' + ext(x.s.u, x.s.l) + (tp ? ' · <a href="' + SiteURL('topic', tp.id) + '">' + L('למדריך') + ' ' + esc(tp.title) + '</a>' : '') + '</p></article>';
+    }).join('');
+    var clocks = CLOCK_SOURCES.map(function (x) { return '<li>' + ext(x.u, x.l) + '</li>'; }).join('');
+    return '<article class="page"><p class="eyebrow">' + L('מחקר') + '</p><h1>' + L('Longevity: מה חדש במחקר') + '</h1>' +
+      '<p class="lead">' + L('התפתחויות נבחרות בתחום אריכות הימים. לכל פריט יש תאריך, רמת ראיה, ומה הוא לא אומר. אנחנו לא מדווחים כאן על תוספים או תרופות נגד הזדקנות שאין להם ניסויים בבני אדם עם תוצאות על תמותה.') + '</p>' +
+      '<p class="muted">' + L('עודכן לאחרונה:') + ' <time datetime="' + NEWS_UPDATED + '">' + d.toLocaleDateString(LANGS[LANG].locale) + '</time></p>' +
+      '<section><h2>' + L('שעונים אפיגנטיים: מה כל שעון מודד') + '</h2>' +
+        '<p>' + L('שעון אפיגנטי מעריך גיל ביולוגי ממתילציית DNA בדגימת דם. Horvath (2013) פיתח שעון שמתאים לרקמות רבות, מ-8,000 דגימות ו-353 אתרי CpG, ו-Hannum (2013) בנה מודל מדם של 656 אנשים. GrimAge (2019) מבוסס על שערוך של שבעה חלבונים בפלזמה ושל עישון, ולפי המחברים הוא מנבא תמותה טוב משעונים קודמים. DunedinPACE (2022) מודד קצב הזדקנות, ומבוסס על מעקב אחרי 19 מדדי תפקוד איברים בקוהורט דנידין.') + '</p>' +
+        '<p>' + L('הנתונים על ביצועי השעונים בפרסומים שנבדקו כאן הם של הקבוצות שפיתחו אותם. מחקר מ-2022 מצא שרעש טכני יוצר סטיות של עד 9 שנים בין שכפולים של אותו שעון, ושימוש ברכיבים ראשיים מצמצם אותן לכ-1.5 שנים. מחקר מ-2026 מצא שגם בין מדידות חוזרות בתנאים משתנים היציבות נמוכה עד בינונית. לכן אין בסיס לפרש תוצאה בודדת של בדיקה מסחרית כמידע על הגוף שלך.') + '</p>' +
+        '<p>' + L('המחשבון באתר לא משתמש בשעון אפיגנטי. הוא מחשב גיל פנוטיפי (PhenoAge) מבדיקות דם רגילות.') + ' <a href="' + SiteURL('topic', 'bioage') + '">' + L('למדריך גיל ביולוגי') + '</a></p>' +
+        '<ul class="notes">' + clocks + '</ul></section>' +
+      '<section><h2>' + L('התפתחויות') + '</h2>' + items + '</section>' +
+      '<p class="disclaimer">' + L('מידע כללי מבוסס מחקר, לא ייעוץ רפואי ולא תחליף לרופא או לרופאה. לפני שינוי משמעותי, במיוחד עם מחלה או תרופות, כדאי להתייעץ.') + '</p>' +
+      '<div class="cta-row"><a class="btn primary" href="' + SiteURL('calc') + '">' + icon('calc') + L('למחשבון') + '</a><a class="btn ghost" href="' + SiteURL('topics') + '">' + icon('book') + L('למדריכים') + '</a></div>' +
+      '</article>';
+  }
   function sources() {
     var lv = { full: L('נבדק מול הטקסט המלא'), abs: L('נבדק מול התקציר'), doc: L('מתועד, לא נבדק מחדש') };
     var rows = SOURCES.map(function (x) {
@@ -334,7 +358,7 @@ var SiteRender = (function () {
       '<p><a href="' + SiteURL('topic', C.topic) + '">' + C.link + '</a></p></article>';
   }
 
-  return { home: home, topic: topic, about: about, faq: faq, faqItems: faqItems, sources: sources, coach: coach, byId: byId, esc: esc };
+  return { home: home, topic: topic, about: about, faq: faq, faqItems: faqItems, news: news, sources: sources, coach: coach, byId: byId, esc: esc };
 })();
 
 /* ---------- בדפדפן: ציור העמוד וחיבור הסימונים ---------- */

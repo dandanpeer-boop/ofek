@@ -585,3 +585,7 @@ a { color: var(--accent); }
 .video-play:hover .vp-btn { transform: scale(1.08); }
 .vp-label { position: absolute; z-index: 1; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
 .video-note { max-width: 300px; }
+
+.news-item { border-top: 1px solid var(--line); padding: 16px 0; }
+.news-item h3 { margin: 4px 0 8px; }
+.news-item p { margin: 6px 0; }
