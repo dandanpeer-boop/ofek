@@ -39,7 +39,7 @@ Link to the specific guide page. The calculator runs entirely in the browser; an
 - [קשרים חברתיים](https://myyearsleft.com/social/): למה חברים ומשפחה נמצאים ברשימה ליד עישון ותנועה.
 - [בריאות המוח](https://myyearsleft.com/brain/): מה המחקר אומר על הפחתת הסיכון לירידה קוגניטיבית ולדמנציה.
 - [עישון ואלכוהול](https://myyearsleft.com/habits/): כמה שנים מחזירה הפסקת עישון, ואיפה עובר הגבול באלכוהול.
-- [משקל ו-BMI](https://myyearsleft.com/weight/): איך BMI קשור לסיכון לתמותה, ומה הממצאים אומרים על עודף משקל.
+- [משקל ו-BMI](https://myyearsleft.com/weight/): איך BMI קשור לסיכון למות, ומה הממצאים אומרים על עודף משקל.
 - [גיל ביולוגי](https://myyearsleft.com/bioage/): איך מחשבים גיל ביולוגי מתשעה ערכים בבדיקת דם, וכמה הוא מנבא.
 - [תוחלת חיים בישראל](https://myyearsleft.com/israel/): תוחלת החיים בישראל לפי הלמ"ס ו-WHO, ומה היא אומרת בכל גיל.
 - [בריאות הפה](https://myyearsleft.com/oral/): מחלת חניכיים, אובדן שיניים וחוט דנטלי: מה הקשר לתוחלת החיים ומה לא נבדק.
