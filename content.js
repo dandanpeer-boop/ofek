@@ -457,7 +457,7 @@ var TOPICS = [
     ]
   },
   {
-    id: 'israel', title: L('תוחלת חיים בישראל'), seoTitle: L('תוחלת חיים בישראל לפי גיל ומין: הנתונים העדכניים'), icon: 'people', hue: 210, mins: 4,
+    id: 'israel', title: L('תוחלת חיים בישראל'), seoTitle: L('תוחלת חיים בישראל 2023: גברים 81.0, נשים 85.5 (לפי הלמ"ס)'), seoDesc: L('תוחלת החיים בישראל ב-2023 לפי הלמ"ס: 81.0 שנים לגברים ו-85.5 לנשים. לפי גיל ומין, מה היא אומרת בכל גיל, ומחשבון חינם שמתאים אותה אליך.'), icon: 'people', hue: 210, mins: 4,
     short: L('תוחלת החיים בישראל לפי הלמ"ס ו-WHO, ומה היא אומרת בכל גיל.'),
     answer: L('לפי הלמ"ס, תוחלת החיים בישראל ב-2023 הייתה 81.0 שנים לגברים ו-85.5 לנשים. בלי הנהרגים במלחמת "חרבות ברזל" היא הייתה 81.7 ו-85.7.'),
     lead: L('תוחלת חיים היא ממוצע של קבוצה ולא תחזית לאדם מסוים. כדי להבין אותה צריך לדעת איזה נתון מסתכלים עליו: מי מדד אותו, לאיזו שנה, ולאיזה גיל.'),
@@ -525,7 +525,7 @@ var TOPICS = [
     ]
   },
   {
-    id: 'uk', title: L('Life expectancy in the United Kingdom'), seoTitle: L('Life expectancy in the UK by age and sex: latest ONS data'), icon: 'people', hue: 225, mins: 3, langs: ['en'],
+    id: 'uk', title: L('Life expectancy in the United Kingdom'), seoTitle: L('UK life expectancy: 79.1 years for men, 83.0 for women (ONS 2022 to 2024)'), seoDesc: L('UK life expectancy by age and sex from the ONS: 79.1 years for males and 83.0 for females at birth, and 18.7 and 21.2 more years at 65. Plus a free calculator that adjusts the figures to your habits.'), icon: 'people', hue: 225, mins: 3, langs: ['en'],
     short: L('Life expectancy in the UK according to the ONS, and what it means at age 65.'),
     answer: L('According to the ONS, life expectancy at birth in the UK for 2022 to 2024 was 79.1 years for males and 83.0 years for females.'),
     lead: L('Life expectancy is a group average, not a forecast for one person. These figures come from the Office for National Statistics (ONS) and describe a three-year period.'),

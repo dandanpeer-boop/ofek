@@ -2801,3 +2801,8 @@ Object.assign(I18N.en, {
 "67xknv": "According to a pooling of 239 cohort studies with more than 10 million people (Global BMI Mortality Collaboration, Lancet 2016), a BMI in the range 18.5–25 was linked to the lowest risk of dying, and the risk rises with obesity.",
 "1wlgfte": "The coach does not give calorie targets, drugs or doses, and does not promise a result. The plan focuses on small changes and moderate weight loss."
 });
+
+Object.assign(I18N.en, {
+"omevgt": "Life expectancy in Israel 2023: men 81.0, women 85.5 (CBS)",
+"1nz0kaz": "Life expectancy in Israel in 2023 according to the CBS: 81.0 years for men and 85.5 for women. By age and sex, what it means at each age, and a free calculator that adjusts it to you."
+});

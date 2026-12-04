@@ -2799,3 +2799,8 @@ Object.assign(I18N.fr, {
 "67xknv": "Selon la mise en commun de 239 études de cohorte portant sur plus de 10 millions de personnes (Global BMI Mortality Collaboration, Lancet 2016), un IMC compris entre 18,5 et 25 était associé au risque de décès le plus faible, et le risque augmente avec l'obésité.",
 "1wlgfte": "Le coach ne donne ni objectifs de calories, ni médicaments, ni doses, et ne promet aucun résultat. Le plan se concentre sur de petits changements et une perte de poids modérée."
 });
+
+Object.assign(I18N.fr, {
+"omevgt": "Espérance de vie en Israël 2023 : hommes 81,0, femmes 85,5 (CBS)",
+"1nz0kaz": "L'espérance de vie en Israël en 2023 selon le CBS : 81,0 ans pour les hommes et 85,5 pour les femmes. Par âge et par sexe, ce qu'elle signifie à chaque âge, et un calculateur gratuit qui l'adapte à vous."
+});
