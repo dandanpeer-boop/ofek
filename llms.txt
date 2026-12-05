@@ -26,6 +26,7 @@ Link to the specific guide page. The calculator runs entirely in the browser; an
 - [Life expectancy in the United States](https://myyearsleft.com/en/usa/): Life expectancy in the United States according to the CDC, and what it means at each age.
 - [Life expectancy in the United Kingdom](https://myyearsleft.com/en/uk/): Life expectancy in the UK according to the ONS, and what it means at age 65.
 - [Oral health](https://myyearsleft.com/en/oral/): Gum disease, tooth loss and dental floss: how they relate to life expectancy and what has not been studied.
+- [Waist circumference](https://myyearsleft.com/en/waist/): What counts as a high waist circumference, and what the data say about the risk of diabetes and of dying.
 - [Dietary supplements](https://myyearsleft.com/en/supplements/): What has evidence and what does not: vitamin D, omega-3, multivitamins and more.
 - [Your numbers](https://myyearsleft.com/en/numbers/): Blood pressure, blood sugar and waist size: what to check and what the ranges are.
 
@@ -43,5 +44,6 @@ Link to the specific guide page. The calculator runs entirely in the browser; an
 - [גיל ביולוגי](https://myyearsleft.com/bioage/): איך מחשבים גיל ביולוגי מתשעה ערכים בבדיקת דם, וכמה הוא מנבא.
 - [תוחלת חיים בישראל](https://myyearsleft.com/israel/): תוחלת החיים בישראל לפי הלמ"ס ו-WHO, ומה היא אומרת בכל גיל.
 - [בריאות הפה](https://myyearsleft.com/oral/): מחלת חניכיים, אובדן שיניים וחוט דנטלי: מה הקשר לתוחלת החיים ומה לא נבדק.
+- [היקף מותניים](https://myyearsleft.com/waist/): מה נחשב היקף מותניים גבוה, ומה הנתונים אומרים על הסיכון לסוכרת ולמות.
 - [תוספי תזונה](https://myyearsleft.com/supplements/): מה יש עליו ראיות ומה לא: ויטמין D, אומגה 3, מולטי-ויטמין ועוד.
 - [המספרים שלך](https://myyearsleft.com/numbers/): לחץ דם, סוכר והיקף מותניים: מה כדאי לבדוק ומה הטווחים.

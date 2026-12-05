@@ -361,7 +361,7 @@ var TOPICS = [
     ]
   },
   {
-    id: 'weight', title: L('משקל ו-BMI'), seoTitle: L('כמה שנים מוריד עודף משקל? BMI וסיכון למות'), icon: 'sliders', hue: 28, mins: 4,
+    id: 'weight', title: L('משקל ו-BMI'), seoTitle: L('BMI תקין לפי גיל ומין: הטווח, ומה הוא אומר על הסיכון למות'), seoDesc: L('BMI תקין הוא 18.5 עד 24.9 לפי ארגון הבריאות העולמי, בלי הבדל בין גברים לנשים. מה הנתונים אומרים על עודף משקל, גם אחרי גיל 65, ומחשבון חינם.'), icon: 'sliders', hue: 28, mins: 4,
     short: L('איך BMI קשור לסיכון למות, ומה הממצאים אומרים על עודף משקל.'),
     answer: L('BMI בטווח 18.5–25 נקשר לסיכון הנמוך ביותר. בגברים עודף משקל נקשר לסיכון גבוה ב-12%, והשמנה דרגה 2 לסיכון גבוה פי 2.68.'),
     lead: L('הקשר בין משקל לסיכון למות דומה לאות U: הסיכון נמוך בטווח ה-BMI הבריא ועולה בשני הצדדים, ובעיקר בהשמנה. הנתונים כאן מגיעים מאיחוד של 239 מחקרי מעקב ביותר מ-10 מיליון איש, ולכן הם מהמבוססים בתחום.'),
@@ -372,6 +372,8 @@ var TOPICS = [
     ],
     sections: [
       { h: L('איך מגדירים עודף משקל'), p: [L('לפי ארגון הבריאות העולמי, BMI מתחת ל-18.5 הוא תת-משקל, 18.5 עד 24.9 הוא טווח תקין, 25 עד 29.9 הוא עודף משקל, ו-30 ומעלה הוא השמנה: דרגה 1 (30–34.9), דרגה 2 (35–39.9) ודרגה 3 (40 ומעלה). זו החלוקה שבה השתמשו במחקר, ולכן המספרים כאן מתייחסים לקבוצות האלה.')] },
+      { h: L('BMI תקין לפי גיל ומין'), p: [L('בהגדרה של ארגון הבריאות העולמי לבוגרים, הספים זהים לגברים ולנשים בכל גיל: BMI מ-18.5 עד 24.9 הוא טווח תקין, 25 ומעלה הוא עודף משקל ו-30 ומעלה הוא השמנה. אין טווח תקין נפרד לגברים ולנשים. לילדים ולבני נוער בגילים 5 עד 19 לא משתמשים בספים האלה, אלא משווים את ה-BMI לעקומות גדילה לפי גיל.'), L('מה כן שונה בין קבוצות הוא הסיכון בכל טווח. למשל, בנתונים שלמטה, בעודף משקל הסיכון למות גבוה ב-12% בגברים וב-8% בנשים[[יחס סיכון 1.12 בגברים ו-1.08 בנשים]].')] },
+      { h: L('BMI תקין אחרי גיל 65'), p: [L('בסיכום של 32 מחקרים על כ-198 אלף אנשים בני 65 ומעלה (Winter 2014), בהשוואה ל-BMI של 23.0 עד 23.9 הסיכון למות היה גבוה ב-12% ב-BMI של 21.0 עד 21.9, וגבוה ב-19% ב-BMI של 20.0 עד 20.9[[יחס סיכון 1.12 (טווח ביטחון 1.10–1.13) ו-1.19 (1.17–1.22)]]. עודף משקל לא נקשר לסיכון גבוה יותר, והסיכון התחיל לעלות רק מעל BMI של כ-33.'), L('החוקרים ממליצים לעקוב אחרי המשקל בגיל הזה ולטפל מהר בסיבות שאפשר לתקן לירידה במשקל. אלה מחקרי מעקב ולא הוכחה לכך שהעלאת משקל מאריכה חיים. המחקר הזה לא נכלל בחישוב במחשבון.')] },
       { h: L('מה הנתונים אומרים'), p: [L('ב-Global BMI Mortality Collaboration (Lancet 2016) נותחו אנשים שלא עישנו ולא סבלו ממחלה כרונית, ללא חמש שנות המעקב הראשונות. ביחס ל-BMI בין 18.5 ל-25, הסיכון למות מכל סיבה היה: בגברים 1.12 בעודף משקל, ו-1.70, 2.68 ו-4.24 בהשמנה דרגה 1, 2 ו-3. בנשים: 1.08, 1.37, 1.86 ו-2.73.')] },
       { h: L('איך לקרוא יחס סיכון'), p: [L('יחס סיכון של 1.12 אומר שבכל גיל, קצב המוות בקבוצה גבוה ב-12% מהקצב בקבוצה שבטווח התקין. זה לא אומר ש-12% מהאנשים ימותו. ככל שהיחס קרוב ל-1, ההבדל קטן; יחס של 2.68 אומר פי 2.68 מהקצב.')] },
       { h: L('דוגמה לקריאה'), p: [L('גבר או אישה עם BMI של 32 נמצאים בהשמנה דרגה 1, ולכן חל עליהם היחס של דרגה 1 לפי המין, כפי שמופיע ב"מה הנתונים אומרים". אלה יחסי סיכון לקבוצה ולא תחזית אישית, והמחשבון משלב אותם עם הגיל, העישון, בדיקות הדם ושאר הגורמים.')] },
@@ -399,7 +401,8 @@ var TOPICS = [
     sources: [
       { l: L('Global BMI Mortality Collaboration 2016: BMI ותמותה (Lancet)'), u: 'https://doi.org/10.1016/S0140-6736(16)30175-1' },
       { l: L('Cerhan 2014: היקף מותניים ותמותה (Mayo Clin Proc)'), u: 'https://pubmed.ncbi.nlm.nih.gov/?term=Cerhan+Waist+circumference+mortality+Mayo+Clin+Proc+2014' },
-      { l: L('ארגון הבריאות העולמי: השמנה ועודף משקל'), u: 'https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight' }
+      { l: L('ארגון הבריאות העולמי: השמנה ועודף משקל'), u: 'https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight' },
+      { l: L('Winter 2014: BMI וסיכון למות במבוגרים בני 65 ומעלה, סיכום של מחקרים (Am J Clin Nutr)'), u: 'https://pubmed.ncbi.nlm.nih.gov/24452240/' }
     ]
   },
   {
@@ -536,9 +539,14 @@ var TOPICS = [
     ],
     sections: [
       { h: L('The latest figures'), p: [L('The ONS release National life tables, life expectancy in the UK: 2022 to 2024 (published 10 December 2025) gives life expectancy at birth of 79.1 years for males and 83.0 years for females. At age 65 it is 18.7 more years for males and 21.2 for females.')] },
+      { h: L('Male and female life expectancy in the UK'), p: [L('For 2022 to 2024, life expectancy at birth was 79.1 years for males and 83.0 for females, a gap of 3.9 years. The ONS reports that the gap narrowed from 6.0 years in 1980 to 1982 to 3.7 years in 2012 to 2014, and has widened slightly since.')] },
+      { h: L('Life expectancy by age'), p: [L('Life expectancy changes as you get older, because everyone who is still alive has already got through the risks of earlier years. At birth it is 79.1 years for males and 83.0 for females. At age 65 it is a further 18.7 years for males and 21.2 for females.'), L('Adding those to 65 gives about 83.7 years for males and 86.2 for females, so a person who reaches 65 can expect to live longer than the figure at birth. That addition is our own arithmetic, not an ONS figure. The ONS publishes a full table for every single age in the datasets linked from its bulletin; the calculator uses your exact age and sex.')] },
       { h: L('Three-year periods and single years'), p: [L('The ONS publishes three-year period tables. For 2024 alone, life expectancy at birth was 79.4 years for males and 83.3 for females. A single year is noisier, which is why the ONS uses three years for its main figures.')] },
       { h: L('Compared with 2019 to 2021'), p: [L('For 2019 to 2021 the ONS figures were 78.7 years for males and 82.7 for females at birth, and 18.3 and 20.8 more years at 65. The ONS describes the gains since then as 21 weeks for males and 18 weeks for females at birth.')] },
+      { h: L('Has UK life expectancy stopped rising?'), p: [L('The ONS says life expectancy in the UK has been virtually unchanged for the last 10 years, after sustained increases in the decades before. Mortality was higher during 2020, 2021 and 2022 because of the coronavirus pandemic, which lowered the estimates.'), L('In 2022 to 2024, female life expectancy at birth was back at its 2017 to 2019 level. Male life expectancy was still slightly below it, by no more than 10 weeks (0.2 years) in any UK country.')] },
       { h: L('What a period life table means'), p: [L('The ONS notes that period life tables do not give a true estimate of how long someone can expect to live on average. They show what would happen if today\'s death rates stayed the same for a person\'s whole life.')] },
+      { h: L('Period and cohort life expectancy'), p: [L('The figures on this page are period figures. The ONS also publishes cohort life expectancy, which allows for future improvements or worsening in death rates, and has its own calculator for it. The ONS describes the two types in a separate methodology note, so check which one a number refers to before comparing.')] },
+      { h: L('More people are reaching 90'), p: [L('The ONS estimates that 625,000 people in the UK were aged 90 or over in 2024, up 53.7% since 2004, and that the number of centenarians doubled over the same period to 16,600. It attributes this largely to improvements in life expectancy and to past birth patterns.')] },
       { h: L('What this does not tell you'), p: [L('A national average ignores your own habits, test results and family history. To see what the number looks like for you, the calculator starts from a life table for your age and sex and adjusts it to your habits and tests.')] }
     ],
     actions: [
@@ -600,6 +608,41 @@ var TOPICS = [
       { l: L('Aminoshariae 2024: אובדן שיניים ותמותה מלב וכלי דם'), u: 'https://pubmed.ncbi.nlm.nih.gov/38945200/' },
       { l: L('Li 2017: טיפול בחניכיים ומחלות לב (Cochrane)'), u: 'https://pubmed.ncbi.nlm.nih.gov/29112241/' },
       { l: L('Simpson 2015: טיפול בחניכיים ובקרת סוכר (Cochrane)'), u: 'https://pubmed.ncbi.nlm.nih.gov/26545069/' }
+    ]
+  },
+  {
+    id: 'waist', title: L('היקף מותניים'), seoTitle: L('היקף מותניים תקין לגברים ולנשים: הספים ומה הנתונים אומרים'), seoDesc: L('היקף מותניים של עד 94 ס"מ בגברים ועד 80 בנשים נחשב נמוך לפי הספים של ארגון הבריאות העולמי, ומעל 102 ו-88 גבוה. מה הנתונים אומרים על הסיכון, ומחשבון חינם.'), icon: 'sliders', hue: 160, mins: 3,
+    short: L('מה נחשב היקף מותניים גבוה, ומה הנתונים אומרים על הסיכון לסוכרת ולמות.'),
+    answer: L('בספים של ארגון הבריאות העולמי, היקף מותניים של עד 94 ס"מ בגברים ועד 80 ס"מ בנשים נחשב נמוך, ומעל 102 ס"מ בגברים ומעל 88 ס"מ בנשים נחשב גבוה.'),
+    lead: L('היקף מותניים מראה איפה השומן בגוף, וזה מידע ש-BMI לא נותן. אלה ספים של קבוצות סיכון, לא אבחנה.'),
+    facts: [
+      { n: '94 / 80', u: L('ס"מ'), t: L('הסף העליון של היקף מותניים נמוך, בגברים ובנשים'), s: 0 },
+      { n: '102 / 88', u: L('ס"מ'), t: L('מעל הערכים האלה ההיקף נחשב גבוה, בגברים ובנשים'), s: 0 },
+      { n: '5.48', u: L('סיכון יחסי'), t: L('לפתח סוכרת סוג 2 בהיקף גבוה, לעומת היקף נמוך'), s: 0 }
+    ],
+    sections: [
+      { h: L('הספים'), p: [L('לפי הספים של ארגון הבריאות העולמי, כפי שהשתמשו בהם במחקר Biobank הבריטי, בגברים היקף של עד 94 ס"מ נחשב נמוך, 95 עד 102 בינוני, ומעל 102 גבוה. בנשים: עד 80 נמוך, 81 עד 88 בינוני, ומעל 88 גבוה.'), L('לא קראנו את הדו"ח של ארגון הבריאות העולמי עצמו. הספים כאן לקוחים מהאופן שבו הם מצוטטים במחקר הבריטי.')] },
+      { h: L('מה הנתונים אומרים על סוכרת'), p: [L('במחקר Biobank הבריטי, 483,578 מבוגרים בני 40 עד 69 נעקבו כ-13 שנים. בהשוואה למי שהיקף המותניים שלהם נמוך, הסיכון לפתח סוכרת סוג 2 היה גבוה פי 2.11 בהיקף בינוני ופי 5.48 בהיקף גבוה[[סיכון יחסי 2.11 (טווח ביטחון 2.03–2.19) ו-5.48 (5.30–5.66), אחרי התחשבות בגורמים נוספים]]. זה סיכון לסוכרת ולא סיכון למות, וזה מחקר מעקב: הוא מראה קשר ולא הוכחה לסיבה.')] },
+      { h: L('מה הנתונים אומרים על הסיכון למות'), p: [L('במחקר מאוחד של Cerhan (Mayo Clin Proc 2014), כל 5 ס"מ נוספים בהיקף המותניים נקשרו בעלייה של כ-7% עד 9% בסיכון למות. המספר לקוח מתקציר המחקר.')] },
+      { h: L('למה למדוד מותניים כשיש BMI'), p: [L('BMI לא מבחין בין שומן לשריר, ולא אומר איפה השומן. היקף מותניים מנבא את הסיכון למות גם אחרי התחשבות ב-BMI, ולכן הוא עוזר להבחין בין אנשים עם אותו BMI.')] },
+      { h: L('הספים הם לא גבול בין בריא לחולה'), p: [L('בהסכמה בינלאומית על הגדרת התסמונת המטבולית נקבע שאפשר להשתמש בספים לאומיים או אזוריים להיקף מותניים, והספים משתנים לפי מוצא. לכן הערך שלך כדאי להבין יחד עם רופא או רופאה. המדריך הזה לא מתאים את הספים לאוכלוסייה בישראל.')] },
+      { h: L('איך מודדים'), p: [L('במחשבון מזינים מדידה בגובה הטבור. מדידה בנקודה אחרת נותנת מספר שונה, ולכן כדאי למדוד כל פעם באותו אופן.')] },
+      { h: L('מתי כדאי לדבר עם רופא או רופאה'), p: [L('כדאי לדבר עם רופא או רופאה כשהיקף המותניים מעל הסף הגבוה, ובמיוחד יחד עם לחץ דם גבוה או סוכר גבוה. רופא או רופאה יכולים להעריך את התמונה כולה ולהציע טיפול מותאם.')] }
+    ],
+    actions: [
+      { t: L('למדוד היקף מותניים'), h: L('בגובה הטבור, תמיד באותו אופן, ולהזין במחשבון.') },
+      { t: L('לבדוק גם BMI'), h: L('שני המדדים יחד נותנים תמונה מלאה יותר.') },
+      { t: L('להתייעץ'), h: L('היקף מעל הסף הגבוה, בעיקר עם לחץ דם או סוכר גבוהים, הוא סיבה לדבר עם רופא או רופאה.') }
+    ],
+    myths: [
+      { m: L('היקף מותניים של 95 ס"מ בגבר הוא סימן למחלה'), f: L('הספים הם קבוצות סיכון ולא אבחנה, והם משתנים לפי מוצא.') },
+      { m: L('אם ה-BMI תקין, היקף המותניים לא משנה'), f: L('היקף מותניים מנבא את הסיכון למות גם אחרי התחשבות ב-BMI (Cerhan 2014).') }
+    ],
+    model: L('נכלל במחשבון: היקף מותניים, כאחד הגורמים בחישוב. הערך נכנס יחד עם BMI.'),
+    sources: [
+      { l: L('Wirler 2026: היקף מותניים, כוח אחיזה וסוכרת סוג 2 ב-UK Biobank'), u: 'https://pubmed.ncbi.nlm.nih.gov/42098747/' },
+      { l: L('Cerhan 2014: היקף מותניים ותמותה (Mayo Clin Proc)'), u: 'https://pubmed.ncbi.nlm.nih.gov/?term=Cerhan+Waist+circumference+mortality+Mayo+Clin+Proc+2014' },
+      { l: L('Alberti 2009: הסכמה בינלאומית על הגדרת התסמונת המטבולית'), u: 'https://pubmed.ncbi.nlm.nih.gov/19805654/' }
     ]
   },
   {
