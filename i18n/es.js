@@ -2852,3 +2852,11 @@ Object.assign(I18N.es, {
 "1px7ha1": "Qué comprobar sobre un suplemento: una afirmación como «alarga la vida» requiere investigación en personas que haya analizado enfermedades o mortalidad, no solo marcadores en sangre o experimentos con ratones. Y lo que conviene hacer antes: invertir en hábitos con evidencia, como el sueño, el movimiento y la alimentación (véanse las guías).",
 "17r6319": "La asociación con la mortalidad se encontró en estudios de seguimiento y no en un ensayo, por lo que no demuestra que el alimento en sí lo cause."
 });
+
+Object.assign(I18N.es, {
+"152m5o3": "El malestar psicológico está ligado a la salud física. En el estudio de Russ (BMJ 2012), el riesgo de muerte subía paso a paso a medida que el malestar era mayor, incluso en niveles bajos. Es una asociación estadística, pero basta para tomarse en serio la salud mental.",
+"1m7zzv6": "Los estudios antiguos mostraban una curva en forma de J: quienes bebían poco parecían más sanos que quienes no bebían nada. Una revisión sistemática con metarregresión de 87 estudios y unos 4 millones de participantes (Stockwell 2016) encontró que una de las razones es el grupo con el que se compara. Entre los que no bebían había personas que habían dejado de beber, a menudo por enfermedad, y tienen un riesgo mayor (RR 1,22).",
+"1jf6lj6": "La fórmula de Levine usa la edad y estos nueve valores. El peso de cada valor se derivó de un modelo estadístico con datos estadounidenses, y la fórmula completa se ha publicado, incluida una corrección de 2019.",
+"vopsde": "No es un diagnóstico ni una medida de tu \"edad verdadera\". Es una medida estadística de grupos: personas con el mismo valor están en promedio en cierto riesgo, y un individuo puede estar lejos del promedio. Los valores varían de un análisis a otro, y uno hecho durante una enfermedad aguda, por ejemplo con PCR alta, distorsionará el resultado.",
+"b75suz": "La enfermedad de las encías se asoció con un riesgo aproximadamente 31% mayor de morir, pero es una asociación estadística: no se ha demostrado que tratarla alargue la vida. El hilo dental redujo la inflamación leve de las encías, con pruebas de baja calidad."
+});

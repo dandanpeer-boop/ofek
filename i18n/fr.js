@@ -2852,3 +2852,11 @@ Object.assign(I18N.fr, {
 "1px7ha1": "Ce qu'il faut vérifier sur un complément : une allégation comme « prolonge la vie » exige des recherches chez l'humain portant sur les maladies ou la mortalité, pas seulement sur des marqueurs sanguins ou des expériences chez la souris. Et ce qu'il vaut mieux faire d'abord : investir dans des habitudes appuyées par des preuves, comme le sommeil, le mouvement et l'alimentation (voir les guides).",
 "17r6319": "Le lien avec la mortalité a été trouvé dans des études de suivi et non dans un essai, il ne prouve donc pas que l'aliment lui-même en soit la cause."
 });
+
+Object.assign(I18N.fr, {
+"152m5o3": "La détresse psychologique est liée à la santé physique. Dans l'étude de Russ (BMJ 2012), le risque de décès augmentait progressivement avec la détresse, même à des niveaux faibles. C'est une association statistique, mais elle suffit pour prendre la santé mentale au sérieux.",
+"1m7zzv6": "Les anciennes études montraient une courbe en J : ceux qui buvaient un peu semblaient en meilleure santé que ceux qui ne buvaient pas du tout. Une revue systématique avec méta-régression de 87 études et environ 4 millions de participants (Stockwell 2016) a constaté qu'une des raisons est le groupe de comparaison. Les non-buveurs comprenaient des personnes qui avaient arrêté de boire, souvent à cause d'une maladie, et dont le risque est plus élevé (RR 1,22).",
+"1jf6lj6": "La formule de Levine utilise l'âge et ces neuf valeurs. Le poids de chaque valeur a été tiré d'un modèle statistique sur des données américaines, et la formule complète a été publiée, y compris une correction de 2019.",
+"vopsde": "Ce n'est ni un diagnostic ni une mesure de votre « âge réel ». C'est une mesure statistique de groupes : des personnes ayant la même valeur sont en moyenne à un certain risque, et un individu peut s'écarter de la moyenne. Les valeurs varient d'une prise de sang à l'autre, et un bilan réalisé pendant une maladie aiguë, par exemple avec une CRP élevée, fausse le résultat.",
+"b75suz": "La maladie des gencives était associée à un risque de décès supérieur d'environ 31 %, mais c'est une association statistique : il n'a pas été montré que la traiter allonge la vie. Le fil dentaire a réduit l'inflammation légère des gencives, avec des preuves de faible qualité."
+});

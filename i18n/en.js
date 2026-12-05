@@ -2854,3 +2854,11 @@ Object.assign(I18N.en, {
 "1px7ha1": "What to check about a supplement: a claim such as \"extends life\" needs research in humans that looked at disease or mortality, not only blood markers or experiments in mice. And what is better to do first: invest in habits with evidence, such as sleep, movement and nutrition (see the guides).",
 "17r6319": "The link to mortality was found in follow-up studies, not in a trial, so it does not prove that the food itself causes it."
 });
+
+Object.assign(I18N.en, {
+"152m5o3": "Psychological distress is linked to physical health. In Russ's study (BMJ 2012), the risk of death rose step by step as distress got higher, even at low levels. It is a statistical association, but it is enough to take mental health seriously.",
+"1m7zzv6": "Older studies showed a J-shaped curve: people who drank a little looked healthier than people who did not drink at all. A systematic review with meta-regression of 87 studies and about 4 million participants (Stockwell 2016) found that one reason is the group they are compared with. The non-drinkers included people who had stopped drinking, often because of illness, and they are at higher risk (RR 1.22).",
+"1jf6lj6": "Levine's formula uses age and these nine values. The weight of each value was derived from a statistical model on American data, and the whole formula has been published, including a 2019 correction.",
+"vopsde": "It is not a diagnosis and not a measure of your \"true age\". It is a statistical measure of groups: people with the same value are on average at a certain risk, and an individual can be far from the average. Values vary from test to test, and a test taken during acute illness, for example with a high CRP, will distort the result.",
+"b75suz": "Gum disease was linked to about a 31% higher risk of dying, but this is a statistical association: it has not been shown that treating it extends life. Dental floss reduced mild gum inflammation, with low-quality evidence."
+});
