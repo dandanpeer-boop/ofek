@@ -190,7 +190,7 @@ var SiteRender = (function () {
         (t.id === 'weight' ? '<p><a class="btn ghost" href="' + SiteURL('coach', 'weight') + '">' + L('למאמן המשקל והתזונה: תוכנית אישית') + '</a></p>' : '') +
         (t.id === 'habits' ? '<p><a class="btn ghost" href="' + SiteURL('coach', 'alcohol') + '">' + L('למאמן הפחתת האלכוהול: תוכנית אישית') + '</a></p>' : '') +
         (t.id === 'habits' ? '<p><a class="btn ghost" href="' + SiteURL('coach', 'smoking') + '">' + L('למאמן הגמילה מעישון: תוכנית אישית') + '</a></p>' : '') +
-        '<p class="topic-meta">' + t.mins + ' ' + L('דקות קריאה') + ' · ' + t.sources.length + ' ' + L('מקורות') + ' · ' + L('עודכן בנובמבר 2026') + '</p>' +
+        '<p class="topic-meta">' + t.mins + ' ' + L('דקות קריאה') + ' · ' + t.sources.length + ' ' + L('מקורות') + ' · ' + L('עודכן לאחרונה:') + ' ' + new Date(GUIDES_UPDATED + 'T12:00:00').toLocaleDateString(LANGS[LANG].locale, { month: 'long', year: 'numeric' }) + '</p>' +
       '</div></header>' +
 
       '<div class="topic-body">' +
