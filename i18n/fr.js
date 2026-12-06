@@ -2906,3 +2906,26 @@ Object.assign(I18N.fr, {
 "1hhr8o4": "Wirler 2026 : tour de taille, force de préhension et diabète de type 2 dans UK Biobank",
 "10hk9n3": "Alberti 2009 : consensus international sur la définition du syndrome métabolique"
 });
+
+Object.assign(I18N.fr, {
+"kap7g6": "Un tour de taille jusqu'à 94 cm chez les hommes et jusqu'à 80 cm chez les femmes est considéré comme faible selon les seuils couramment utilisés, et au-dessus de 102 et 88 cm comme élevé. Ce que dit le rapport de l'Organisation mondiale de la santé, ce que disent les données sur le risque, et un calculateur gratuit.",
+"dt2iwv": "Selon les seuils couramment utilisés, un tour de taille jusqu'à 94 cm chez les hommes et jusqu'à 80 cm chez les femmes est considéré comme faible, et au-dessus de 102 cm chez les hommes et de 88 cm chez les femmes comme élevé. Le rapport de l'Organisation mondiale de la santé indique que ces seuils lui sont généralement attribués, mais qu'ils n'étaient qu'un exemple et non une recommandation.",
+"1gyzrj2": "Selon les seuils couramment utilisés, chez les hommes un tour de taille jusqu'à 94 cm est considéré comme faible, de 95 à 102 comme intermédiaire, et au-dessus de 102 comme élevé. Chez les femmes : jusqu'à 80 est faible, de 81 à 88 intermédiaire, et au-dessus de 88 élevé. L'étude britannique Biobank a fait la même répartition.",
+"me9maz": "Le rapport d'une consultation d'experts de l'Organisation mondiale de la santé (2008) indique que ces seuils sont généralement attribués à l'organisation. Ils proviennent d'un exemple figurant dans un précédent rapport de l'OMS, datant de 2000, fondé sur une étude néerlandaise d'environ 4 900 personnes âgées de 20 à 59 ans, et le rapport souligne qu'il ne s'agissait que d'un exemple et non d'une recommandation de l'organisation.",
+"6i8sod": "Seuils selon les organisations et les populations",
+"100ztit": "La Fédération internationale du diabète (IDF) fixe 94 cm pour les hommes et 80 pour les femmes d'origine européenne, et 90 pour les hommes et 80 pour les femmes d'origine sud-asiatique, chinoise et japonaise. Le programme américain NCEP utilise 102 pour les hommes et 88 pour les femmes. Dans le consensus international sur le syndrome métabolique, il a été convenu que des seuils nationaux ou régionaux peuvent être utilisés.",
+"320quh": "Le rapport de l'Organisation mondiale de la santé note que les seuils couramment utilisés reposaient surtout sur des études menées dans des populations d'origine européenne, et qu'on ne sait pas encore si les seuils devraient différer selon le sexe, l'âge et la population. Les seuils sont des groupes à risque, pas une frontière entre bonne santé et maladie, il vaut donc mieux comprendre votre propre valeur avec un médecin. Ce guide n'adapte pas les seuils à la population d'Israël.",
+"1wihtu9": "Selon les recommandations de l'Organisation mondiale de la santé, on mesure à mi-distance entre le bord inférieur de la dernière côte palpable et le haut de l'os iliaque. On mesure debout, le poids réparti également sur les deux pieds, à la fin d'une expiration normale, avec un mètre ruban non extensible. On mesure deux fois et, si l'écart est d'au plus 1 cm, on prend la moyenne.",
+"awz73r": "Le rapport note qu'une mesure au niveau du nombril peut sous-estimer le tour de taille. Le calculateur demande actuellement une mesure au niveau du nombril.",
+"8g04yp": "À mi-distance entre la dernière côte et l'os iliaque, toujours de la même façon, puis le saisir dans le calculateur.",
+"6phz87": "Organisation mondiale de la santé 2011 : Waist circumference and waist-hip ratio, rapport d'une consultation d'experts"
+});
+
+Object.assign(I18N.fr, {
+"7joe6c": "À mi-distance entre la dernière côte et l'os iliaque, puis le saisir dans le calculateur.",
+"5pu0yc": "Tour de taille. Se mesure à mi-distance entre la dernière côte et l'os iliaque, après une expiration normale. C'est un indice de graisse abdominale, pas un diagnostic. Une valeur qui vous inquiète est une raison d'en parler à un médecin.",
+"ngdsq7": "Le rapport note qu'une mesure au niveau du nombril peut sous-estimer le tour de taille. Une revue de 120 études (Ross 2008), que le rapport cite, a conclu que l'endroit de la mesure n'avait pas d'influence substantielle sur l'association entre le tour de taille et le risque de décès. Le calculateur et les guides de ce site utilisent la même indication.",
+"1hz6cv4": "Que faire en pratique : une prise de sang de routine devrait inclure glycémie, HbA1c, lipides et fonction rénale. La tension peut être mesurée à la maison pendant trois jours, matin et soir, et notée. Le tour de taille se mesure à mi-distance entre la dernière côte et l'os iliaque, à la fin d'une expiration normale. Vous pouvez saisir les valeurs dans le calculateur ou charger le fichier d'analyses : les valeurs sont lues dans le navigateur et le fichier n'est envoyé nulle part.",
+"1hu26x0": "À mi-distance entre la dernière côte et l'os iliaque, à la fin d'une expiration normale.",
+"slnyfy": "Facultatif. À mi-distance entre la dernière côte et l'os iliaque, debout, après une expiration normale. Aide à distinguer le muscle de la graisse, ce que l'IMC seul ne voit pas."
+});

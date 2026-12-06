@@ -2906,3 +2906,26 @@ Object.assign(I18N.es, {
 "1hhr8o4": "Wirler 2026: perímetro de cintura, fuerza de agarre y diabetes tipo 2 en UK Biobank",
 "10hk9n3": "Alberti 2009: consenso internacional sobre la definición del síndrome metabólico"
 });
+
+Object.assign(I18N.es, {
+"kap7g6": "Un perímetro de cintura de hasta 94 cm en hombres y hasta 80 cm en mujeres se considera bajo según los umbrales más usados, y por encima de 102 y 88 cm, alto. Qué dice el informe de la Organización Mundial de la Salud, qué dicen los datos sobre el riesgo y una calculadora gratuita.",
+"dt2iwv": "Según los umbrales más usados, un perímetro de cintura de hasta 94 cm en hombres y hasta 80 cm en mujeres se considera bajo, y por encima de 102 cm en hombres y de 88 cm en mujeres, alto. El informe de la Organización Mundial de la Salud dice que estos umbrales se le atribuyen habitualmente, pero fueron solo un ejemplo y no una recomendación suya.",
+"1gyzrj2": "Según los umbrales más usados, en hombres un perímetro de cintura de hasta 94 cm se considera bajo, de 95 a 102 intermedio y por encima de 102 alto. En mujeres: hasta 80 es bajo, de 81 a 88 intermedio y por encima de 88 alto. El estudio británico Biobank lo dividió de la misma manera.",
+"me9maz": "El informe de una consulta de expertos de la Organización Mundial de la Salud (2008) dice que estos umbrales se atribuyen habitualmente a la organización. Proceden de un ejemplo de un informe anterior suyo, del año 2000, basado en un estudio holandés de unas 4900 personas de 20 a 59 años, y el informe subraya que fueron solo un ejemplo y no una recomendación de la organización.",
+"6i8sod": "Umbrales según organizaciones y poblaciones",
+"100ztit": "La Federación Internacional de Diabetes (IDF) fija 94 cm para hombres y 80 para mujeres de origen europeo, y 90 para hombres y 80 para mujeres de origen surasiático, chino y japonés. El programa estadounidense NCEP usa 102 para hombres y 88 para mujeres. En el consenso internacional sobre el síndrome metabólico se acordó que pueden usarse umbrales nacionales o regionales.",
+"320quh": "El informe de la Organización Mundial de la Salud señala que los umbrales más usados se basaron sobre todo en estudios de poblaciones de origen europeo, y que aún no está claro si los umbrales deben diferir según sexo, edad y población. Los umbrales son grupos de riesgo, no una frontera entre sano y enfermo, por lo que conviene entender tu propio valor junto con un médico o una médica. Esta guía no adapta los umbrales a la población de Israel.",
+"1wihtu9": "Según la guía de la Organización Mundial de la Salud, se mide en el punto medio entre el borde inferior de la última costilla palpable y la parte superior del hueso de la cadera. Se mide de pie, con el peso repartido por igual en ambos pies, al final de una espiración normal y con una cinta que no se estire. Se mide dos veces y, si la diferencia es de hasta 1 cm, se toma el promedio.",
+"awz73r": "El informe señala que una medición a la altura del ombligo puede subestimar el perímetro de cintura. La calculadora pide actualmente una medición a la altura del ombligo.",
+"8g04yp": "En el punto medio entre la costilla inferior y el hueso de la cadera, siempre de la misma manera, y introducirlo en la calculadora.",
+"6phz87": "Organización Mundial de la Salud 2011: Waist circumference and waist-hip ratio, informe de una consulta de expertos"
+});
+
+Object.assign(I18N.es, {
+"7joe6c": "En el punto medio entre la costilla inferior y el hueso de la cadera, y luego introducirlo en la calculadora.",
+"5pu0yc": "Perímetro de cintura. Se mide en el punto medio entre la costilla inferior y el hueso de la cadera, tras una espiración normal. Es un indicio de grasa abdominal, no un diagnóstico. Un valor que te preocupe es motivo para hablar con un médico o una médica.",
+"ngdsq7": "El informe señala que una medición a la altura del ombligo puede subestimar el perímetro de cintura. Una revisión de 120 estudios (Ross 2008), que el informe cita, concluyó que el lugar de la medición no influyó de forma sustancial en la asociación entre el perímetro de cintura y el riesgo de morir. La calculadora y las guías de este sitio usan la misma indicación.",
+"1hz6cv4": "Qué hacer en la práctica: un análisis de sangre rutinario conviene que incluya glucosa, HbA1c, lípidos y función renal. La tensión arterial se puede medir en casa durante tres días, por la mañana y por la noche, y anotarla. El perímetro de cintura se mide en el punto medio entre la costilla inferior y el hueso de la cadera, al final de una espiración normal. Puedes introducir los valores en la calculadora o subir el archivo de análisis: los valores se leen en el navegador y el archivo no se envía a ningún sitio.",
+"1hu26x0": "En el punto medio entre la costilla inferior y el hueso de la cadera, al final de una espiración normal.",
+"slnyfy": "Opcional. En el punto medio entre la costilla inferior y el hueso de la cadera, de pie, tras una espiración normal. Ayuda a distinguir músculo de grasa, algo que el IMC por sí solo no ve."
+});

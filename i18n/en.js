@@ -2908,3 +2908,26 @@ Object.assign(I18N.en, {
 "1hhr8o4": "Wirler 2026: waist circumference, grip strength and type 2 diabetes in UK Biobank",
 "10hk9n3": "Alberti 2009: international consensus on defining the metabolic syndrome"
 });
+
+Object.assign(I18N.en, {
+"kap7g6": "A waist circumference of up to 94 cm in men and up to 80 cm in women is considered low by the commonly used thresholds, and above 102 and 88 cm high. What the World Health Organization report says, what the data say about the risk, and a free calculator.",
+"dt2iwv": "By the commonly used thresholds, a waist circumference of up to 94 cm in men and up to 80 cm in women is considered low, and above 102 cm in men and above 88 cm in women is considered high. The World Health Organization report says these thresholds are usually attributed to it, but were only an example and not its recommendation.",
+"1gyzrj2": "By the commonly used thresholds, a waist circumference of up to 94 cm in men is considered low, 95 to 102 intermediate, and above 102 high. In women: up to 80 is low, 81 to 88 intermediate, and above 88 high. The British Biobank study divided it the same way.",
+"me9maz": "The report of a World Health Organization expert consultation (2008) says these thresholds are usually attributed to the organization. They come from an example in an earlier WHO report, from 2000, based on a Dutch study of about 4,900 people aged 20 to 59, and the report stresses that they were only an example and not a recommendation of the organization.",
+"6i8sod": "Thresholds by organization and population",
+"100ztit": "The International Diabetes Federation (IDF) sets 94 cm for men and 80 for women of European origin, and 90 for men and 80 for women of South Asian, Chinese and Japanese origin. The American NCEP program uses 102 for men and 88 for women. In the international consensus on the metabolic syndrome it was agreed that national or regional thresholds can be used.",
+"320quh": "The World Health Organization report notes that the commonly used thresholds were based mainly on studies in populations of European origin, and that it is still unclear whether thresholds should differ by sex, age and population. The thresholds are risk groups, not a line between healthy and sick, so it is worth understanding your own value together with a doctor. This guide does not adapt the thresholds to the population in Israel.",
+"1wihtu9": "According to the World Health Organization guidance, measure at the midpoint between the lower edge of the last palpable rib and the top of the hip bone. Measure standing, with weight evenly distributed on both feet, at the end of a normal exhalation, using a tape that does not stretch. Measure twice, and if the difference is up to 1 cm, take the average.",
+"awz73r": "The report notes that a measurement at navel level may underestimate the waist circumference. The calculator currently asks for a measurement at navel level.",
+"8g04yp": "At the midpoint between the lowest rib and the hip bone, always the same way, then enter it in the calculator.",
+"6phz87": "World Health Organization 2011: Waist circumference and waist-hip ratio, report of an expert consultation"
+});
+
+Object.assign(I18N.en, {
+"7joe6c": "At the midpoint between the lowest rib and the hip bone, then enter it in the calculator.",
+"5pu0yc": "Waist circumference. Measure at the midpoint between the lowest rib and the hip bone, after a normal exhale. It is a sign of belly fat, not a diagnosis. A value that worries you is a reason to talk to a doctor.",
+"ngdsq7": "The report notes that a measurement at navel level may underestimate the waist circumference. A review of 120 studies (Ross 2008), which the report cites, found that the measurement site had no substantial influence on the association between waist circumference and the risk of dying. The calculator and the guides on this site use the same instruction.",
+"1hz6cv4": "What to do in practice: a routine blood test should include glucose, HbA1c, lipids and kidney function. You can measure blood pressure at home for three days, morning and evening, and write it down. Waist circumference is measured at the midpoint between the lowest rib and the hip bone, at the end of a normal breath out. You can enter the values in the calculator, or upload the test file: the values are read in the browser and the file is not sent anywhere.",
+"1hu26x0": "At the midpoint between the lowest rib and the hip bone, at the end of a normal breath out.",
+"slnyfy": "Optional. At the midpoint between the lowest rib and the hip bone, standing, after a normal breath out. Helps tell muscle from fat, which BMI alone can't see."
+});
