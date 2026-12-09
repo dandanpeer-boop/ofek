@@ -2929,3 +2929,8 @@ Object.assign(I18N.es, {
 "1hu26x0": "En el punto medio entre la costilla inferior y el hueso de la cadera, al final de una espiración normal.",
 "slnyfy": "Opcional. En el punto medio entre la costilla inferior y el hueso de la cadera, de pie, tras una espiración normal. Ayuda a distinguir músculo de grasa, algo que el IMC por sí solo no ve."
 });
+
+Object.assign(I18N.es, {
+"wzuz8q": "La regularidad en sí también se ha estudiado. En un estudio de Windred (2024), los horarios de sueño de unos 61 000 participantes de UK Biobank se midieron con una pulsera durante unos 6 años. Quienes tenían horarios de dormir y despertar más constantes murieron menos: en los cuatro quintos más regulares, el riesgo de morir por cualquier causa fue entre un 20% y un 48% menor que en el quinto menos regular, tras ajustar por edad, sexo, estilo de vida y salud. Es un estudio de seguimiento, por lo que no demuestra que cambiar la regularidad alargue la vida. Los investigadores señalan que la regularidad predijo la mortalidad mejor que la duración del sueño, pero la diferencia entre los dos modelos no fue estadísticamente significativa (p entre 0,14 y 0,20). Esta frase figura aquí como información y no como una nueva recomendación, y la calculadora de este sitio no la incluye.",
+"10uldri": "Windred 2024: regularidad del sueño y mortalidad, UK Biobank (Sleep)"
+});

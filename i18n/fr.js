@@ -2929,3 +2929,8 @@ Object.assign(I18N.fr, {
 "1hu26x0": "À mi-distance entre la dernière côte et l'os iliaque, à la fin d'une expiration normale.",
 "slnyfy": "Facultatif. À mi-distance entre la dernière côte et l'os iliaque, debout, après une expiration normale. Aide à distinguer le muscle de la graisse, ce que l'IMC seul ne voit pas."
 });
+
+Object.assign(I18N.fr, {
+"wzuz8q": "La régularité elle-même a aussi été étudiée. Dans une étude de Windred (2024), les horaires de sommeil d'environ 61 000 participants de UK Biobank ont été mesurés avec un bracelet pendant environ 6 ans. Les personnes dont les heures de coucher et de lever étaient plus constantes sont décédées moins souvent : dans les quatre cinquièmes les plus réguliers, le risque de décès toutes causes était inférieur de 20 % à 48 % à celui du cinquième le moins régulier, après ajustement pour l'âge, le sexe, le mode de vie et la santé. Il s'agit d'une étude de suivi, qui ne prouve donc pas que modifier la régularité allonge la vie. Les chercheurs notent que la régularité prédisait la mortalité mieux que la durée du sommeil, mais la différence entre les deux modèles n'était pas statistiquement significative (p entre 0,14 et 0,20). Cette phrase figure ici à titre d'information et non comme une nouvelle recommandation, et le calculateur de ce site ne l'inclut pas.",
+"10uldri": "Windred 2024 : régularité du sommeil et mortalité, UK Biobank (Sleep)"
+});

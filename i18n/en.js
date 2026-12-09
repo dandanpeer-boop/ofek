@@ -2931,3 +2931,8 @@ Object.assign(I18N.en, {
 "1hu26x0": "At the midpoint between the lowest rib and the hip bone, at the end of a normal breath out.",
 "slnyfy": "Optional. At the midpoint between the lowest rib and the hip bone, standing, after a normal breath out. Helps tell muscle from fat, which BMI alone can't see."
 });
+
+Object.assign(I18N.en, {
+"wzuz8q": "Regularity itself has also been studied. In a study by Windred (2024), the sleep times of about 61,000 UK Biobank participants were measured with a wrist device for about 6 years. People whose sleep and wake times were more consistent died less often: in the four most regular fifths, the risk of dying from any cause was 20% to 48% lower than in the least regular fifth, after adjusting for age, sex, lifestyle and health. This is a follow-up study, so it does not prove that changing regularity extends life. The researchers note that regularity predicted mortality better than sleep duration, but the difference between the two models was not statistically significant (p between 0.14 and 0.20). This sentence appears here as information and not as a new recommendation, and the calculator on this site does not include it.",
+"10uldri": "Windred 2024: sleep regularity and mortality, UK Biobank (Sleep)"
+});
