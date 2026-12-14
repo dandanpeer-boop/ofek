@@ -2934,3 +2934,33 @@ Object.assign(I18N.es, {
 "wzuz8q": "La regularidad en sí también se ha estudiado. En un estudio de Windred (2024), los horarios de sueño de unos 61 000 participantes de UK Biobank se midieron con una pulsera durante unos 6 años. Quienes tenían horarios de dormir y despertar más constantes murieron menos: en los cuatro quintos más regulares, el riesgo de morir por cualquier causa fue entre un 20% y un 48% menor que en el quinto menos regular, tras ajustar por edad, sexo, estilo de vida y salud. Es un estudio de seguimiento, por lo que no demuestra que cambiar la regularidad alargue la vida. Los investigadores señalan que la regularidad predijo la mortalidad mejor que la duración del sueño, pero la diferencia entre los dos modelos no fue estadísticamente significativa (p entre 0,14 y 0,20). Esta frase figura aquí como información y no como una nueva recomendación, y la calculadora de este sitio no la incluye.",
 "10uldri": "Windred 2024: regularidad del sueño y mortalidad, UK Biobank (Sleep)"
 });
+
+Object.assign(I18N.es, {
+"1t5j1no": "Pregunta a Ofek",
+"1bloi4h": "Tu pregunta",
+"1e9ziic": "Por ejemplo: ¿cuántas horas de sueño necesito?",
+"wgh7uf": "Buscar",
+"egge7w": "Ejemplos de preguntas",
+"1229bf": "La búsqueda necesita JavaScript. Puedes consultar las guías y las preguntas frecuentes.",
+"4m30n4": "Fuentes de la guía:",
+"1mnf9ze": "Responde la pregunta en español sencillo, usando solo los párrafos siguientes del sitio Ofek. Indica de qué guía viene cada dato. Si los párrafos no responden a la pregunta, di que el sitio no la cubre. No diagnostiques ni recomiendes medicamentos o dosis; ante la duda, remite a un médico.",
+"wszljc": "Pregunta:",
+"1egwnqm": "Párrafos del sitio:",
+"1c38pgj": "Leer la guía",
+"2nupqf": "A las preguntas frecuentes",
+"922oav": "No encontramos un párrafo adecuado en el sitio. Prueba con otra formulación o consulta",
+"lwpopl": "las guías",
+"3iokq": "o",
+"ywy198": "las preguntas frecuentes",
+"16lum3i": "Párrafos relevantes",
+"1fz1kat": "La respuesta de una herramienta externa puede contener errores y no es responsabilidad del sitio. Conviene contrastarla con la fuente.",
+"we9uld": "Copiado",
+"keuapl": "Pregunta a Ofek: busca en todas las guías y fuentes",
+"1tkxkmu": "Escribe una pregunta sobre sueño, alimentación, movimiento o cualquier otro tema y recibe los párrafos relevantes de las guías, con enlaces a las fuentes. La búsqueda se ejecuta en el navegador y no se envía nada."
+});
+
+Object.assign(I18N.es, {
+"ii8fb1": "Escribe una pregunta y recibe los párrafos relevantes de las guías, con un enlace para leer más y a las fuentes. Es una búsqueda en el contenido del sitio, no un chat con inteligencia artificial: no hay respuestas que no estén escritas en el sitio, y nada de lo que escribes se envía ni se guarda.",
+"67b3a5": "¿Quieres una respuesta redactada? Copia la pregunta y estos párrafos y pégalos en tu propio chat (Claude, ChatGPT u otro). La copia queda contigo: el sitio no envía nada.",
+"19govv3": "Copiar para mi chat"
+});

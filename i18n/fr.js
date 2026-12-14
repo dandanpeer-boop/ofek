@@ -2934,3 +2934,33 @@ Object.assign(I18N.fr, {
 "wzuz8q": "La régularité elle-même a aussi été étudiée. Dans une étude de Windred (2024), les horaires de sommeil d'environ 61 000 participants de UK Biobank ont été mesurés avec un bracelet pendant environ 6 ans. Les personnes dont les heures de coucher et de lever étaient plus constantes sont décédées moins souvent : dans les quatre cinquièmes les plus réguliers, le risque de décès toutes causes était inférieur de 20 % à 48 % à celui du cinquième le moins régulier, après ajustement pour l'âge, le sexe, le mode de vie et la santé. Il s'agit d'une étude de suivi, qui ne prouve donc pas que modifier la régularité allonge la vie. Les chercheurs notent que la régularité prédisait la mortalité mieux que la durée du sommeil, mais la différence entre les deux modèles n'était pas statistiquement significative (p entre 0,14 et 0,20). Cette phrase figure ici à titre d'information et non comme une nouvelle recommandation, et le calculateur de ce site ne l'inclut pas.",
 "10uldri": "Windred 2024 : régularité du sommeil et mortalité, UK Biobank (Sleep)"
 });
+
+Object.assign(I18N.fr, {
+"1t5j1no": "Demandez à Ofek",
+"1bloi4h": "Votre question",
+"1e9ziic": "Par exemple : combien d'heures de sommeil faut-il ?",
+"wgh7uf": "Rechercher",
+"egge7w": "Exemples de questions",
+"1229bf": "La recherche nécessite JavaScript. Vous pouvez consulter les guides et la FAQ.",
+"4m30n4": "Sources du guide :",
+"1mnf9ze": "Répondez à la question en français simple, en vous appuyant uniquement sur les paragraphes ci-dessous du site Ofek. Indiquez de quel guide provient chaque information. Si les paragraphes ne répondent pas à la question, dites que le site ne la traite pas. Ne posez pas de diagnostic et ne recommandez ni médicaments ni doses ; en cas de doute, renvoyez vers un médecin.",
+"wszljc": "Question :",
+"1egwnqm": "Paragraphes du site :",
+"1c38pgj": "Lire le guide",
+"2nupqf": "Vers la FAQ",
+"922oav": "Nous n'avons trouvé aucun paragraphe correspondant sur le site. Essayez une autre formulation ou consultez",
+"lwpopl": "les guides",
+"3iokq": "ou",
+"ywy198": "la FAQ",
+"16lum3i": "Paragraphes pertinents",
+"1fz1kat": "La réponse d'un outil externe peut contenir des erreurs et n'engage pas le site. Vérifiez-la auprès de la source.",
+"we9uld": "Copié",
+"keuapl": "Demandez à Ofek : recherche dans tous les guides et sources",
+"1tkxkmu": "Tapez une question sur le sommeil, l'alimentation, le mouvement ou tout autre sujet et obtenez les paragraphes pertinents des guides, avec des liens vers les sources. La recherche s'exécute dans le navigateur et rien n'est envoyé."
+});
+
+Object.assign(I18N.fr, {
+"ii8fb1": "Tapez une question et obtenez les paragraphes pertinents des guides, avec un lien pour lire la suite et vers les sources. C'est une recherche dans le contenu du site, pas un chat avec une intelligence artificielle : il n'y a aucune réponse qui ne soit pas écrite sur le site, et rien de ce que vous tapez n'est envoyé ni enregistré.",
+"67b3a5": "Vous voulez une réponse rédigée ? Copiez la question et ces paragraphes et collez-les dans votre propre chat (Claude, ChatGPT ou autre). La copie reste chez vous : le site n'envoie rien.",
+"19govv3": "Copier pour mon chat"
+});

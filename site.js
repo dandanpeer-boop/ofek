@@ -286,7 +286,21 @@ var SiteRender = (function () {
         return '<details><summary>' + x[0] + '</summary><p>' + x[1] + (x[2] ? ' <a href="' + link[x[2]][0] + '">' + link[x[2]][1] + '</a>' : '') + '</p></details>';
       }).join('') + '</div>' +
       '<p class="disclaimer">' + L('מידע כללי מבוסס מחקר, לא ייעוץ רפואי ולא תחליף לרופא או לרופאה. לפני שינוי משמעותי, במיוחד עם מחלה או תרופות, כדאי להתייעץ.') + '</p>' +
-      '<div class="cta-row"><a class="btn primary" href="' + SiteURL('calc') + '">' + icon('calc') + L('למחשבון') + '</a><a class="btn ghost" href="' + SiteURL('about') + '">' + icon('book') + L('איך זה עובד') + '</a></div>' +
+      '<div class="cta-row"><a class="btn primary" href="' + SiteURL('calc') + '">' + icon('calc') + L('למחשבון') + '</a><a class="btn ghost" href="' + SiteURL('about') + '">' + icon('book') + L('איך זה עובד') + '</a><a class="btn ghost" href="' + SiteURL('ask') + '">' + icon('doc') + L('שאל את אופק') + '</a></div>' +
+      '</article>';
+  }
+
+  /* ---------- שאל את אופק: חיפוש במדריכים (הלוגיקה ב-ask.js) ---------- */
+  function ask() {
+    return '<article class="page"><p class="eyebrow">' + L('על האתר') + '</p><h1>' + L('שאל את אופק') + '</h1>' +
+      '<p class="lead">' + L('הקלידו שאלה ותקבלו את הפסקאות הרלוונטיות מהמדריכים, עם קישור לקריאה ולמקורות. זה חיפוש בתוכן האתר ולא צ\'אט עם בינה מלאכותית: אין כאן תשובות שלא כתובות באתר, ושום דבר שמקלידים לא נשלח ולא נשמר.') + '</p>' +
+      '<div id="ask" class="ask"><form role="search"><label class="ask-l" for="askq">' + L('השאלה שלך') + '</label>' +
+        '<div class="ask-row"><input id="askq" type="search" autocomplete="off" placeholder="' + esc(L('לדוגמה: כמה שעות שינה צריך?')) + '"><button class="btn primary" type="submit">' + L('חיפוש') + '</button></div></form>' +
+        '<p class="ask-h">' + L('דוגמאות לשאלות') + '</p><div class="ask-chips"></div>' +
+        '<div class="ask-out" aria-live="polite"></div></div>' +
+      '<noscript><p>' + L('החיפוש דורש JavaScript. אפשר לעיין במדריכים ובשאלות הנפוצות.') + '</p></noscript>' +
+      '<p class="disclaimer">' + L('מידע כללי מבוסס מחקר, לא ייעוץ רפואי ולא תחליף לרופא או לרופאה. לפני שינוי משמעותי, במיוחד עם מחלה או תרופות, כדאי להתייעץ.') + '</p>' +
+      '<div class="cta-row"><a class="btn primary" href="' + SiteURL('calc') + '">' + icon('calc') + L('למחשבון') + '</a><a class="btn ghost" href="' + SiteURL('faq') + '">' + icon('book') + L('שאלות נפוצות') + '</a></div>' +
       '</article>';
   }
 
@@ -359,7 +373,7 @@ var SiteRender = (function () {
       '<p><a href="' + SiteURL('topic', C.topic) + '">' + C.link + '</a></p></article>';
   }
 
-  return { home: home, topic: topic, about: about, faq: faq, faqItems: faqItems, news: news, sources: sources, coach: coach, byId: byId, esc: esc };
+  return { home: home, topic: topic, about: about, faq: faq, ask: ask, faqItems: faqItems, news: news, sources: sources, coach: coach, byId: byId, esc: esc };
 })();
 
 /* ---------- בדפדפן: ציור העמוד וחיבור הסימונים ---------- */

@@ -2936,3 +2936,33 @@ Object.assign(I18N.en, {
 "wzuz8q": "Regularity itself has also been studied. In a study by Windred (2024), the sleep times of about 61,000 UK Biobank participants were measured with a wrist device for about 6 years. People whose sleep and wake times were more consistent died less often: in the four most regular fifths, the risk of dying from any cause was 20% to 48% lower than in the least regular fifth, after adjusting for age, sex, lifestyle and health. This is a follow-up study, so it does not prove that changing regularity extends life. The researchers note that regularity predicted mortality better than sleep duration, but the difference between the two models was not statistically significant (p between 0.14 and 0.20). This sentence appears here as information and not as a new recommendation, and the calculator on this site does not include it.",
 "10uldri": "Windred 2024: sleep regularity and mortality, UK Biobank (Sleep)"
 });
+
+Object.assign(I18N.en, {
+"1t5j1no": "Ask Ofek",
+"1bloi4h": "Your question",
+"1e9ziic": "For example: how many hours of sleep do I need?",
+"wgh7uf": "Search",
+"egge7w": "Example questions",
+"1229bf": "Search needs JavaScript. You can browse the guides and the FAQ instead.",
+"4m30n4": "Guide sources:",
+"1mnf9ze": "Answer the question in plain English, using only the paragraphs below from the Ofek website. Say which guide each piece of information comes from. If the paragraphs do not answer the question, say that the site does not cover it. Do not diagnose and do not recommend medications or doses; if in doubt, refer to a doctor.",
+"wszljc": "Question:",
+"1egwnqm": "Paragraphs from the site:",
+"1c38pgj": "Read the guide",
+"2nupqf": "To the FAQ",
+"922oav": "We did not find a matching paragraph on the site. Try different wording, or browse",
+"lwpopl": "the guides",
+"3iokq": "or",
+"ywy198": "the FAQ",
+"16lum3i": "Relevant paragraphs",
+"1fz1kat": "An answer from an outside tool may contain errors and is not the site's responsibility. Check it against the source.",
+"we9uld": "Copied",
+"keuapl": "Ask Ofek: search all the guides and sources",
+"1tkxkmu": "Type a question about sleep, nutrition, movement or any other topic and get the relevant paragraphs from the guides, with links to the sources. The search runs in the browser and nothing is sent."
+});
+
+Object.assign(I18N.en, {
+"ii8fb1": "Type a question and get the relevant paragraphs from the guides, with a link to read more and to the sources. This is a search of the site's content, not an AI chat: there are no answers that are not written on the site, and nothing you type is sent or saved.",
+"67b3a5": "Want a worded answer? Copy the question and these paragraphs and paste them into your own chat (Claude, ChatGPT or another). The copy stays with you: nothing is sent from the site.",
+"19govv3": "Copy for my chat"
+});

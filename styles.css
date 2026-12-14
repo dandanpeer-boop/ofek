@@ -589,3 +589,20 @@ a { color: var(--accent); }
 .news-item { border-top: 1px solid var(--line); padding: 16px 0; }
 .news-item h3 { margin: 4px 0 8px; }
 .news-item p { margin: 6px 0; }
+
+/* שאל את אופק */
+.ask { margin: 18px 0; }
+.ask-l { display: block; font-weight: 600; margin-bottom: 8px; }
+.ask-row { display: flex; gap: 10px; }
+.ask-row input { flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: inherit; }
+.ask-h { margin: 18px 0 8px; font-size: .9rem; color: var(--muted, #667); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask-chips .chip { font: inherit; font-size: .9rem; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: inherit; cursor: pointer; text-align: start; }
+.ask-chips .chip:hover { border-color: var(--accent); }
+.ask-out { margin-top: 22px; }
+.ask-res { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 12px 0; }
+.ask-res p { margin: 6px 0; line-height: 1.7; }
+.ask-tag { font-size: .85rem; font-weight: 600; color: var(--accent); }
+.ask-copy { margin-top: 20px; padding: 14px 18px; border: 1px dashed var(--line); border-radius: 14px; }
+.ask-ok { margin-inline-start: 10px; font-weight: 600; color: var(--accent); }
+.ask-none { padding: 14px 0; }
