@@ -37,6 +37,9 @@ var Ask = (function () {
     ['supplements', 'vitamins', 'suplementos', 'vitaminas', 'complements', 'vitamines', 'complementos']
   ];
 
+  // מילות שאלה: לא נספרות כמילות חיפוש, אבל כותרת סעיף שמכילה את אותה מילה ("כמה שעות" לשאלה "כמה שעות שינה צריך") מקבלת עדיפות
+  var QW = 'מה כמה למה איך מתי האם how why when what cuanto cuantas por como cuando combien pourquoi quand comment'.split(' ');
+
   function isHeb(w) { return /[א-ת]/.test(w); }
   function norm(s) {
     return plain(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').replace(/[^a-z0-9א-ת]+/g, ' ').trim();
@@ -66,13 +69,13 @@ var Ask = (function () {
   var docs = null;
   function build() {
     docs = [];
-    function add(d) { d.h = d.head ? tokens(d.head) : []; d.t = tokens(d.text); docs.push(d); }
+    function add(d) { d.hraw = d.head ? norm(d.head).split(' ') : []; d.h = d.head ? tokens(d.head) : []; d.t = tokens(d.text); docs.push(d); }
     TOPICS.forEach(function (tp) {
       var link = SiteURL('topic', tp.id);
       if (tp.answer) add({ kind: 'topic', topic: tp, head: '', sec: '', text: tp.answer, link: link, boost: 1.4 });
       if (tp.lead) add({ kind: 'topic', topic: tp, head: '', sec: '', text: tp.lead, link: link });
       (tp.sections || []).forEach(function (sec) {
-        (sec.p || []).forEach(function (p) { add({ kind: 'topic', topic: tp, head: sec.h, sec: sec.h, text: p, link: link }); });
+        (sec.p || []).forEach(function (p, pi) { add({ kind: 'topic', topic: tp, head: sec.h, sec: sec.h, text: p, link: link, first: pi === 0 }); });
       });
       (tp.myths || []).forEach(function (m) { add({ kind: 'topic', topic: tp, head: m.m, sec: m.m, text: m.f, link: link }); });
     });
@@ -85,6 +88,7 @@ var Ask = (function () {
     if (!docs) build();
     var qt = tokens(q).filter(function (t, i, a) { return a.indexOf(t) === i; });
     if (!qt.length) return [];
+    var qWords = norm(q).split(' ').filter(function (w) { return QW.indexOf(w) >= 0; });
     var N = docs.length, vs = qt.map(variants), df = {};
     vs.forEach(function (list) { list.forEach(function (v) {
       if (!(v.w in df)) df[v.w] = docs.filter(function (d) { return d.h.concat(d.t).some(function (w) { return same(w, v.w); }); }).length;
@@ -103,7 +107,8 @@ var Ask = (function () {
         });
         if (best > 0) { hit++; s += best; }
       });
-      return { d: d, s: s * (1 + 0.25 * hit) * (d.boost || 1), hit: hit };
+      var qb = qWords.some(function (w) { return d.hraw.indexOf(w) >= 0; }) ? 1.8 : 1; // כותרת שמתחילה באותה מילת שאלה
+      return { d: d, s: s * (1 + 0.25 * hit) * (d.boost || 1) * qb * (d.first ? 1.25 : 1) * (qt.every(function (t) { return d.h.some(function (x) { return same(x, t); }); }) ? 1.3 : 1), hit: hit }; // כל מילות השאלה מופיעות בכותרת
     }).filter(function (r) { return r.hit > 0; });
     scored.sort(function (a, b) { return b.s - a.s; });
     // לא יותר משתי פסקאות מאותו מדריך, כדי שהתוצאות יהיו מגוונות
