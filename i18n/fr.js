@@ -2991,3 +2991,42 @@ Object.assign(I18N.fr, {
 "56f3x": "Ce qui compte",
 "aujqtx": "Sections du résultat"
 });
+
+Object.assign(I18N.fr, {
+"1eqvn65": "<details class=\"manual\" id=\"manualbox\"><summary>Ajouter un examen ou une mesure passés, sans PDF</summary>",
+"f8ibs": "<p class=\"hint\">Remplissez seulement ce que vous avez. Un champ vide n'est pas enregistré. Les valeurs sont enregistrées avec la date choisie et apparaîtront dans les tendances. Unités comme dans le formulaire : mg/dL, sans conversion depuis mmol.</p>",
+"wtpbx6": "Date",
+"1yv8j65": "Mesures corporelles et cardiaques",
+"we9tl3": "Ajouter",
+"197md6x": "Aucune date valide choisie (pas après aujourd'hui).",
+"1s3nlam": "Valeur hors de la plage plausible : ",
+"1rhf5pw": "Aucune valeur saisie.",
+"1u5lemq": "Saisie manuelle",
+"1gvk0ta": "Examen ajouté à la date du ",
+"4if1xz": " valeurs).",
+"jaev9l": "<div class=\"backup\"><b>Sauvegarde de vos données</b> ",
+"aqe8wi": "<button type=\"button\" class=\"btn ghost bk-save\">Enregistrer la sauvegarde dans un fichier</button> ",
+"16t6sd0": "Charger depuis une sauvegarde",
+"53v8yy": "<p class=\"small muted\">Le fichier est enregistré uniquement sur votre appareil et contient les valeurs de vos examens ; conservez-le donc dans un endroit privé. Vous pouvez le recharger ici, y compris sur un autre appareil.</p>",
+"wcxojz": "Sauvegarde",
+"8fy3u3": "Rien à enregistrer : aucun examen n'a encore été ajouté.",
+"u414jn": "La sauvegarde a été enregistrée dans un fichier.",
+"vjobi7": "Le fichier n'est pas une sauvegarde Ofek valide.",
+"1tj0thh": "Sauvegarde chargée : ajout de ",
+"1hzacae": " examens.",
+"wcfpdm": "Environ ",
+"3rkj26": " par an",
+"1iv68cx": "La valeur augmente et se rapproche de la limite supérieure de la plage. Il vaut la peine d'en parler avec votre médecin.",
+"1rv3ynb": "La valeur baisse et se rapproche de la limite inférieure de la plage. Il vaut la peine d'en parler avec votre médecin.",
+"1h3jixt": " mesures",
+"4gh8we": "<h3>Tendances des examens et des mesures</h3><p class=\"small muted\">Comparaison entre ",
+"mzr9jr": " dates. Le vert indique un changement dans une direction liée à un risque plus faible, le rouge la direction opposée. Un changement inférieur au bruit de mesure de cet examen est affiché comme stable, même si le nombre a bougé. Les lignes rouges en pointillés des graphiques sont des limites de plage couramment utilisées, et une ligne en pointillés de la couleur de la mesure est la ligne de tendance à partir de trois mesures ou plus.</p>",
+"twwxyt": "Vers un risque plus faible : ",
+"1amvh83": "Direction opposée : ",
+"ztr4va": "Stables ou sans direction : ",
+"1yye6c3": "<p class=\"small muted\">Le seuil d'un changement réel du poids, du tour de taille, de la tension, de la fréquence cardiaque et de la forme physique est une estimation prudente, non tirée d'une base de données de variation biologique. Les alertes sont une simple estimation statistique, pas un diagnostic ni une recommandation de traitement.</p>"
+});
+
+Object.assign(I18N.fr, {
+"wlod0": "<h3>Tendances dans le temps</h3><p class=\"small muted\">Un changement inférieur au bruit de mesure de cet examen est affiché comme stable.</p>"
+});

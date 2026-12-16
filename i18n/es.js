@@ -2991,3 +2991,42 @@ Object.assign(I18N.es, {
 "56f3x": "Qué influye",
 "aujqtx": "Secciones del resultado"
 });
+
+Object.assign(I18N.es, {
+"1eqvn65": "<details class=\"manual\" id=\"manualbox\"><summary>Añadir una prueba o medición pasada, sin PDF</summary>",
+"f8ibs": "<p class=\"hint\">Rellena solo lo que tengas. Un campo vacío no se guarda. Los valores se guardan con la fecha que elijas y aparecerán en las tendencias. Unidades como en el formulario: mg/dL, sin conversión desde mmol.</p>",
+"wtpbx6": "Fecha",
+"1yv8j65": "Mediciones corporales y cardíacas",
+"we9tl3": "Añadir",
+"197md6x": "No se eligió una fecha válida (no posterior a hoy).",
+"1s3nlam": "Valor fuera del rango plausible: ",
+"1rhf5pw": "No se introdujo ningún valor.",
+"1u5lemq": "Entrada manual",
+"1gvk0ta": "Se añadió una prueba con fecha ",
+"4if1xz": " valores).",
+"jaev9l": "<div class=\"backup\"><b>Copia de seguridad de tus datos</b> ",
+"aqe8wi": "<button type=\"button\" class=\"btn ghost bk-save\">Guardar copia en un archivo</button> ",
+"16t6sd0": "Cargar desde copia",
+"53v8yy": "<p class=\"small muted\">El archivo se guarda solo en tu dispositivo y contiene los valores de tus pruebas, así que guárdalo en un lugar privado. Puedes cargarlo de nuevo aquí, también en otro dispositivo.</p>",
+"wcxojz": "Copia",
+"8fy3u3": "Nada que guardar: aún no se han añadido pruebas.",
+"u414jn": "La copia se guardó en un archivo.",
+"vjobi7": "El archivo no es una copia válida de Ofek.",
+"1tj0thh": "Copia cargada: se añadieron ",
+"1hzacae": " pruebas.",
+"wcfpdm": "Unos ",
+"3rkj26": " por año",
+"1iv68cx": "El valor sube y se acerca al límite superior del rango. Conviene consultarlo con tu médico o médica.",
+"1rv3ynb": "El valor baja y se acerca al límite inferior del rango. Conviene consultarlo con tu médico o médica.",
+"1h3jixt": " mediciones",
+"4gh8we": "<h3>Tendencias en pruebas y mediciones</h3><p class=\"small muted\">Comparación entre ",
+"mzr9jr": " fechas. El verde indica un cambio en una dirección asociada a menor riesgo, el rojo en la dirección opuesta. Un cambio menor que el ruido de medición de esa prueba se muestra como estable, aunque el número se haya movido. Las líneas rojas discontinuas de los gráficos son límites de rango de uso común, y una línea discontinua del color de la medida es la línea de tendencia a partir de tres o más mediciones.</p>",
+"twwxyt": "Hacia menor riesgo: ",
+"1amvh83": "Dirección opuesta: ",
+"ztr4va": "Estables o sin dirección: ",
+"1yye6c3": "<p class=\"small muted\">El umbral para un cambio real en el peso, la cintura, la presión arterial, la frecuencia cardíaca y la forma física es una estimación prudente y no procede de una base de datos de variación biológica. Las alertas son solo una estimación estadística, no un diagnóstico ni una recomendación de tratamiento.</p>"
+});
+
+Object.assign(I18N.es, {
+"wlod0": "<h3>Tendencias a lo largo del tiempo</h3><p class=\"small muted\">Un cambio menor que el ruido de medición de esa prueba se muestra como estable.</p>"
+});

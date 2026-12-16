@@ -208,7 +208,7 @@
         L('<label class="filebtn"><input type="file" id="labfile" multiple accept="application/pdf,.pdf,.txt,text/plain"><span>בחירת קובצי PDF</span></label>') +
         L('<details><summary>או הדבקת טקסט מתוך הבדיקות</summary><textarea id="labtext" rows="5" dir="auto" aria-label="טקסט הבדיקות"></textarea>') +
         L('<button type="button" id="labparse">שליפת ערכים מהטקסט</button></details>') +
-        '<div id="labdocs"></div><div id="labresult" aria-live="polite"></div></div>';
+        manualHTML() + backupHTML() + '<div id="labdocs"></div><div id="labresult" aria-live="polite"></div></div>';
     }
     if (f.type === 'garmin') {
       return L('<details class="adv"><summary>למתקדמים: ייבוא אוטומטי מקובץ ייצוא של Garmin</summary><div class="upload">') +
@@ -364,10 +364,126 @@
     save();
   }
 
+  // ---------- הזנה ידנית של בדיקות ומדידות עם תאריך, וגיבוי לקובץ ----------
+
+  // מדידות גוף ולב: אותן שדות כמו בטופס הראשי, עם טווח סביר לבדיקת שפיות
+  function bodyMetrics() {
+    return [
+      { id: 'weight', label: L('משקל'), unit: L('ק"ג'), min: 30, max: 250 },
+      { id: 'waist', label: L('היקף מותניים'), unit: L('ס"מ'), min: 50, max: 200 },
+      { id: 'sbp', label: L('לחץ דם סיסטולי'), unit: L('ממ"כ'), min: 70, max: 250 },
+      { id: 'dbp', label: L('לחץ דם דיאסטולי'), unit: L('ממ"כ'), min: 40, max: 150 },
+      { id: 'rhr', label: L('דופק במנוחה'), unit: L('פעימות בדקה'), min: 30, max: 150 },
+      { id: 'vo2max', label: L('VO2max (מדד כושר)'), unit: L('מ"ל/ק"ג/דקה'), min: 10, max: 90 }
+    ];
+  }
+  function metricInfo(id) {
+    var b = bodyMetrics().filter(function (x) { return x.id === id; })[0];
+    return b || LabParser.TESTS.filter(function (x) { return x.id === id; })[0];
+  }
+  function manualHTML() {
+    function inputs(list) {
+      return '<div class="mgrid">' + list.map(function (m) {
+        return '<label class="mfield"><span>' + esc(m.label) + ' <span class="small muted">(' + esc(m.unit) + ')</span></span>' +
+          '<input type="number" step="any" inputmode="decimal" dir="ltr" data-m="' + m.id + '"></label>';
+      }).join('') + '</div>';
+    }
+    return L('<details class="manual" id="manualbox"><summary>הוספת בדיקה או מדידה מהעבר, בלי PDF</summary>') +
+      L('<p class="hint">מלאו רק את מה שיש לכם. שדה ריק לא נשמר. הערכים נשמרים עם התאריך שבחרתם ויופיעו במגמות. היחידות כמו בטופס: מ"ג/ד"ל, ובלי המרה מ-mmol.</p>') +
+      '<label class="mdate">' + L('תאריך') + ' <input type="date" id="mdate" max="' + todayISO() + '" value="' + todayISO() + '"></label>' +
+      '<h4>' + L('מדידות גוף ולב') + '</h4>' + inputs(bodyMetrics()) +
+      '<h4>' + L('בדיקות דם') + '</h4>' + inputs(LabParser.TESTS.filter(function (t) { return t.unit; })) +
+      '<button type="button" class="btn primary" id="madd">' + L('הוספה') + '</button><div id="mmsg" role="status"></div></details>';
+  }
+  /** הוספת מסמך ידני למאגר. מחזיר {ok, msg}. שדה ריק לא נשמר ולא נחשב כאפס. */
+  function addManual(date, vals) {
+    if (!date || date > todayISO()) return { ok: false, msg: L('לא נבחר תאריך תקין (לא מאוחר מהיום).') };
+    var found = [], bad = [];
+    Object.keys(vals).forEach(function (id) {
+      var raw = String(vals[id]).replace(',', '.').trim(); if (raw === '') return;
+      var v = Number(raw), m = metricInfo(id);
+      if (!m || !isFinite(v) || v < m.min || v > m.max) bad.push((m ? m.label : id) + ' (' + (m ? m.min + '–' + m.max : '') + ')');
+      else found.push({ id: id, label: m.label, unit: m.unit, value: v, line: '' });
+    });
+    if (bad.length) return { ok: false, msg: L('ערך מחוץ לטווח הסביר: ') + bad.join(', ') };
+    if (!found.length) return { ok: false, msg: L('לא הוזן אף ערך.') };
+    data.labDocs = data.labDocs || [];
+    data.labDocs.push({ name: L('הזנה ידנית'), manual: true, date: date, found: found, other: [] });
+    return { ok: true, msg: L('נוספה בדיקה מתאריך ') + heDate(date) + ' (' + found.length + L(' ערכים).') };
+  }
+
+  var BACKUP_APP = 'ofek-labs', BACKUP_VER = 1;
+  function backupHTML() {
+    return L('<div class="backup"><b>גיבוי הנתונים</b> ') +
+      L('<button type="button" class="btn ghost bk-save">שמירת גיבוי לקובץ</button> ') +
+      '<label class="filebtn bk-loadwrap"><input type="file" class="bk-file" accept="application/json,.json"><span>' + L('טעינה מגיבוי') + '</span></label>' +
+      L('<p class="small muted">הקובץ נשמר במכשיר שלכם בלבד ומכיל את ערכי הבדיקות, ולכן שמרו אותו במקום פרטי. אפשר לטעון אותו כאן שוב, גם במכשיר אחר.</p>') +
+      '<div class="bk-msg small" role="status"></div></div>';
+  }
+  function backupFile() {
+    return JSON.stringify({ app: BACKUP_APP, v: BACKUP_VER, saved: todayISO(), labDocs: (data.labDocs || []).map(function (d) {
+      return { name: d.name, manual: !!d.manual, date: d.date || '', found: (d.found || []).map(function (f) { return { id: f.id, value: f.value }; }) };
+    }) });
+  }
+  /** קורא גיבוי ומחזיר מסמכים תקינים בלבד: מזהי בדיקה מוכרים, ערכים בטווח הסביר, תאריך תקין. */
+  function parseBackup(text) {
+    var o; try { o = JSON.parse(text); } catch (e) { return null; }
+    if (!o || o.app !== BACKUP_APP || !Array.isArray(o.labDocs)) return null;
+    var docs = [];
+    o.labDocs.forEach(function (d) {
+      if (!d || !Array.isArray(d.found)) return;
+      var date = typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date <= todayISO() ? d.date : '';
+      var found = d.found.map(function (f) {
+        var m = f && metricInfo(f.id), v = f && Number(f.value);
+        return m && isFinite(v) && v >= m.min && v <= m.max ? { id: f.id, label: m.label, unit: m.unit, value: v, line: '' } : null;
+      }).filter(Boolean);
+      if (found.length) docs.push({ name: typeof d.name === 'string' ? d.name.slice(0, 120) : L('גיבוי'), manual: true, date: date, found: found, other: [] });
+    });
+    return docs;
+  }
+  var bkPending = ''; // הודעה שצריכה לשרוד רינדור מחדש של מסך התוצאה אחרי טעינת גיבוי
+  function wireBackup(root, onChange) {
+    var save = root.querySelector('.bk-save'), file = root.querySelector('.bk-file'), msg = root.querySelector('.bk-msg');
+    if (!save || !file) return;
+    if (bkPending) { msg.textContent = bkPending; bkPending = ''; }
+    save.onclick = function () {
+      if (!(data.labDocs || []).length) { msg.textContent = L('אין מה לשמור: עדיין לא נוספו בדיקות.'); return; }
+      var a = document.createElement('a'), url = URL.createObjectURL(new Blob([backupFile()], { type: 'application/json' }));
+      a.href = url; a.download = 'ofek-backup-' + todayISO() + '.json'; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+      msg.textContent = L('הגיבוי נשמר בקובץ.');
+    };
+    file.onchange = function () {
+      var f = file.files && file.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var docs = parseBackup(String(rd.result));
+        if (!docs) { msg.textContent = L('הקובץ אינו גיבוי תקין של אופק.'); return; }
+        data.labDocs = data.labDocs || [];
+        var have = {}; data.labDocs.forEach(function (d) { have[JSON.stringify([d.date, d.found.map(function (x) { return [x.id, x.value]; })])] = 1; });
+        var added = 0;
+        docs.forEach(function (d) { var k = JSON.stringify([d.date, d.found.map(function (x) { return [x.id, x.value]; })]); if (!have[k]) { have[k] = 1; data.labDocs.push(d); added++; } });
+        var done = L('הגיבוי נטען: נוספו ') + added + L(' בדיקות.');
+        msg.textContent = done; bkPending = done;
+        applyLabDocs(); onChange();
+        setTimeout(function () { bkPending = ''; }, 0);
+      };
+      rd.readAsText(f); file.value = '';
+    };
+  }
+
   function wireUpload() {
     var file = document.getElementById('labfile'); if (!file) return;
     var out = document.getElementById('labresult'), list = document.getElementById('labdocs');
     data.labDocs = data.labDocs || [];
+    var madd = document.getElementById('madd');
+    if (madd) madd.onclick = function () {
+      var vals = {}; app.querySelectorAll('[data-m]').forEach(function (el) { vals[el.dataset.m] = el.value; });
+      var res = addManual(document.getElementById('mdate').value, vals), mm = document.getElementById('mmsg');
+      mm.className = res.ok ? 'pos' : 'neg'; mm.textContent = res.msg;
+      if (res.ok) { app.querySelectorAll('[data-m]').forEach(function (el) { el.value = ''; }); drawDocs(); applyLabDocs(); }
+    };
+    wireBackup(app, function () { drawDocs(); });
     function msg(html, cls) { out.className = cls || ''; out.innerHTML = html; }
 
     function drawDocs() {
@@ -633,22 +749,73 @@
       }).join('') + '</details>';
   }
 
-  function trendsHTML(inp, r) {
-    var dates = labsByDate();
-    if (dates.length < 2) return '';
-    var rows = '';
-    LabParser.TESTS.forEach(function (T) {
-      var pts = dates.filter(function (d) { return d.values[T.id] !== undefined; });
+  function shortDate(iso) { var p = String(iso).split('-'); return p[1] + '/' + p[0].slice(2); }
+
+  /** גרף של מדד אחד על ציר תאריכים אמיתי (המרחק בין נקודות לפי הזמן), עם קו מגמה משלוש נקודות וקו הגבול כשמוגדר. */
+  function trendChart(id, pts, cls) {
+    var W = 190, H = 70, pl = 6, pr = 6, pt = 8, pb = 16, lim = Trends.METRICS[id] && Trends.METRICS[id].limits;
+    var t0 = Date.parse(pts[0].date + 'T00:00:00Z'), t1 = Date.parse(pts[pts.length - 1].date + 'T00:00:00Z'), tspan = (t1 - t0) || 1;
+    var vals = pts.map(function (p) { return p.v; });
+    if (lim) { if (lim.hi !== undefined) vals.push(lim.hi); if (lim.lo !== undefined) vals.push(lim.lo); }
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = (mx - mn) || 1;
+    function x(d) { return pl + (Date.parse(d + 'T00:00:00Z') - t0) / tspan * (W - pl - pr); }
+    function y(v) { return pt + (1 - (v - mn) / sp) * (H - pt - pb); }
+    var col = cls === 'pos' ? 'var(--pos)' : cls === 'neg' ? 'var(--neg)' : 'var(--muted)', s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tchart" role="img" aria-label="' + esc(shortDate(pts[0].date) + ' – ' + shortDate(pts[pts.length - 1].date)) + '">';
+    if (lim) ['hi', 'lo'].forEach(function (k) { if (lim[k] !== undefined) s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(lim[k]).toFixed(1) + '" y2="' + y(lim[k]).toFixed(1) + '" stroke="var(--neg)" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>'; });
+    if (pts.length >= 3) {
+      var ln = Trends.line(pts); if (ln) s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(ln.y0).toFixed(1) + '" y2="' + y(ln.y0 + ln.slope * (t1 - t0) / 31557600000).toFixed(1) + '" stroke="' + col + '" stroke-width="1.5" stroke-dasharray="2 3" opacity=".8"/>';
+    }
+    s += '<polyline fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" points="' + pts.map(function (p) { return x(p.date).toFixed(1) + ',' + y(p.v).toFixed(1); }).join(' ') + '"/>';
+    pts.forEach(function (p) { s += '<circle cx="' + x(p.date).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="3" fill="' + col + '"><title>' + esc(p.v + ' · ' + heDate(p.date)) + '</title></circle>'; });
+    s += '<text x="' + pl + '" y="' + (H - 3) + '" font-size="9" fill="var(--muted)">' + shortDate(pts[0].date) + '</text><text x="' + (W - pr) + '" y="' + (H - 3) + '" font-size="9" text-anchor="end" fill="var(--muted)">' + shortDate(pts[pts.length - 1].date) + '</text>';
+    return s + '</svg>';
+  }
+
+  function trendItems(dates) {
+    var ids = LabParser.TESTS.map(function (T) { return T.id; }).concat(bodyMetrics().map(function (b) { return b.id; })), items = [];
+    ids.forEach(function (id) {
+      var pts = dates.filter(function (d) { return d.values[id] !== undefined; }).map(function (d) { return { date: d.date, v: d.values[id] }; });
       if (pts.length < 2) return;
-      var first = pts[0].values[T.id], last = pts[pts.length - 1].values[T.id];
-      var rel = first ? (last - first) / Math.abs(first) : 0, dir = TREND_DIR[T.id] || 0;
-      var cls = Math.abs(rel) < 0.03 || !dir ? '' : (rel * dir > 0 ? 'pos' : 'neg');
-      var word = Math.abs(rel) < 0.03 ? L('יציב') : (rel > 0 ? L('עלייה') : L('ירידה')) + L(' של ') + Math.round(Math.abs(rel) * 100) + '%';
-      rows += '<div class="trow"><div class="name">' + esc(T.label) + '<div class="det"><span dir="ltr">' + dlabel(pts[0].date) + ' – ' + dlabel(pts[pts.length - 1].date) + '</span></div></div>' +
-        '<div dir="ltr">' + spark(pts.map(function (d) { return d.values[T.id]; }), cls) + '</div>' +
-        '<div class="tval"><span dir="ltr">' + first + ' → ' + last + '</span><div class="det ' + cls + '">' + word + '</div></div></div>';
+      var m = metricInfo(id), TM = Trends.METRICS[id], first = pts[0].v, last = pts[pts.length - 1].v, it = { id: id, label: m.label, unit: m.unit || '', pts: pts, n: pts.length };
+      if (TM && (TM.rcvPct !== undefined || TM.rcvAbs !== undefined)) {
+        var a = Trends.analyze(id, pts), g = Trends.goodness(id, a); it.a = a;
+        it.cls = g > 0 ? 'pos' : g < 0 ? 'neg' : '';
+        if (a.status === 'stable') it.word = L('יציב');
+        else {
+          var amt = TM.rcvAbs !== undefined ? fmt(Math.abs(a.change)) + ' ' + it.unit : Math.round(Math.abs(a.change) / Math.abs(first) * 100) + '%';
+          it.word = (a.status === 'rising' ? L('עלייה') : L('ירידה')) + L(' של ') + amt;
+          if (a.n >= 3) it.rate = L('בערך ') + signed(Math.round(a.slope * 10) / 10) + ' ' + it.unit + L(' לשנה');
+        }
+        if (a.near) it.alert = a.near === 'hi' ? L('הערך עולה ומתקרב לגבול העליון של הטווח, כדאי לבדוק עם הרופא או הרופאה.') : L('הערך יורד ומתקרב לגבול התחתון של הטווח, כדאי לבדוק עם הרופא או הרופאה.');
+        it.rank = a.near ? 0 : a.status === 'stable' ? 2 : 1;
+        it.est = TM.verified === false;
+      } else {
+        // מדד בלי סף רעש מוגדר: השוואה פשוטה כמו קודם (סף 3%), בלי התראות
+        var rel = first ? (last - first) / Math.abs(first) : 0, dir = TREND_DIR[id] || 0;
+        it.cls = Math.abs(rel) < 0.03 || !dir ? '' : (rel * dir > 0 ? 'pos' : 'neg');
+        it.word = Math.abs(rel) < 0.03 ? L('יציב') : (rel > 0 ? L('עלייה') : L('ירידה')) + L(' של ') + Math.round(Math.abs(rel) * 100) + '%';
+        it.rank = Math.abs(rel) < 0.03 ? 2 : 1;
+      }
+      items.push(it);
     });
-    if (!rows) return '';
+    return items.sort(function (a, b) { return a.rank - b.rank; });
+  }
+
+  function trendsHTML(inp, r) {
+    var dates = labsByDate().filter(function (d) { return d.date; }); // מגמה בלי תאריכים מטעה: בדיקה בלי תאריך לא נכנסת
+    if (dates.length < 2) return '';
+    var items = trendItems(dates), rows = '';
+    if (!items.length) return '';
+    var better = items.filter(function (i) { return i.cls === 'pos'; }).length, worse = items.filter(function (i) { return i.cls === 'neg'; }).length;
+    var steady = items.length - better - worse;
+    items.forEach(function (it) {
+      var first = it.pts[0].v, last = it.pts[it.pts.length - 1].v;
+      rows += '<div class="trowwrap"><div class="trow"><div class="name">' + esc(it.label) + '<div class="det"><span dir="ltr">' + dlabel(it.pts[0].date) + ' – ' + dlabel(it.pts[it.pts.length - 1].date) + '</span> · ' + it.n + L(' מדידות') + '</div></div>' +
+        '<div dir="ltr">' + trendChart(it.id, it.pts, it.cls) + '</div>' +
+        '<div class="tval"><span dir="ltr">' + first + ' → ' + last + ' ' + esc(it.unit) + '</span><div class="det ' + it.cls + '">' + it.word + '</div>' + (it.rate ? '<div class="det">' + it.rate + '</div>' : '') + '</div></div>' +
+        (it.alert ? '<div class="talert">' + it.alert + '</div>' : '') + '</div>';
+    });
+    var anyEst = items.some(function (i) { return i.est; });
 
     // ההערכה לפי כל בדיקה: משתנים רק הערכים שנמדדו בכל התאריכים, וכל השאר קבוע
     var common = Object.keys(dates[0].values).filter(function (id) { return dates.every(function (d) { return d.values[id] !== undefined; }); });
@@ -667,8 +834,9 @@
         '<div>' + (Math.abs(diff) < 0.05 ? (LifeModel.limitsOf(inp).lower ? L('הגורמים שהזנת טובים עד כדי כך שהמודל מגיע לגבול התחתון של הסיכון, ולכן שינויים בערכי הבדיקות לא משנים את ההערכה. זה לא אומר שהבדיקות לא חשובות.') : L('הבדיקות לא שינו את ההערכה.')) : L('השינוי בבדיקות ') + (diff > 0 ? L('הוסיף') : L('הוריד')) +
           ' <b class="' + (diff > 0 ? 'pos' : 'neg') + '" dir="ltr">' + signed(diff) + L('</b> שנים להערכה.')) + '</div></div>';
     }
-    return L('<h3>מגמות בבדיקות הדם</h3><p class="small muted">השוואה בין ') + dates.length + L(' בדיקות. ירוק מסמן שינוי לכיוון שקשור בסיכון נמוך יותר, אדום לכיוון ההפוך. הבדלים קטנים בין בדיקות הם טבעיים ואינם בהכרח מגמה.</p>') +
-      rows + est;
+    return L('<h3>מגמות בבדיקות ובמדידות</h3><p class="small muted">השוואה בין ') + dates.length + L(' תאריכים. ירוק מסמן שינוי לכיוון שקשור בסיכון נמוך יותר, אדום לכיוון ההפוך. שינוי קטן מרעש המדידה של אותה בדיקה מוצג כיציב, גם אם המספר זז. הקווים האדומים המקווקווים בגרפים הם גבולות טווח מקובלים, וקו מקווקו בצבע המדד הוא קו המגמה משלוש מדידות ומעלה.</p>') +
+      '<p class="trsum">' + L('לכיוון שקשור בסיכון נמוך יותר: ') + '<b class="pos">' + better + '</b> · ' + L('לכיוון ההפוך: ') + '<b class="neg">' + worse + '</b> · ' + L('יציבים או בלי כיוון: ') + '<b>' + steady + '</b></p>' +
+      rows + (anyEst ? L('<p class="small muted">הסף לשינוי אמיתי במשקל, בהיקף מותניים, בלחץ דם, בדופק ובמדד הכושר הוא הערכה שמרנית ולא נגזר ממאגר שונות ביולוגית. ההתראות הן הערכה סטטיסטית בלבד ואינן אבחנה או המלצת טיפול.</p>') : '') + backupHTML() + est;
   }
 
   function validate(s) {
@@ -1031,6 +1199,16 @@
 
   // ---------- דוח הכנה לרופא/ה: דף להדפסה, בלי תוחלת חיים, רק מה שהוזן ומה כדאי לשאול ----------
 
+  /** מגמות לדוח הרופא: רק מדדים עם לפחות שתי מדידות מתוארכות. ניסוח מידעי, בלי אבחנה. */
+  function doctorTrendsHTML() {
+    var dates = labsByDate().filter(function (d) { return d.date; });
+    if (dates.length < 2) return '';
+    var items = trendItems(dates); if (!items.length) return '';
+    return L('<h3>מגמות לאורך זמן</h3><p class="small muted">שינוי קטן מרעש המדידה של אותה בדיקה מוצג כיציב.</p>') + '<ul>' + items.map(function (it) {
+      return '<li><b>' + esc(it.label) + ':</b> <span dir="ltr">' + it.pts[0].v + ' → ' + it.pts[it.pts.length - 1].v + '</span> ' + esc(it.unit) + ' (' + heDate(it.pts[0].date) + ' – ' + heDate(it.pts[it.pts.length - 1].date) + '), ' + it.word + (it.rate ? ', ' + it.rate : '') + (it.alert ? '. ' + it.alert : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
   function doctorReport(inp, r) {
     var rows = [];
     function add(label, val) { if (val !== undefined && val !== '') rows.push('<tr><td>' + esc(label) + '</td><td dir="auto">' + esc(val) + '</td></tr>'); }
@@ -1061,7 +1239,7 @@
       L('<h3>הנתונים שהזנתי</h3>') + '<table class="doctable">' + rows.join('') + '</table>' +
       L('<h3>ערכים שכדאי לדון בהם</h3>') +
       (refs.length ? '<ul>' + refs.map(li).join('') + '</ul>' : L('<p class="small">לא זוהו ערכים חריגים לפי ספי ההפניה הרגילים, על סמך מה שהוזן.</p>')) +
-      testsHTML(inp) +
+      testsHTML(inp) + doctorTrendsHTML() +
       L('<h3>השאלות שלי</h3>') + blank +
       L('<h3>הערות מהפגישה</h3>') + blank +
       L('<div class="nav"><button id="docback">חזרה לתוצאות</button><button class="primary" id="docprint">הדפסה / שמירה כ-PDF</button></div>') +
@@ -1671,7 +1849,7 @@
       L('<div class="nav"><button id="back">עריכת הנתונים</button><button class="primary" id="print">הדפסה / שמירה כ-PDF</button></div></div></div></div>');
 
     wireSim(inp, r);
-    wireShare(inp, r); wireResultTabs();
+    wireShare(inp, r); wireResultTabs(); wireBackup(app, function () { renderResult(); });
     document.getElementById('back').onclick = function () { step = 1; render(); };
     var rf = document.getElementById('refine'); if (rf) rf.onclick = function () { setMode('full'); step = 1; render(); };
     document.getElementById('print').onclick = function () { window.print(); };

@@ -2993,3 +2993,42 @@ Object.assign(I18N.en, {
 "56f3x": "What matters",
 "aujqtx": "Result sections"
 });
+
+Object.assign(I18N.en, {
+"1eqvn65": "<details class=\"manual\" id=\"manualbox\"><summary>Add a past test or measurement, without a PDF</summary>",
+"f8ibs": "<p class=\"hint\">Fill in only what you have. An empty field is not saved. Values are saved with the date you choose and will appear in the trends. Units as in the form: mg/dL, with no conversion from mmol.</p>",
+"wtpbx6": "Date",
+"1yv8j65": "Body and heart measurements",
+"we9tl3": "Add",
+"197md6x": "No valid date selected (not later than today).",
+"1s3nlam": "Value outside the plausible range: ",
+"1rhf5pw": "No value was entered.",
+"1u5lemq": "Manual entry",
+"1gvk0ta": "Added a test dated ",
+"4if1xz": " values).",
+"jaev9l": "<div class=\"backup\"><b>Back up your data</b> ",
+"aqe8wi": "<button type=\"button\" class=\"btn ghost bk-save\">Save backup to a file</button> ",
+"16t6sd0": "Load from backup",
+"53v8yy": "<p class=\"small muted\">The file is saved on your device only and contains your test values, so keep it somewhere private. You can load it back here, including on another device.</p>",
+"wcxojz": "Backup",
+"8fy3u3": "Nothing to save: no tests have been added yet.",
+"u414jn": "The backup was saved to a file.",
+"vjobi7": "The file is not a valid Ofek backup.",
+"1tj0thh": "Backup loaded: added ",
+"1hzacae": " tests.",
+"wcfpdm": "About ",
+"3rkj26": " per year",
+"1iv68cx": "The value is rising and approaching the upper limit of the range. It is worth checking with your doctor.",
+"1rv3ynb": "The value is falling and approaching the lower limit of the range. It is worth checking with your doctor.",
+"1h3jixt": " measurements",
+"4gh8we": "<h3>Trends in tests and measurements</h3><p class=\"small muted\">A comparison across ",
+"mzr9jr": " dates. Green marks a change in a direction linked to lower risk, red the opposite direction. A change smaller than the measurement noise of that test is shown as stable, even if the number moved. The dashed red lines in the charts are commonly used range limits, and a dashed line in the metric's color is the trend line from three or more measurements.</p>",
+"twwxyt": "Toward lower risk: ",
+"1amvh83": "Opposite direction: ",
+"ztr4va": "Stable or no direction: ",
+"1yye6c3": "<p class=\"small muted\">The threshold for a real change in weight, waist circumference, blood pressure, heart rate and fitness is a conservative estimate and is not derived from a biological variation database. The alerts are a statistical estimate only, not a diagnosis or a treatment recommendation.</p>"
+});
+
+Object.assign(I18N.en, {
+"wlod0": "<h3>Trends over time</h3><p class=\"small muted\">A change smaller than the measurement noise of that test is shown as stable.</p>"
+});

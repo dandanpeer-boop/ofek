@@ -666,3 +666,20 @@ a { color: var(--accent); }
 .rc-tabs a.on { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); font-weight: 600; }
 [id^="rs-"] { scroll-margin-top: var(--rs-off, 110px); }
 @media print { .rc-tabs { display: none; } }
+
+/* ---- מגמות: גרף על ציר תאריכים, התראות, הזנה ידנית, גיבוי ---- */
+.tchart { width: 190px; max-width: 100%; height: auto; }
+.trowwrap { border-bottom: 1px solid var(--line); }
+.trowwrap .trow { border-bottom: 0; }
+.talert { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); font-size: 14px; }
+.trsum { margin: 8px 0; }
+.manual { margin: 10px 0; }
+.manual h4 { margin: 14px 0 6px; font-size: 15px; }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 14px; }
+.mfield { display: grid; gap: 2px; font-size: 14px; }
+.mfield input, .mdate input { min-height: 40px; }
+.manual #madd { margin-top: 12px; }
+.backup { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bk-loadwrap { display: inline-block; }
+.trow { grid-template-columns: minmax(0, 1.2fr) 190px minmax(0, 1fr); }
+@media (max-width: 520px) { .trow { grid-template-columns: minmax(0, 1fr) 190px; } }
