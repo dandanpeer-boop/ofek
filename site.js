@@ -109,6 +109,10 @@ var SiteRender = (function () {
         '</div>' + heroArt() +
       '</div></section>' +
 
+      '<section class="sec ask-home"><form class="ask-home-in" role="search" method="get" action="' + SiteURL('ask') + '">' +
+        '<label for="homeq">' + L('שאל את אופק') + '</label>' +
+        '<div class="ask-row"><input id="homeq" name="q" type="search" autocomplete="off" placeholder="' + esc(L('לדוגמה: כמה שעות שינה צריך?')) + '"><button class="btn primary" type="submit">' + L('חיפוש') + '</button></div></form></section>' +
+
       '<section class="band"><div class="band-in">' +
         '<div class="bignum"><b>14</b><span>' + L('שנים') + '</span></div>' +
         '<div class="band-text"><h2>' + L('חמישה הרגלים, יותר מעשור של חיים') + '</h2>' +

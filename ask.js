@@ -177,6 +177,8 @@ var Ask = (function () {
       document.body.removeChild(ta);
     }
     form.onsubmit = function (e) { e.preventDefault(); run(); };
+    var m = /[?&]q=([^&]*)/.exec(location.search || ''); // מגיע מתיבת החיפוש בדף הבית
+    if (m) { try { input.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { /* */ } run(); }
   }
 
   if (typeof document !== 'undefined') {
