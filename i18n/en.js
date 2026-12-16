@@ -2966,3 +2966,30 @@ Object.assign(I18N.en, {
 "67b3a5": "Want a worded answer? Copy the question and these paragraphs and paste them into your own chat (Claude, ChatGPT or another). The copy stays with you: nothing is sent from the site.",
 "19govv3": "Copy for my chat"
 });
+
+Object.assign(I18N.en, {
+"12s7j9d": "Your result",
+"118uyoa": "With changes",
+"13yh984": "80% of people with data like yours",
+"1ffrf3e": "Half of them",
+"95ulu0": "Chance of reaching age ",
+"afaxjx": "Three points of view",
+"kcgvwc": "The same person in three situations: the population average, the data you entered, and the data if the habits below change. This is a statistical estimate, not a promise.",
+"x6pl8t": "Based on what you entered",
+"10uv6t2": "All the improvements the model suggests, together"
+});
+
+Object.assign(I18N.en, {
+"15mn3ef": "Habits you can change",
+"9gx79z": "Tests and measurements",
+"165wvu9": "Life and background",
+"1f75pmp": "Other factors with a small effect"
+});
+
+Object.assign(I18N.en, {
+"1qxf7u1": "Your picture",
+"4063n4": "Comparison",
+"tz7yow": "What you can change",
+"56f3x": "What matters",
+"aujqtx": "Result sections"
+});

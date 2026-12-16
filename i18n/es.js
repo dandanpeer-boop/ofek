@@ -2964,3 +2964,30 @@ Object.assign(I18N.es, {
 "67b3a5": "¿Quieres una respuesta redactada? Copia la pregunta y estos párrafos y pégalos en tu propio chat (Claude, ChatGPT u otro). La copia queda contigo: el sitio no envía nada.",
 "19govv3": "Copiar para mi chat"
 });
+
+Object.assign(I18N.es, {
+"12s7j9d": "Tu resultado",
+"118uyoa": "Con cambios",
+"13yh984": "El 80% de las personas con datos como los tuyos",
+"1ffrf3e": "La mitad de ellas",
+"95ulu0": "Probabilidad de llegar a los ",
+"afaxjx": "Tres puntos de vista",
+"kcgvwc": "La misma persona en tres situaciones: el promedio de la población, los datos que introdujiste y los datos si cambian los hábitos que aparecen más abajo. Es una estimación estadística, no una promesa.",
+"x6pl8t": "Según lo que introdujiste",
+"10uv6t2": "Todas las mejoras que sugiere el modelo, juntas"
+});
+
+Object.assign(I18N.es, {
+"15mn3ef": "Hábitos que puedes cambiar",
+"9gx79z": "Pruebas y mediciones",
+"165wvu9": "Vida y contexto",
+"1f75pmp": "Otros factores con un efecto pequeño"
+});
+
+Object.assign(I18N.es, {
+"1qxf7u1": "Tu panorama",
+"4063n4": "Comparación",
+"tz7yow": "Qué puedes cambiar",
+"56f3x": "Qué influye",
+"aujqtx": "Secciones del resultado"
+});

@@ -2964,3 +2964,30 @@ Object.assign(I18N.fr, {
 "67b3a5": "Vous voulez une réponse rédigée ? Copiez la question et ces paragraphes et collez-les dans votre propre chat (Claude, ChatGPT ou autre). La copie reste chez vous : le site n'envoie rien.",
 "19govv3": "Copier pour mon chat"
 });
+
+Object.assign(I18N.fr, {
+"12s7j9d": "Votre résultat",
+"118uyoa": "Avec des changements",
+"13yh984": "80 % des personnes avec des données comme les vôtres",
+"1ffrf3e": "La moitié d'entre elles",
+"95ulu0": "Chance d'atteindre l'âge de ",
+"afaxjx": "Trois points de vue",
+"kcgvwc": "La même personne dans trois situations : la moyenne de la population, les données saisies, et les données si les habitudes ci-dessous changent. C'est une estimation statistique, pas une promesse.",
+"x6pl8t": "D'après ce que vous avez saisi",
+"10uv6t2": "Toutes les améliorations suggérées par le modèle, ensemble"
+});
+
+Object.assign(I18N.fr, {
+"15mn3ef": "Habitudes que vous pouvez changer",
+"9gx79z": "Examens et mesures",
+"165wvu9": "Vie et contexte",
+"1f75pmp": "Autres facteurs à faible effet"
+});
+
+Object.assign(I18N.fr, {
+"1qxf7u1": "Votre tableau",
+"4063n4": "Comparaison",
+"tz7yow": "Ce que vous pouvez changer",
+"56f3x": "Ce qui compte",
+"aujqtx": "Sections du résultat"
+});

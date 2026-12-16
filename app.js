@@ -785,6 +785,44 @@
     return big.map(row).join('') + '<details class="frowmore"><summary>' + (small.length === 1 ? L('גורם אחד עם השפעה קטנה (עד 0.1 שנה)') : small.length + L(' גורמים עם השפעה קטנה (עד 0.1 שנה כל אחד)')) + '</summary>' + small.map(row).join('') + '</details>';
   }
 
+  // מפל: מהממוצע אל התוצאה שלך, גורם אחרי גורם, בקבוצות. הסכום שווה להפרש הכולל (גורמים קטנים מאוד מסוכמים לשורה אחת).
+  var WF_GROUPS = [
+    { t: L('הרגלים שאפשר לשנות'), ids: ['smoking', 'alcohol', 'activity', 'sleep', 'sitting', 'fruitveg', 'bmi', 'waist', 'fitness', 'rhr'] },
+    { t: L('בדיקות ומדדים'), ids: ['bp', 'chol', 'tg', 'ggt', 'acr', 'bioage', 'cardiomet', 'srh'] },
+    { t: L('חיים ורקע'), ids: ['marital', 'social', 'education'] }
+  ];
+  function waterfallHTML(r) {
+    var list = r.contributions;
+    if (!list.length) return factorRows(r);
+    var avg = r.baseline.expectedAge, you = r.personal.expectedAge;
+    var big = list.filter(function (c) { return Math.abs(c.years) >= 0.15; }), small = list.filter(function (c) { return Math.abs(c.years) < 0.15; });
+    var groups = WF_GROUPS.map(function (g) { return { t: g.t, rows: big.filter(function (c) { return g.ids.indexOf(c.id) >= 0; }) }; });
+    var known = {}; WF_GROUPS.forEach(function (g) { g.ids.forEach(function (i) { known[i] = 1; }); });
+    var other = big.filter(function (c) { return !known[c.id]; });
+    if (other.length) groups[1].rows = groups[1].rows.concat(other);
+    groups.forEach(function (g) { g.rows.sort(function (a, b) { return Math.abs(b.years) - Math.abs(a.years); }); });
+    if (small.length) {
+      var sum = small.reduce(function (s, c) { return s + c.years; }, 0);
+      groups[groups.length - 1].rows.push({ id: '_small', label: L('גורמים נוספים עם השפעה קטנה'), detail: small.map(function (c) { return c.label; }).join(', '), years: sum });
+    }
+    var run = avg, pts = [avg, you];
+    groups.forEach(function (g) { g.rows.forEach(function (c) { c.from = run; run += c.years; c.to = run; pts.push(run); }); });
+    var lo = Math.min.apply(null, pts) - 0.8, hi = Math.max.apply(null, pts) + 0.8;
+    function w(v) { return ((v - lo) / (hi - lo) * 100).toFixed(2); }
+    var s = '<div class="wf"><div class="wf-row base"><div class="wf-n">' + L('ממוצע') + '</div><div class="wf-t" dir="ltr"><div class="wf-bar tot" style="left:0;width:' + w(avg) + '%"></div></div><b class="wf-v" dir="ltr">' + fmt(avg) + '</b></div>';
+    groups.forEach(function (g) {
+      if (!g.rows.length) return;
+      s += '<div class="wf-g">' + g.t + '</div>';
+      g.rows.forEach(function (c) {
+        var cl = c.years >= 0 ? 'pos' : 'neg', a = Math.min(c.from, c.to), b = Math.max(c.from, c.to);
+        s += '<div class="wf-row"><div class="wf-n">' + esc(c.label) + (c.detail ? '<div class="det">' + esc(c.detail) + '</div>' : '') + '</div>' +
+          '<div class="wf-t" dir="ltr"><div class="wf-bar ' + cl + '" style="left:' + w(a) + '%;width:' + Math.max(0.8, w(b) - w(a)).toFixed(2) + '%"></div></div>' +
+          '<b class="wf-v ' + cl + '" dir="ltr">' + signed(c.years) + '</b></div>';
+      });
+    });
+    return s + '<div class="wf-row res"><div class="wf-n">' + L('התוצאה שלך') + '</div><div class="wf-t" dir="ltr"><div class="wf-bar tot you" style="left:0;width:' + w(you) + '%"></div></div><b class="wf-v" dir="ltr">' + fmt(you) + '</b></div></div>';
+  }
+
   // ---------- סימולטור "מה אם" ----------
 
   function fieldById(id) {
@@ -1187,6 +1225,25 @@
     return c;
   }
 
+  // סרגל קפיצה בין חלקי התוצאה (קישורי עוגן, לא מסתיר תוכן: ההדפסה והנגישות נשארות כמו שהיו)
+  function resultTabsHTML() {
+    var t = [['rs-pic', L('התמונה שלך')], ['rs-cmp', L('השוואה')], ['rs-change', L('מה אפשר לשנות')], ['rs-why', L('מה משפיע')]];
+    return '<nav class="rc-tabs" aria-label="' + esc(L('חלקי התוצאה')) + '">' + t.map(function (x, i) { return '<a href="#' + x[0] + '"' + (i ? '' : ' class="on"') + '>' + x[1] + '</a>'; }).join('') + '</nav>';
+  }
+  function wireResultTabs() {
+    var nav = document.querySelector('.rc-tabs'); if (!nav) return;
+    var top = document.querySelector('.site-top'), links = [].slice.call(nav.querySelectorAll('a'));
+    function setTop() { var h = top ? top.offsetHeight : 0; nav.style.top = h + 'px'; document.documentElement.style.setProperty('--rs-off', (h + nav.offsetHeight + 8) + 'px'); }
+    function mark() {
+      var cur = links[0], line = (top ? top.offsetHeight : 0) + nav.offsetHeight + 120;
+      links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el && el.getBoundingClientRect().top <= line) cur = a; });
+      links.forEach(function (a) { a.classList.toggle('on', a === cur); });
+    }
+    links.forEach(function (a) { a.onclick = function (e) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return; e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+    setTop(); mark(); window.addEventListener('resize', setTop);
+    window.addEventListener('scroll', mark, { passive: true });
+  }
+
   function wireShare(inp, r) {
     var btn = document.getElementById('share'); if (!btn) return;
     btn.onclick = function () {
@@ -1247,8 +1304,8 @@
     var all = {}; list.forEach(function (x) { Object.assign(all, x.over); });
     var total = LifeModel.estimate(Object.assign({}, inp, all)), max = list[0].gain;
     return head + L('<p class="small muted">השינויים שהמודל מעריך שישפיעו הכי הרבה, מהגדול לקטן. כל שורה מחושבת בנפרד, כשכל השאר נשאר כמו שהוא.') + L(' המספרים מבוססים על קשרים סטטיסטיים, ואינם מבטיחים שהשינוי יניב את מלוא ההפרש.</p>') +
-      list.map(function (x) {
-        return '<div class="imp"><div class="imptop"><span class="implbl">' + esc(x.label) + '</span><b class="pos" dir="ltr">' + signed(x.gain) + L(' שנים</b></div>') +
+      list.map(function (x, i) {
+        return '<div class="imp' + (i < 3 && list.length > 3 ? ' top' : '') + '"><div class="imptop"><span class="implbl">' + (i < 3 && list.length > 3 ? '<i class="rk">' + (i + 1) + '</i>' : '') + esc(x.label) + '</span><b class="pos" dir="ltr">' + signed(x.gain) + L(' שנים</b></div>') +
           '<div class="impbar"><div style="width:' + (x.gain / max * 100).toFixed(1) + '%"></div></div>' +
           (TIPS[x.id] ? '<div class="small muted">' + esc(TIPS[x.id]) + '</div>' : '') + '</div>';
       }).join('') +
@@ -1487,6 +1544,62 @@
     document.getElementById('shownum').onclick = function () { hideNum = false; render(); };
   }
 
+  // ---------- תוצאה: שלוש נקודות מבט (ממוצע, התוצאה שלך, עם השינויים) ----------
+
+  // תרחיש "עם שינויים": כל השיפורים שהמודל מציע, יחד, כמו "כל השינויים יחד" ב"איך אפשר לשפר". בלי מספרים חדשים, רק המודל הקיים.
+  function scenario(inp, r) {
+    var list = improvements(inp, r);
+    if (!list.length) return null;
+    var all = {}; list.forEach(function (x) { Object.assign(all, x.over); });
+    var res = LifeModel.compute(Object.assign({}, inp, all));
+    return res.personal.expectedAge - r.personal.expectedAge >= 0.1 ? { res: res } : null;
+  }
+  function reachPct(curve, age0, a) {
+    var v = curve[a - age0];
+    return v === undefined || v < 0.005 ? L('פחות מ-1%') : Math.round(v * 100) + '%';
+  }
+
+  // ציר גילאים אחד עם הטווח (50% ו-80%) ושלושה סמנים. תוויות קרובות עוברות לשורה שנייה, כדי שלא יידרסו.
+  function heroScaleHTML(r, sc) {
+    var p = r.personal, avg = r.baseline.expectedAge, pot = sc ? sc.res.personal.expectedAge : null;
+    var lo = Math.floor((Math.min(p.p10, avg) - 2) / 10) * 10, hi = Math.ceil((Math.max(p.p90, pot || 0) + 2) / 10) * 10;
+    function pos(a) { return ((a - lo) / (hi - lo) * 100).toFixed(2); }
+    var marks = [{ k: 'avg', v: avg, t: L('ממוצע') }, { k: 'you', v: p.expectedAge, t: L('התוצאה שלך') }];
+    if (pot !== null) marks.push({ k: 'pot', v: pot, t: L('עם שינויים') });
+    var last = {}, placed = [];
+    marks.slice().sort(function (a, b) { return a.v - b.v; }).forEach(function (m) {
+      var row = 0; while (last[row] !== undefined && (m.v - last[row]) / (hi - lo) < (window.innerWidth < 520 ? 0.36 : 0.17)) row++;
+      last[row] = m.v; placed.push({ m: m, row: row });
+    });
+    var s = '<div class="hs" dir="ltr" role="img" aria-label="' + esc(L('ממוצע') + ' ' + fmt(avg) + ', ' + L('התוצאה שלך') + ' ' + fmt(p.expectedAge) + (pot !== null ? ', ' + L('עם שינויים') + ' ' + fmt(pot) : '')) + '">' +
+      '<div class="hs-b80" style="left:' + pos(p.p10) + '%;width:' + (pos(p.p90) - pos(p.p10)).toFixed(2) + '%"></div>' +
+      '<div class="hs-b50" style="left:' + pos(p.p25) + '%;width:' + (pos(p.p75) - pos(p.p25)).toFixed(2) + '%"></div>';
+    placed.forEach(function (x) {
+      s += '<div class="hs-m ' + x.m.k + '" style="left:' + pos(x.m.v) + '%"><i></i><span class="r' + x.row + '">' + esc(x.m.t) + '<br><b>' + fmt(x.m.v) + '</b></span></div>';
+    });
+    s += '<div class="hs-ax">';
+    for (var a = lo; a <= hi; a += 10) s += '<em style="left:' + pos(a) + '%">' + a + '</em>';
+    return s + '</div></div>' +
+      '<div class="hs-lg"><span><i class="b80"></i>' + L('80% מהאנשים עם נתונים כמו שלך') + ': ' + Math.round(p.p10) + '–' + Math.round(p.p90) + '</span><span><i class="b50"></i>' + L('חצי מהם') + ': ' + Math.round(p.p25) + '–' + Math.round(p.p75) + '</span></div>';
+  }
+
+  function trioHTML(r, sc, who) {
+    var a0 = r.age;
+    function card(cls, lbl, sub, res) {
+      return '<div class="tc ' + cls + '"><div class="tc-l">' + lbl + '</div><div class="tc-n">' + fmt(res.expectedAge) + '</div><div class="tc-s">' + sub + '</div>' +
+        [90, 100].filter(function (t) { return t > a0; }).map(function (t) {
+          return '<div class="tc-r"><span>' + L('סיכוי להגיע לגיל ') + t + '</span><b>' + reachPct(res.curve, a0, t) + '</b></div>';
+        }).join('') + '</div>';
+    }
+    return '<h3 class="tc-h" id="rs-cmp">' + L('שלוש נקודות מבט') + '</h3>' +
+      '<p class="small muted">' + L('אותו אדם בשלושה מצבים: הממוצע באוכלוסייה, הנתונים שהזנת, והנתונים אם ישתנו ההרגלים שבהמשך. זו הערכה סטטיסטית ולא הבטחה.') + '</p>' +
+      '<div class="trio' + (sc ? '' : ' two') + '">' +
+      card('avg', L('ממוצע'), esc(who), r.baseline) +
+      card('you', L('התוצאה שלך'), L('לפי מה שהזנת'), r.personal) +
+      (sc ? card('pot', L('עם שינויים'), L('כל השיפורים שהמודל מציע, יחד'), sc.res.personal) : '') +
+      '</div>';
+  }
+
   function renderResult() {
     if (hideNum) { renderResultHidden(); return; }
     var inp = collect(), r = LifeModel.compute(inp);
@@ -1496,23 +1609,24 @@
     var deltaTxt = Math.abs(diff) < 0.05 ? L('זהה לממוצע של ') + who + ' (' + fmt(b.expectedAge) + ')'
       : '<b class="' + (diff > 0 ? 'pos' : 'neg') + '" dir="ltr">' + signed(diff) + L('</b> שנים לעומת הממוצע של ') + who + ' (' + fmt(b.expectedAge) + ')';
     var tips = r.contributions.filter(function (c) { return c.years < -0.3 && TIPS[c.id]; }).reverse().map(function (c) { return TIPS[c.id]; });
-    var notes = buildNotes(r);
+    var notes = buildNotes(r), sc = scenario(inp, r);
     function pct(x) { return x < 0.005 ? L('פחות מ-1%') : Math.round(x * 100) + '%'; }
     var stats = [80, 90, 100].filter(function (t) { return t > r.age; }).map(function (t) {
       return '<div class="stat"><b>' + pct(p['reach' + t]) + L('</b><span>סיכוי להגיע לגיל ') + t + '</span></div>';
     }).join('');
 
     app.innerHTML = '<div class="card"><div class="rc-grid">' +
-      '<div class="rc-top">' +
+      '<div class="rc-top" id="rs-pic">' +
       L('<div class="hero"><div class="muted">הערכה לאנשים עם פרופיל כמו שלך</div><div class="big">') + fmt(p.expectedAge) + '</div>' +
       L('<div class="sub">בממוצע, אנשים עם נתונים כמו שלך חיים עוד כ-') + Math.round(p.remaining) + L(' שנים, עד סביבות שנת ') + year + '</div>' +
       '<div class="delta">' + deltaTxt + '</div>' +
       L('<div class="sub" style="margin-top:6px">חצי מהאנשים עם נתונים כמו שלך חיים עד גיל שבין <b>') + Math.round(p.p25) + L(' ל-') + Math.round(p.p75) + '</b></div>' +
       L('<div class="sharerow"><button type="button" class="sharebtn" id="share">שיתוף התוצאה</button><span class="small muted" id="sharestat" role="status"></span></div>') + '</div>' +
-      refineHTML() + '</div>' +
+      heroScaleHTML(r, sc) + trioHTML(r, sc, who) +
+      refineHTML() + '</div>' + resultTabsHTML() +
       '<div class="rc-disc">' + DISCLAIMER + '</div>' +
       '<div class="rc-left">' +
-      improveHTML(inp, r) +
+      '<span id="rs-change"></span>' + improveHTML(inp, r) +
       nextStepsHTML() +
       microSurveyHTML() +
       bioAgeHTML(r) +
@@ -1529,9 +1643,9 @@
       trainingHTML(inp) +
       testsHTML(inp) +
 
-      L('<h3>מה מוסיף ומה מוריד שנים</h3>') +
+      '<span id="rs-why"></span>' + L('<h3>מה מוסיף ומה מוריד שנים</h3>') +
       L('<p class="small muted">השפעת כל גורם בשנים, ביחס לממוצע האוכלוסייה. הסכום שווה להפרש הכולל מהממוצע.') + L(' הקשרים סטטיסטיים ולא בהכרח סיבתיים, ולכן זו אינה הבטחה לרווח בפועל.</p>') +
-      factorRows(r) +
+      waterfallHTML(r) +
       (typeof SiteRender !== 'undefined' && SiteRender.byId && SiteRender.byId('brain') ? '<p class="small muted">' + L('רוב ההרגלים כאן, כמו לחץ דם, עישון, פעילות ובדידות, קשורים גם לסיכון לירידה קוגניטיבית.') + ' <a href="' + SiteURL('topic', 'brain') + '">' + L('למדריך: בריאות המוח') + '</a></p>' : '') +
       '</div>' +
       '<div class="rc-right">' +
@@ -1557,7 +1671,7 @@
       L('<div class="nav"><button id="back">עריכת הנתונים</button><button class="primary" id="print">הדפסה / שמירה כ-PDF</button></div></div></div></div>');
 
     wireSim(inp, r);
-    wireShare(inp, r);
+    wireShare(inp, r); wireResultTabs();
     document.getElementById('back').onclick = function () { step = 1; render(); };
     var rf = document.getElementById('refine'); if (rf) rf.onclick = function () { setMode('full'); step = 1; render(); };
     document.getElementById('print').onclick = function () { window.print(); };
