@@ -703,3 +703,7 @@ a { color: var(--accent); }
 .pro-steps{padding-inline-start:1.3em;line-height:1.8}
 .pro-links{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.pro-grid{grid-template-columns:minmax(0,1fr)}}
+
+.draftbar{background:#fff3cd;color:#4d3b00;border:1px solid #d9b44a;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}
+.reviewbox{border:2px dashed #b9770e;border-radius:12px;padding:12px 16px;margin:18px 0}
+.reviewbox li{margin:6px 0}
