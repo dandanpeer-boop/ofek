@@ -3030,3 +3030,13 @@ Object.assign(I18N.fr, {
 Object.assign(I18N.fr, {
 "wlod0": "<h3>Tendances dans le temps</h3><p class=\"small muted\">Un changement inférieur au bruit de mesure de cet examen est affiché comme stable.</p>"
 });
+
+Object.assign(I18N.fr, {
+"1nop8e1": "VRC pendant le sommeil (moyenne hebdomadaire, de la montre)",
+"383ury": "ms",
+"vwj4wr": "<p>Le fichier contient ",
+"163quqi": " semaines de VRC pendant le sommeil. Vous pouvez les ajouter <b>comme simple tendance</b> : sans comparaison à une moyenne et sans effet sur le résultat. Les valeurs de VRC diffèrent d’un appareil à l’autre et ne sont pas comparables entre montres.</p>",
+"1aqxlnq": "<button type=\"button\" class=\"btn ghost\" id=\"hrvadd\">Ajouter la tendance de VRC</button>",
+"1icqmxl": "Tendance de VRC ajoutée. Elle apparaîtra sur l’écran des résultats.",
+"roazmx": "<h3>Tendances dans le temps</h3><p class=\"small muted\">Un changement inférieur au bruit de mesure de cet examen est affiché comme stable. La ligne pointillée est une droite de tendance (à partir de trois mesures) et la ligne rouge pointillée est la limite de la plage.</p>"
+});

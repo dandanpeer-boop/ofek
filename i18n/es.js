@@ -3030,3 +3030,13 @@ Object.assign(I18N.es, {
 Object.assign(I18N.es, {
 "wlod0": "<h3>Tendencias a lo largo del tiempo</h3><p class=\"small muted\">Un cambio menor que el ruido de medición de esa prueba se muestra como estable.</p>"
 });
+
+Object.assign(I18N.es, {
+"1nop8e1": "HRV durante el sueño (promedio semanal, del reloj)",
+"383ury": "ms",
+"vwj4wr": "<p>El archivo contiene ",
+"163quqi": " semanas de HRV durante el sueño. Puede añadirlas <b>solo como tendencia</b>: sin comparación con un promedio y sin efecto en el resultado. Los valores de HRV difieren entre dispositivos y no se pueden comparar entre relojes.</p>",
+"1aqxlnq": "<button type=\"button\" class=\"btn ghost\" id=\"hrvadd\">Añadir tendencia de HRV</button>",
+"1icqmxl": "Se añadió la tendencia de HRV. Aparecerá en la pantalla de resultados.",
+"roazmx": "<h3>Tendencias a lo largo del tiempo</h3><p class=\"small muted\">Un cambio menor que el ruido de medición de esa prueba se muestra como estable. La línea discontinua es una línea de tendencia (a partir de tres mediciones) y la línea roja discontinua es el límite del rango.</p>"
+});

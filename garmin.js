@@ -39,6 +39,7 @@ var GarminImport = (function () {
       var v = node[k];
       if (typeof v === 'number' && isFinite(v)) {
         if (/^restingHeartRate$/i.test(k) && v >= 30 && v <= 120) { date = date || dateOf(node); out.rhr.push({ v: v, d: date }); got = true; }
+        else if (/^(avgOvernightHrv|lastNightAvg|overnightAvgHrv)$/i.test(k) && v >= 5 && v <= 300) { date = date || dateOf(node); out.hrv.push({ v: v, d: date }); got = true; }
         else if (/^vo2max(value|precisevalue)?$/i.test(k) && v >= 10 && v <= 90) { date = date || dateOf(node); out.vo2.push({ v: v, d: date }); got = true; }
       } else if (v && typeof v === 'object') walk(v, out, depth + 1);
     }
@@ -66,10 +67,10 @@ var GarminImport = (function () {
 
   /** texts: [{name, text}] -> { rhr, rhrDays, rhrDate, vo2, vo2Date } (שדות חסרים = לא נמצא) */
   function scan(texts) {
-    var out = { rhr: [], vo2: [] };
+    var out = { rhr: [], vo2: [], hrv: [] };
     texts.forEach(function (t) {
       if (/\.csv$/i.test(t.name)) { scanCsv(t.text, out); return; }
-      if (!/restingHeartRate|vo2max/i.test(t.text)) return;
+      if (!/restingHeartRate|vo2max|avgOvernightHrv|lastNightAvg|overnightAvgHrv/i.test(t.text)) return;
       try { walk(JSON.parse(t.text), out, 0); } catch (e) { /* קובץ שאינו JSON תקין — מדלגים */ }
     });
     function byDate(a, b) { return (b.d ? b.d.getTime() : 0) - (a.d ? a.d.getTime() : 0); }
@@ -85,6 +86,19 @@ var GarminImport = (function () {
     if (out.vo2.length) {
       out.vo2.sort(byDate);
       res.vo2 = Math.round(out.vo2[0].v * 10) / 10; res.vo2Date = out.vo2[0].d;
+    }
+    // HRV: ממוצע שבועי (שבוע = מיום שני) מתוך הלילות שנמדדו, עד 52 שבועות אחרונים. מגמה אישית בלבד, לא נכנס לחישוב.
+    var dated = out.hrv.filter(function (x) { return x.d && !isNaN(x.d); });
+    if (dated.length) {
+      var wk = {};
+      dated.forEach(function (x) {
+        var d = new Date(x.d.getFullYear(), x.d.getMonth(), x.d.getDate()); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+        var key = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        (wk[key] = wk[key] || []).push(x.v);
+      });
+      var weeks = Object.keys(wk).sort().map(function (k) { var a = wk[k]; return { date: k, v: Math.round(a.reduce(function (s, y) { return s + y; }, 0) / a.length * 10) / 10, nights: a.length }; })
+        .filter(function (w) { return w.nights >= 3; });
+      res.hrvWeeks = weeks.slice(-52);
     }
     return res;
   }
@@ -155,7 +169,7 @@ var GarminImport = (function () {
     return zipEntries(file).then(function (entries) {
       var wanted = entries.filter(function (e) { return /\.(json|csv)$/i.test(e.name) && e.size > 0 && e.size <= 80e6; });
       // קודם הקבצים שסביר שמכילים את הנתונים; אם אין כאלה — כל קובצי ה-JSON
-      var likely = wanted.filter(function (e) { return /UDS|MaxMet|Metrics|Wellness|Aggregator|fitnessAge|heart/i.test(e.name); });
+      var likely = wanted.filter(function (e) { return /UDS|MaxMet|Metrics|Wellness|Aggregator|fitnessAge|heart|sleep/i.test(e.name); });
       var pick = (likely.length ? likely : wanted).slice(0, 400), out = [];
       return pick.reduce(function (p, e) {
         return p.then(function () { return zipText(file, e); }).then(function (t) { out.push({ name: e.name, text: t }); }, function () { /* קובץ בודד שנכשל — ממשיכים */ });

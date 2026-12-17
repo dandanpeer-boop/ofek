@@ -42,7 +42,9 @@ var Trends = (function () {
     sbp:     { dir: -1, rcvAbs: 10, src: 'estimate', verified: false, limits: { hi: 120 } },
     dbp:     { dir: -1, src: 'none' },
     rhr:     { dir: -1, rcvAbs: 4,  src: 'estimate', verified: false },
-    vo2max:  { dir: 1,  rcvAbs: 2,  src: 'estimate', verified: false }
+    vo2max:  { dir: 1,  rcvAbs: 2,  src: 'estimate', verified: false },
+    // HRV משעון: מגמה אישית בלבד, בלי כיוון טוב/רע ובלי גבול. ממוצע שבועי; הסף הוא הערכה שמרנית שלי (לא אומת).
+    hrv:     { dir: 0,  rcvPct: 25, src: 'estimate', verified: false }
   };
 
   function noise(id, ref) {

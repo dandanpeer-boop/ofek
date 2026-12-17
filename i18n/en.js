@@ -3032,3 +3032,13 @@ Object.assign(I18N.en, {
 Object.assign(I18N.en, {
 "wlod0": "<h3>Trends over time</h3><p class=\"small muted\">A change smaller than the measurement noise of that test is shown as stable.</p>"
 });
+
+Object.assign(I18N.en, {
+"1nop8e1": "Sleep HRV (weekly average, from watch)",
+"383ury": "ms",
+"vwj4wr": "<p>The file contains ",
+"163quqi": " weeks of sleep HRV. You can add them <b>as a trend only</b>: no comparison to an average and no effect on the result. HRV values differ between devices and cannot be compared across watches.</p>",
+"1aqxlnq": "<button type=\"button\" class=\"btn ghost\" id=\"hrvadd\">Add HRV trend</button>",
+"1icqmxl": "HRV trend added. It will appear on the results screen.",
+"roazmx": "<h3>Trends over time</h3><p class=\"small muted\">A change smaller than the measurement noise of that test is shown as stable. The dashed line is a trend line (from three measurements), and the dashed red line is the range limit.</p>"
+});

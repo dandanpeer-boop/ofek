@@ -357,6 +357,7 @@
     // מסמך בלי תאריך לא דורס שום דבר: הוא ממלא רק שדה שאין בו ערך מבדיקה מתוארכת ושעדיין ריק בטופס
     Object.keys(undated).forEach(function (id) { if (latest[id] === undefined && (data[id] === undefined || data[id] === '')) latest[id] = undated[id]; });
     Object.keys(latest).forEach(function (id) {
+      if (id === 'hrv') return; // HRV הוא מגמה בלבד: לא נכנס לטופס ולא לחישוב
       data[id] = String(latest[id]);
       if (dates[id]) { data.labDates[id] = dates[id]; data.labVals[id] = String(latest[id]); } // תאריך הערך, כדי לזהות ערכים ישנים (נמחק אם המשתמש מקליד ערך ידנית)
       var el = document.getElementById('f_' + id); if (el) el.value = latest[id];
@@ -374,7 +375,8 @@
       { id: 'sbp', label: L('לחץ דם סיסטולי'), unit: L('ממ"כ'), min: 70, max: 250 },
       { id: 'dbp', label: L('לחץ דם דיאסטולי'), unit: L('ממ"כ'), min: 40, max: 150 },
       { id: 'rhr', label: L('דופק במנוחה'), unit: L('פעימות בדקה'), min: 30, max: 150 },
-      { id: 'vo2max', label: L('VO2max (מדד כושר)'), unit: L('מ"ל/ק"ג/דקה'), min: 10, max: 90 }
+      { id: 'vo2max', label: L('VO2max (מדד כושר)'), unit: L('מ"ל/ק"ג/דקה'), min: 10, max: 90 },
+      { id: 'hrv', label: L('HRV בשינה (ממוצע שבועי, משעון)'), unit: L('מ"ש'), min: 5, max: 300, trendOnly: true }
     ];
   }
   function metricInfo(id) {
@@ -422,7 +424,7 @@
   }
   function backupFile() {
     return JSON.stringify({ app: BACKUP_APP, v: BACKUP_VER, saved: todayISO(), labDocs: (data.labDocs || []).map(function (d) {
-      return { name: d.name, manual: !!d.manual, date: d.date || '', found: (d.found || []).map(function (f) { return { id: f.id, value: f.value }; }) };
+      return { name: d.name, manual: !!d.manual, source: d.source === 'garmin-hrv' ? d.source : undefined, date: d.date || '', found: (d.found || []).map(function (f) { return { id: f.id, value: f.value }; }) };
     }) });
   }
   /** קורא גיבוי ומחזיר מסמכים תקינים בלבד: מזהי בדיקה מוכרים, ערכים בטווח הסביר, תאריך תקין. */
@@ -437,7 +439,7 @@
         var m = f && metricInfo(f.id), v = f && Number(f.value);
         return m && isFinite(v) && v >= m.min && v <= m.max ? { id: f.id, label: m.label, unit: m.unit, value: v, line: '' } : null;
       }).filter(Boolean);
-      if (found.length) docs.push({ name: typeof d.name === 'string' ? d.name.slice(0, 120) : L('גיבוי'), manual: true, date: date, found: found, other: [] });
+      if (found.length) docs.push({ name: typeof d.name === 'string' ? d.name.slice(0, 120) : L('גיבוי'), source: d.source === 'garmin-hrv' ? d.source : undefined, manual: true, date: date, found: found, other: [] });
     });
     return docs;
   }
@@ -684,9 +686,22 @@
 
   function wireGarmin() {
     var file = document.getElementById('garminfile'); if (!file) return;
+    var hrvOffer = null;
     var out = document.getElementById('garminresult');
     function msg(html, cls) { out.className = 'impres ' + (cls || ''); out.innerHTML = html; }
     function fmtD(d) { return d ? L(' (עד ') + d.toLocaleDateString(LANGS[LANG].locale) + ')' : ''; }
+    // HRV מהשעון: מגמה בלבד. נוסף רק בלחיצה, כממוצע שבועי, ולא נכנס לחישוב התוחלת.
+    function offerHrv(weeks) {
+      var box = document.createElement('div'); box.className = 'hrvoffer';
+      box.innerHTML = L('<p>נמצאו בקובץ ') + weeks.length + L(' שבועות של HRV בשינה. אפשר להוסיף אותם <b>כמגמה בלבד</b>: בלי השוואה לממוצע ובלי השפעה על התוצאה. ערכי HRV משתנים בין מכשירים ואינם ניתנים להשוואה בין שעונים.</p>') +
+        L('<button type="button" class="btn ghost" id="hrvadd">הוספת מגמת HRV</button>') + ' <span class="small" id="hrvmsg" aria-live="polite"></span>';
+      out.appendChild(box);
+      box.querySelector('#hrvadd').onclick = function () {
+        data.labDocs = (data.labDocs || []).filter(function (d) { return d.source !== 'garmin-hrv'; });
+        weeks.forEach(function (w) { data.labDocs.push({ name: 'Garmin HRV', source: 'garmin-hrv', manual: true, date: w.date, found: [{ id: 'hrv', label: 'HRV', unit: '', value: w.v, line: '' }], other: [] }); });
+        save(); this.disabled = true; box.querySelector('#hrvmsg').textContent = L('נוספה מגמת HRV. היא תופיע במסך התוצאה.');
+      };
+    }
     file.onchange = function () {
       if (!file.files.length) return;
       msg(L('קורא את הקובץ… בקובץ ייצוא גדול זה יכול לקחת כמה שניות.'));
@@ -701,8 +716,10 @@
           parts.push('VO2max: <b dir="ltr">' + r.vo2 + L('</b>, המדידה האחרונה') + fmtD(r.vo2Date));
         }
         save();
+        if (r.hrvWeeks && r.hrvWeeks.length >= 3) hrvOffer = r.hrvWeeks;
         if (parts.length) msg(L('<b>יובא מהקובץ ומולא בטופס:</b><ul><li>') + parts.join('</li><li>') + '</li></ul>' +
           (parts.length < 2 ? L('<p>הנתון השני לא נמצא בקובץ; אפשר להזין אותו ידנית.</p>') : ''), 'ok');
+        if (hrvOffer) offerHrv(hrvOffer);
         else msg(L('לא נמצאו בקובץ דופק במנוחה או VO2max (נקראו ') + r.filesRead + L(' קבצים). אפשר להעתיק את שני הנתונים ידנית מאפליקציית Garmin Connect.'), 'warn');
       }).catch(function () {
         msg(L('לא הצלחתי לקרוא את הקובץ. ודאו שזה קובץ ה-ZIP המקורי מגרמין, או קובצי JSON / CSV מתוכו.'), 'warn');
@@ -1204,9 +1221,14 @@
     var dates = labsByDate().filter(function (d) { return d.date; });
     if (dates.length < 2) return '';
     var items = trendItems(dates); if (!items.length) return '';
-    return L('<h3>מגמות לאורך זמן</h3><p class="small muted">שינוי קטן מרעש המדידה של אותה בדיקה מוצג כיציב.</p>') + '<ul>' + items.map(function (it) {
-      return '<li><b>' + esc(it.label) + ':</b> <span dir="ltr">' + it.pts[0].v + ' → ' + it.pts[it.pts.length - 1].v + '</span> ' + esc(it.unit) + ' (' + heDate(it.pts[0].date) + ' – ' + heDate(it.pts[it.pts.length - 1].date) + '), ' + it.word + (it.rate ? ', ' + it.rate : '') + (it.alert ? '. ' + it.alert : '') + '</li>';
-    }).join('') + '</ul>';
+    var rng = function (it) { return '<span dir="ltr">' + heDate(it.pts[0].date) + ' – ' + heDate(it.pts[it.pts.length - 1].date) + '</span>'; };
+    return L('<h3>מגמות לאורך זמן</h3><p class="small muted">שינוי קטן מרעש המדידה של אותה בדיקה מוצג כיציב. הקו המקווקו הוא קו מגמה (משלוש מדידות), והקו האדום המקווקו הוא גבול הטווח.</p>') +
+      '<div class="dtrends">' + items.map(function (it) {
+        return '<figure class="dtrend' + (it.alert ? ' alert' : '') + '"><figcaption><b>' + esc(it.label) + '</b> <span class="dword">' + it.word + '</span></figcaption>' +
+          '<div dir="ltr">' + trendChart(it.id, it.pts, it.cls) + '</div>' +
+          '<p class="small"><span dir="ltr">' + it.pts[0].v + ' → ' + it.pts[it.pts.length - 1].v + '</span> ' + esc(it.unit) + ' · ' + rng(it) + ' · ' + it.pts.length + L(' מדידות') + (it.rate ? ' · ' + it.rate : '') + '</p>' +
+          (it.alert ? '<p class="small dalert">' + it.alert + '</p>' : '') + '</figure>';
+      }).join('') + '</div>';
   }
 
   function doctorReport(inp, r) {
