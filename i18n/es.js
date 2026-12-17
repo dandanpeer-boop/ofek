@@ -3040,3 +3040,7 @@ Object.assign(I18N.es, {
 "1icqmxl": "Se añadió la tendencia de HRV. Aparecerá en la pantalla de resultados.",
 "roazmx": "<h3>Tendencias a lo largo del tiempo</h3><p class=\"small muted\">Un cambio menor que el ruido de medición de esa prueba se muestra como estable. La línea discontinua es una línea de tendencia (a partir de tres mediciones) y la línea roja discontinua es el límite del rango.</p>"
 });
+
+Object.assign(I18N.es, {
+"e60hrl": "Sin registro. El cálculo se hace en tu navegador y lo que introduces no se envía al sitio. Medimos las visitas con Google Analytics."
+});

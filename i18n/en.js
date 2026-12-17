@@ -3042,3 +3042,7 @@ Object.assign(I18N.en, {
 "1icqmxl": "HRV trend added. It will appear on the results screen.",
 "roazmx": "<h3>Trends over time</h3><p class=\"small muted\">A change smaller than the measurement noise of that test is shown as stable. The dashed line is a trend line (from three measurements), and the dashed red line is the range limit.</p>"
 });
+
+Object.assign(I18N.en, {
+"e60hrl": "No sign-up. The calculation runs in your browser, and what you enter is not sent to the site. We measure visits with Google Analytics."
+});

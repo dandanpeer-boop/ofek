@@ -3040,3 +3040,7 @@ Object.assign(I18N.fr, {
 "1icqmxl": "Tendance de VRC ajoutée. Elle apparaîtra sur l’écran des résultats.",
 "roazmx": "<h3>Tendances dans le temps</h3><p class=\"small muted\">Un changement inférieur au bruit de mesure de cet examen est affiché comme stable. La ligne pointillée est une droite de tendance (à partir de trois mesures) et la ligne rouge pointillée est la limite de la plage.</p>"
 });
+
+Object.assign(I18N.fr, {
+"e60hrl": "Sans inscription. Le calcul se fait dans votre navigateur et ce que vous saisissez n'est pas envoyé au site. Nous mesurons les visites avec Google Analytics."
+});
