@@ -62,6 +62,7 @@ function SiteURL(page, id, lang) {
   if (page === 'ask') return p + 'ask/';
   if (page === 'news') return p + 'news/';
   if (page === 'coach') return p + (id === 'smoking' ? 'smoking-coach/' : id === 'weight' ? 'weight-coach/' : id === 'alcohol' ? 'alcohol-coach/' : 'sleep-coach/');
+  if (page === 'pro') return p + (id === 'fitness' ? 'for-trainers/' : 'for-nutritionists/');
   if (page === 'calc') return p + 'calculator/';
   return p || './';
 }

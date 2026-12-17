@@ -694,3 +694,12 @@ a { color: var(--accent); }
 .hrvoffer{margin-top:10px}
 @media(max-width:560px){.dtrends{grid-template-columns:minmax(0,1fr)}}
 @media print{.dtrends{grid-template-columns:repeat(2,1fr)}}
+
+.pro .lead{font-size:1.15rem;line-height:1.7;max-width:46em}
+.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.pro-card{padding:14px 16px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:12px}
+.pro-card h3{margin:0 0 6px;font-size:1.05rem}
+.pro-card p{margin:0}
+.pro-steps{padding-inline-start:1.3em;line-height:1.8}
+.pro-links{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.pro-grid{grid-template-columns:minmax(0,1fr)}}
