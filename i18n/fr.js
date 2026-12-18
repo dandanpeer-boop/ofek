@@ -3044,3 +3044,9 @@ Object.assign(I18N.fr, {
 Object.assign(I18N.fr, {
 "e60hrl": "Sans inscription. Le calcul se fait dans votre navigateur et ce que vous saisissez n'est pas envoyé au site. Nous mesurons les visites avec Google Analytics."
 });
+
+Object.assign(I18N.fr, {
+"5wheva": " L'estimation repose sur des études observationnelles, qui montrent une association statistique et pas nécessairement un lien de cause à effet ; changer une habitude ne garantit donc pas la différence affichée.",
+"16gv4vh": "Le site a été construit avec des outils d'intelligence artificielle. Chaque valeur tirée d'une étude a été vérifiée avec son résumé ou son texte intégral, ce qui est indiqué à côté de chaque source. Pour vérifier le site, nous avons aussi fait tourner des comités simulés d'intelligence artificielle dans les rôles d'actuaire, de médecin, de biostatisticien et d'avocat. Ce ne sont pas des personnes : c'est un modèle qui joue des rôles et qui peut se tromper. Le calculateur n'a pas encore été relu par un médecin, un actuaire ou un avocat. Les estimations sont statistiques, pour de grands groupes et non pour une personne en particulier, et ne constituent ni un diagnostic, ni un avis médical, ni un conseil financier, ni une recommandation de produit. Pour toute décision de santé, il est utile de consulter un médecin.",
+"1f9k2sl": " Ce site a été construit avec l'intelligence artificielle et n'a pas encore été relu par un médecin, un actuaire ou un avocat."
+});

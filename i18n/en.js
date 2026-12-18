@@ -3046,3 +3046,9 @@ Object.assign(I18N.en, {
 Object.assign(I18N.en, {
 "e60hrl": "No sign-up. The calculation runs in your browser, and what you enter is not sent to the site. We measure visits with Google Analytics."
 });
+
+Object.assign(I18N.en, {
+"5wheva": " The estimate relies on observational studies, which show a statistical association and not necessarily causation, so changing a habit does not guarantee the difference shown.",
+"16gv4vh": "The site was built with AI tools. Every value taken from a study was checked against its abstract or full text, and this is noted next to each source. To check the site we also ran simulated AI committees in the roles of actuary, physician, biostatistician and lawyer. These are not people: it is a model playing roles, and it can be wrong. The calculator has not yet been reviewed by a physician, an actuary or a lawyer. The estimates are statistical, for large groups and not for one individual, and they are not a diagnosis, medical advice, financial advice or a product recommendation. For any health decision, it is worth consulting a doctor.",
+"1f9k2sl": " This site was built with AI and has not yet been reviewed by a doctor, an actuary or a lawyer."
+});

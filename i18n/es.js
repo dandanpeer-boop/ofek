@@ -3044,3 +3044,9 @@ Object.assign(I18N.es, {
 Object.assign(I18N.es, {
 "e60hrl": "Sin registro. El cálculo se hace en tu navegador y lo que introduces no se envía al sitio. Medimos las visitas con Google Analytics."
 });
+
+Object.assign(I18N.es, {
+"5wheva": " La estimación se basa en estudios observacionales, que muestran una asociación estadística y no necesariamente causalidad, por lo que cambiar un hábito no garantiza la diferencia mostrada.",
+"16gv4vh": "El sitio se construyó con herramientas de inteligencia artificial. Cada valor tomado de un estudio se comprobó con su resumen o su texto completo, y esto se indica junto a cada fuente. Para revisar el sitio también ejecutamos comités simulados de inteligencia artificial en los papeles de actuario, médico, bioestadístico y abogado. No son personas: es un modelo que interpreta papeles y puede equivocarse. La calculadora todavía no ha sido revisada por un médico, un actuario ni un abogado. Las estimaciones son estadísticas, para grandes grupos y no para una persona concreta, y no son un diagnóstico, un consejo médico, un consejo financiero ni una recomendación de producto. Para cualquier decisión de salud conviene consultar a un médico.",
+"1f9k2sl": " Este sitio se construyó con inteligencia artificial y todavía no ha sido revisado por un médico, un actuario ni un abogado."
+});
