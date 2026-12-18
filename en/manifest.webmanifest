@@ -1,7 +1,7 @@
 {
   "name": "Free life expectancy calculator: how many years do I have left?",
   "short_name": "Ofek",
-  "description": "A free, research-based life expectancy calculator with no sign-up. The calculation runs in your browser and no data leaves your device. Plus guides on sleep, nutrition, fasting and movement, with sources.",
+  "description": "A free, research-based life expectancy calculator with no sign-up. The calculation runs in your browser and the data you enter does not leave your device. Plus guides on sleep, nutrition, fasting and movement, with sources.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",

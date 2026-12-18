@@ -1,7 +1,7 @@
 {
   "name": "Calculadora de esperanza de vida gratis: ¿cuántos años me quedan?",
   "short_name": "Ofek",
-  "description": "Una calculadora de esperanza de vida gratuita y basada en investigación, sin registro. El cálculo se hace en tu navegador y ningún dato sale de tu dispositivo. Además, guías sobre sueño, nutrición, ayuno y movimiento, con fuentes.",
+  "description": "Una calculadora de esperanza de vida gratuita y basada en investigación, sin registro. El cálculo se hace en tu navegador y los datos que introduces no salen de tu dispositivo. Además, guías sobre sueño, nutrición, ayuno y movimiento, con fuentes.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",

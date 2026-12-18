@@ -1,7 +1,7 @@
 {
   "name": "Calculateur d'espérance de vie gratuit : combien d'années me reste-t-il ?",
   "short_name": "Ofek",
-  "description": "Un calculateur d'espérance de vie gratuit et fondé sur la recherche, sans inscription. Le calcul se fait dans votre navigateur et aucune donnée ne quitte votre appareil. Et des guides sur le sommeil, la nutrition, le jeûne et le mouvement, avec sources.",
+  "description": "Un calculateur d'espérance de vie gratuit et fondé sur la recherche, sans inscription. Le calcul se fait dans votre navigateur et les données que vous saisissez ne quittent pas votre appareil. Et des guides sur le sommeil, la nutrition, le jeûne et le mouvement, avec sources.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./",

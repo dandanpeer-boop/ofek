@@ -3050,3 +3050,14 @@ Object.assign(I18N.fr, {
 "16gv4vh": "Le site a été construit avec des outils d'intelligence artificielle. Chaque valeur tirée d'une étude a été vérifiée avec son résumé ou son texte intégral, ce qui est indiqué à côté de chaque source. Pour vérifier le site, nous avons aussi fait tourner des comités simulés d'intelligence artificielle dans les rôles d'actuaire, de médecin, de biostatisticien et d'avocat. Ce ne sont pas des personnes : c'est un modèle qui joue des rôles et qui peut se tromper. Le calculateur n'a pas encore été relu par un médecin, un actuaire ou un avocat. Les estimations sont statistiques, pour de grands groupes et non pour une personne en particulier, et ne constituent ni un diagnostic, ni un avis médical, ni un conseil financier, ni une recommandation de produit. Pour toute décision de santé, il est utile de consulter un médecin.",
 "1f9k2sl": " Ce site a été construit avec l'intelligence artificielle et n'a pas encore été relu par un médecin, un actuaire ou un avocat."
 });
+
+Object.assign(I18N.fr, {
+"182efe6": "Nous aimerions mesurer les visites du site avec Google Analytics (adresse de la page, type d'appareil et pays, jamais ce que vous avez saisi) pour comprendre comment le site est utilisé. La mesure ne démarre que si vous acceptez.",
+"1kk3yzc": "J'accepte",
+"1anvu0z": "Non, merci",
+"u2v9hw": "Consentement à la mesure",
+"eq4jcm": "Paramètres de mesure",
+"soriu9": "Sans inscription. Le calcul se fait dans votre navigateur et ce que vous saisissez n'est pas envoyé au site. Si vous acceptez, nous mesurons les visites avec Google Analytics.",
+"4g99or": "Un calculateur d'espérance de vie gratuit et fondé sur la recherche, sans inscription. Le calcul se fait dans votre navigateur et les données que vous saisissez ne quittent pas votre appareil. Et des guides sur le sommeil, la nutrition, le jeûne et le mouvement, avec sources.",
+"1b7yai6": "Ce livret a été créé dans votre navigateur à partir de vos réponses. Les données que vous avez saisies n'ont été envoyées nulle part. Les réponses n'ont pas été vérifiées, et ce n'est pas un diagnostic médical."
+});

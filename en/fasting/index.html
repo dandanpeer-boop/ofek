@@ -24,8 +24,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://myyearsleft.com/icons/og-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","url":"https://myyearsleft.com/en/fasting/","name":"Intermittent fasting: does it extend life? What the trials found — Ofek","description":"16:8, 5:2, the fasting-mimicking diet: what the trials actually found. A research-based guide with a link to every source.","inLanguage":"en","@type":"Article","headline":"Intermittent fasting","dateModified":"2026-12-18","author":{"@type":"Organization","name":"Ofek","url":"https://myyearsleft.com/en/"},"publisher":{"@type":"Organization","name":"Ofek","url":"https://myyearsleft.com/en/"},"isAccessibleForFree":true,"citation":["https://doi.org/10.1056/NEJMra1905136","https://doi.org/10.1001/jamainternmed.2020.4153","https://doi.org/10.1056/NEJMoa2114833","https://doi.org/10.1126/scitranslmed.aai8700","https://doi.org/10.1038/s41467-024-45260-9"]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-103LHLBQ17"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-103LHLBQ17');</script>
+<script>(function(){var ID="G-103LHLBQ17",K='ofek_ga',T={"t":"We would like to measure visits to the site with Google Analytics (page address, device type and country, never what you entered) to understand how the site is used. Measurement starts only if you agree.","y":"I agree","n":"No, thanks","l":"Consent to measurement"};
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function load(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
+function bar(){var o=document.getElementById('ga-consent');if(o)o.remove();var d=document.createElement('div');d.id='ga-consent';d.className='ga-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label',T.l);d.innerHTML='<p></p><div><button type="button" data-v="1"></button><button type="button" data-v="0"></button></div>';d.querySelector('p').textContent=T.t;var b=d.querySelectorAll('button');b[0].textContent=T.y;b[1].textContent=T.n;d.onclick=function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(v!=='1'&&v!=='0')return;set(v);d.remove();if(v==='1'){window['ga-disable-'+ID]=false;load()}else window['ga-disable-'+ID]=true};document.body.appendChild(d)}
+if(get()==='1')load();else if(get()==='0')window['ga-disable-'+ID]=true;
+document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();var s=document.getElementById('ga-settings');if(s)s.onclick=bar});
+})();</script>
 
 <link rel="stylesheet" href="../../styles.css">
 <link rel="manifest" href="../../en/manifest.webmanifest">
@@ -65,7 +71,7 @@
     <div>
       <div class="logo foot-logo"><span>Ofek</span></div>
       <p>Research-based guides and a calculator for a longer, healthier life.</p>
-      <p class="small">🔒 No sign-up. The calculation runs in your browser, and what you enter is not sent to the site. We measure visits with Google Analytics.</p>
+      <p class="small">🔒 No sign-up. The calculation runs in your browser, and what you enter is not sent to the site. If you agree, we measure visits with Google Analytics.</p><p class="small"><button type="button" id="ga-settings" class="linkbtn">Measurement settings</button></p>
     </div>
     <div>
       <p class="foot-h">Guides</p>

@@ -3052,3 +3052,14 @@ Object.assign(I18N.en, {
 "16gv4vh": "The site was built with AI tools. Every value taken from a study was checked against its abstract or full text, and this is noted next to each source. To check the site we also ran simulated AI committees in the roles of actuary, physician, biostatistician and lawyer. These are not people: it is a model playing roles, and it can be wrong. The calculator has not yet been reviewed by a physician, an actuary or a lawyer. The estimates are statistical, for large groups and not for one individual, and they are not a diagnosis, medical advice, financial advice or a product recommendation. For any health decision, it is worth consulting a doctor.",
 "1f9k2sl": " This site was built with AI and has not yet been reviewed by a doctor, an actuary or a lawyer."
 });
+
+Object.assign(I18N.en, {
+"182efe6": "We would like to measure visits to the site with Google Analytics (page address, device type and country, never what you entered) to understand how the site is used. Measurement starts only if you agree.",
+"1kk3yzc": "I agree",
+"1anvu0z": "No, thanks",
+"u2v9hw": "Consent to measurement",
+"eq4jcm": "Measurement settings",
+"soriu9": "No sign-up. The calculation runs in your browser, and what you enter is not sent to the site. If you agree, we measure visits with Google Analytics.",
+"4g99or": "A free, research-based life expectancy calculator with no sign-up. The calculation runs in your browser and the data you enter does not leave your device. Plus guides on sleep, nutrition, fasting and movement, with sources.",
+"1b7yai6": "This booklet was created in your browser from the answers you entered. The data you entered was not sent anywhere. The answers were not verified, and this is not a medical diagnosis."
+});

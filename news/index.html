@@ -24,8 +24,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://myyearsleft.com/icons/og-he.png">
 <script type="application/ld+json">{"@context":"https://schema.org","url":"https://myyearsleft.com/news/","name":"Longevity: מה חדש במחקר — אופק","description":"מחקרים חדשים על אריכות החיים בשפה פשוטה: לכל אחד תאריך, כמה אפשר לסמוך עליו ומה הוא לא מוכיח, ועם הסבר על שעונים אפיגנטיים.","inLanguage":"he","@type":"WebPage","publisher":{"@type":"Organization","name":"אופק","url":"https://myyearsleft.com/"}}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-103LHLBQ17"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-103LHLBQ17');</script>
+<script>(function(){var ID="G-103LHLBQ17",K='ofek_ga',T={"t":"נשמח למדוד כניסות לאתר באמצעות Google Analytics (כתובת עמוד, סוג מכשיר ומדינה, בלי מה שהזנת), כדי להבין איך משתמשים באתר. המדידה תופעל רק אם תסכימו.","y":"מסכים/ה","n":"לא, תודה","l":"הסכמה למדידה"};
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function load(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
+function bar(){var o=document.getElementById('ga-consent');if(o)o.remove();var d=document.createElement('div');d.id='ga-consent';d.className='ga-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label',T.l);d.innerHTML='<p></p><div><button type="button" data-v="1"></button><button type="button" data-v="0"></button></div>';d.querySelector('p').textContent=T.t;var b=d.querySelectorAll('button');b[0].textContent=T.y;b[1].textContent=T.n;d.onclick=function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(v!=='1'&&v!=='0')return;set(v);d.remove();if(v==='1'){window['ga-disable-'+ID]=false;load()}else window['ga-disable-'+ID]=true};document.body.appendChild(d)}
+if(get()==='1')load();else if(get()==='0')window['ga-disable-'+ID]=true;
+document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();var s=document.getElementById('ga-settings');if(s)s.onclick=bar});
+})();</script>
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -65,7 +71,7 @@
     <div>
       <div class="logo foot-logo"><span>אופק</span></div>
       <p>מדריכים ומחשבון מבוססי מחקר להארכת חיים בריאים.</p>
-      <p class="small">🔒 בלי הרשמה. החישוב נעשה בדפדפן שלך, והנתונים שהזנת לא נשלחים לאתר. אנו מודדים כניסות באמצעות Google Analytics.</p>
+      <p class="small">🔒 בלי הרשמה. החישוב נעשה בדפדפן שלך, והנתונים שהזנת לא נשלחים לאתר. אם תסכימו, נמדוד כניסות באמצעות Google Analytics.</p><p class="small"><button type="button" id="ga-settings" class="linkbtn">הגדרות מדידה</button></p>
     </div>
     <div>
       <p class="foot-h">מדריכים</p>

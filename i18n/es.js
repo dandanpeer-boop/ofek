@@ -3050,3 +3050,14 @@ Object.assign(I18N.es, {
 "16gv4vh": "El sitio se construyó con herramientas de inteligencia artificial. Cada valor tomado de un estudio se comprobó con su resumen o su texto completo, y esto se indica junto a cada fuente. Para revisar el sitio también ejecutamos comités simulados de inteligencia artificial en los papeles de actuario, médico, bioestadístico y abogado. No son personas: es un modelo que interpreta papeles y puede equivocarse. La calculadora todavía no ha sido revisada por un médico, un actuario ni un abogado. Las estimaciones son estadísticas, para grandes grupos y no para una persona concreta, y no son un diagnóstico, un consejo médico, un consejo financiero ni una recomendación de producto. Para cualquier decisión de salud conviene consultar a un médico.",
 "1f9k2sl": " Este sitio se construyó con inteligencia artificial y todavía no ha sido revisado por un médico, un actuario ni un abogado."
 });
+
+Object.assign(I18N.es, {
+"182efe6": "Nos gustaría medir las visitas al sitio con Google Analytics (dirección de la página, tipo de dispositivo y país, nunca lo que has introducido) para entender cómo se usa el sitio. La medición solo se activa si aceptas.",
+"1kk3yzc": "Acepto",
+"1anvu0z": "No, gracias",
+"u2v9hw": "Consentimiento para la medición",
+"eq4jcm": "Ajustes de medición",
+"soriu9": "Sin registro. El cálculo se hace en tu navegador y lo que introduces no se envía al sitio. Si aceptas, medimos las visitas con Google Analytics.",
+"4g99or": "Una calculadora de esperanza de vida gratuita y basada en investigación, sin registro. El cálculo se hace en tu navegador y los datos que introduces no salen de tu dispositivo. Además, guías sobre sueño, nutrición, ayuno y movimiento, con fuentes.",
+"1b7yai6": "Este cuadernillo se creó en tu navegador a partir de tus respuestas. Los datos que introdujiste no se enviaron a ninguna parte. Las respuestas no se verificaron y esto no es un diagnóstico médico."
+});
