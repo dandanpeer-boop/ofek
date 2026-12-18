@@ -1711,7 +1711,7 @@
       return '<p style="margin:12px 0 6px"><b>' + label + '</b></p><div class="nav" style="justify-content:flex-start;flex-wrap:wrap;gap:10px">' +
         opts.map(function (o) { return '<button type="button" data-q="' + q + '" data-a="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
     }
-    return '<div id="msurvey"><h3>' + L('שתי שאלות קצרות') + '</h3><p class="small muted">' + L('אנונימי לגמרי: נספר רק כמה אנשים בחרו כל תשובה. לא נשמר שום פרט עליך.') + '</p>' +
+    return '<div id="msurvey"><h3>' + L('שתי שאלות קצרות') + '</h3><p class="small muted">' + L('התשובה נספרת רק אם הסכמת למדידה, בלי קשר למה שהזנת במחשבון. לא נשמרים שם או פרטים אישיים.') + '</p>' +
       row('understood', L('האם הבנת את התוצאה?'), [['yes', L('כן')], ['partly', L('חלקית')], ['no', L('לא')]]) +
       row('first', L('מה היית רוצה לראות קודם?'), [['number', L('את המספר')], ['improve', L('מה אפשר לשפר')]]) +
       '<p class="small muted" id="msthanks" hidden>' + L('תודה!') + '</p></div>';

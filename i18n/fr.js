@@ -3119,3 +3119,7 @@ Object.assign(I18N.fr, {
 "2apa8b": "Modifications",
 "icczop": "Nous pouvons mettre à jour cette politique. La version en vigueur apparaîtra ici, avec la date de mise à jour."
 });
+
+Object.assign(I18N.fr, {
+"1pp77ne": "La réponse n'est comptée que si vous avez accepté la mesure, sans lien avec ce que vous avez saisi dans le calculateur. Aucun nom ni donnée personnelle n'est conservé."
+});

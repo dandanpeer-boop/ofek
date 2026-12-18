@@ -3121,3 +3121,7 @@ Object.assign(I18N.en, {
 "2apa8b": "Changes",
 "icczop": "We may update this policy. The current version will appear here, with the update date."
 });
+
+Object.assign(I18N.en, {
+"1pp77ne": "The answer is counted only if you agreed to measurement, and is unrelated to what you entered in the calculator. No name or personal details are saved."
+});
