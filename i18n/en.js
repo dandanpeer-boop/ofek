@@ -3133,3 +3133,9 @@ Object.assign(I18N.en, {
 "13r8h3l": "Half of the people with data like yours live to an age between",
 "io9nu7": "Average estimate: "
 });
+
+Object.assign(I18N.en, {
+"18q62r4": "Half of the people with data like mine live to an age between",
+"4m7inn": "And I could add about ",
+"1asjc8c": "According to the calculator, half of the people with data like mine live to an age between "
+});

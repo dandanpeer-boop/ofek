@@ -81,7 +81,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, .opt:focus-with
 @media (max-width: 520px) { .person-grid { grid-template-columns: 1fr 1fr; } .person-grid > :last-child { grid-column: 1 / -1; } }
 [hidden] { display: none !important; }
 
-.nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; }
 button {
   font: inherit; cursor: pointer; border-radius: 999px; padding: 12px 26px; min-height: 48px;
   border: 1px solid var(--line); background: transparent; color: var(--ink);

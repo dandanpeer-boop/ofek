@@ -1405,7 +1405,7 @@
     return Math.max(0, LifeModel.estimate(x) - LifeModel.estimate(inp));
   }
 
-  function drawShare(age, gain) {
+  function drawShare(range, gain) {
     var W = 1080, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
     var g = c.getContext('2d'), rtl = LANGS[LANG].dir === 'rtl', sx = rtl ? 230 : W - 230;
     var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#fde7c8'); bg.addColorStop(0.7, '#f7f1e6'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
@@ -1417,9 +1417,11 @@
     g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     function txt(t, font, color, y) { g.font = font; g.fillStyle = color; g.fillText(t, W / 2, y, W - 120); }
     txt(L('אופק'), '700 44px Rubik, Heebo, sans-serif', '#0e6b68', 120);
-    txt(L('תוחלת החיים המשוערת שלי'), '500 48px Heebo, sans-serif', '#3a4a4e', 420);
-    txt(fmt(age), '700 230px Rubik, Heebo, sans-serif', '#1c2a2e', 630);
-    txt(gain >= 0.3 ? L('ואפשר להוסיף לה עוד כ-') + fmt(gain) + L(' שנים') : L('וההרגלים שלי כבר בטווח הטוב'), '500 46px Heebo, sans-serif', '#2c7a57', 705);
+    var lbl = L('חצי מהאנשים עם נתונים כמו שלי חיים עד גיל שבין'), words = lbl.split(' '), mid = Math.ceil(words.length / 2);
+    txt(words.slice(0, mid).join(' '), '500 44px Heebo, sans-serif', '#3a4a4e', 345);
+    txt(words.slice(mid).join(' '), '500 44px Heebo, sans-serif', '#3a4a4e', 400);
+    g.direction = 'ltr'; txt(range, '700 230px Rubik, Heebo, sans-serif', '#1c2a2e', 630); g.direction = rtl ? 'rtl' : 'ltr';
+    txt(gain >= 0.3 ? L('ואפשר להוסיף עוד כ-') + fmt(gain) + L(' שנים') : L('וההרגלים שלי כבר בטווח הטוב'), '500 46px Heebo, sans-serif', '#2c7a57', 705);
     txt(L('ומה איתך? בדיקה של דקה'), '500 40px Heebo, sans-serif', '#ffffff', 965);
     g.direction = 'ltr'; txt('myyearsleft.com', '700 54px Rubik, sans-serif', '#ffffff', 1035);
     return c;
@@ -1447,13 +1449,13 @@
   function wireShare(inp, r) {
     var btn = document.getElementById('share'); if (!btn) return;
     btn.onclick = function () {
-      var age = r.personal.expectedAge, gain = shareGain(inp, r);
+      var range = Math.round(r.personal.p25) + '–' + Math.round(r.personal.p75), gain = shareGain(inp, r);
       var url = new URL(SiteURL('calc'), location.href).href;
-      var text = L('לפי המחשבון, תוחלת החיים המשוערת שלי היא ') + fmt(age) + L('. ומה איתך?');
+      var text = L('לפי המחשבון, חצי מהאנשים עם נתונים כמו שלי חיים עד גיל שבין ') + range + L('. ומה איתך?');
       var fontsReady = document.fonts && document.fonts.load ? Promise.all(['700 230px Rubik', '500 48px Heebo']
         .map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
       fontsReady.then(function () {
-        drawShare(age, gain).toBlob(function (blob) {
+        drawShare(range, gain).toBlob(function (blob) {
           var file = new File([blob], 'myyearsleft.png', { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             navigator.share({ files: [file], text: text + ' ' + url }).catch(function () {});

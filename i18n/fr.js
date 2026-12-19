@@ -3131,3 +3131,9 @@ Object.assign(I18N.fr, {
 "13r8h3l": "La moitié des personnes ayant des données comme les vôtres vivent jusqu'à un âge compris entre",
 "io9nu7": "Estimation moyenne : "
 });
+
+Object.assign(I18N.fr, {
+"18q62r4": "La moitié des personnes ayant des données comme les miennes vivent jusqu'à un âge compris entre",
+"4m7inn": "Et je pourrais encore gagner environ ",
+"1asjc8c": "Selon le calculateur, la moitié des personnes ayant des données comme les miennes vivent jusqu'à un âge compris entre "
+});
