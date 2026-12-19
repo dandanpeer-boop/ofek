@@ -203,7 +203,7 @@ var SiteRender = (function () {
         }).join('') + '</div>' +
 
         '<div class="topic-cols"><div class="topic-main">' +
-          t.sections.map(function (s) { return '<section><h2>' + esc(s.h) + '</h2>' + s.p.map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') + '</section>'; }).join('') +
+          t.sections.map(function (s) { return '<section><h2>' + esc(s.h) + '</h2>' + s.p.map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') + (s.table ? '<table class="dtable"><thead><tr>' + s.table.head.map(function (x) { return '<th scope="col">' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.table.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '') + '</section>'; }).join('') +
           (t.myths && t.myths.length ? '<section><h2>' + L('מיתוס או עובדה') + '</h2><div class="myths one">' + t.myths.map(function (m) {
             return '<details class="myth"><summary><span class="myth-m">"' + esc(m.m) + '"</span><span class="myth-cta">' + L('מה ידוע?') + '</span></summary><p><b class="known">' + L('מה ידוע:') + '</b> ' + esc(m.f) + '</p></details>';
           }).join('') + '</div></section>' : '') +

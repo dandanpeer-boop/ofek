@@ -3137,3 +3137,14 @@ Object.assign(I18N.es, {
 "4m7inn": "Y podría añadir unos ",
 "1asjc8c": "Según la calculadora, la mitad de las personas con datos como los míos vive hasta una edad entre "
 });
+
+Object.assign(I18N.es, {
+"1kxt6wk": "Esperanza de vida en Israel por edad: hombres 81,0, mujeres 85,5 (CBS 2023)",
+"3cypq8": "Esperanza de vida en Israel en 2023 según la CBS: 81,0 años para los hombres y 85,5 para las mujeres. Una tabla con los años que quedan a cada edad según la OMS, la diferencia entre esperanza de vida y edad media al morir, y una calculadora gratuita.",
+"n9o58c": "Cuántos años quedan a cada edad",
+"1tv706g": "La tabla se basa en la tabla de mortalidad de la OMS para Israel (2019), en años que quedan de media. Es un promedio de grupo y no una predicción para una persona concreta.",
+"wcs25i": "Hombres",
+"zff8mc": "Mujeres",
+"1hbd90c": "¿Edad media al morir o esperanza de vida?",
+"1fruxu1": "Muchas búsquedas preguntan cuál es la edad media al morir en Israel. La medida habitual es la esperanza de vida: cuántos años se espera que viva de media una persona de una edad dada, según las tasas de mortalidad de ese año. La edad media al morir de todos los que fallecen en un año es otro número, porque depende también de la estructura por edades de la población. Por eso los dos números no se pueden comparar."
+});

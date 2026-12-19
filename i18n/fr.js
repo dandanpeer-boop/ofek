@@ -3137,3 +3137,14 @@ Object.assign(I18N.fr, {
 "4m7inn": "Et je pourrais encore gagner environ ",
 "1asjc8c": "Selon le calculateur, la moitié des personnes ayant des données comme les miennes vivent jusqu'à un âge compris entre "
 });
+
+Object.assign(I18N.fr, {
+"1kxt6wk": "Espérance de vie en Israël par âge : hommes 81,0, femmes 85,5 (CBS 2023)",
+"3cypq8": "Espérance de vie en Israël en 2023 selon le CBS : 81,0 ans pour les hommes et 85,5 pour les femmes. Un tableau des années restantes à chaque âge selon l'OMS, la différence entre espérance de vie et âge moyen au décès, et un calculateur gratuit.",
+"n9o58c": "Combien d'années restent à chaque âge",
+"1tv706g": "Le tableau repose sur la table de mortalité de l'OMS pour Israël (2019), en années restantes en moyenne. C'est une moyenne de groupe et non une prédiction pour une personne en particulier.",
+"wcs25i": "Hommes",
+"zff8mc": "Femmes",
+"1hbd90c": "Âge moyen au décès ou espérance de vie ?",
+"1fruxu1": "De nombreuses recherches demandent quel est l'âge moyen au décès en Israël. La mesure habituelle est l'espérance de vie : combien d'années une personne d'un âge donné peut espérer vivre en moyenne, d'après les taux de mortalité de cette année. L'âge moyen au décès de tous ceux qui meurent dans l'année est un autre nombre, car il dépend aussi de la structure par âge de la population. On ne peut donc pas comparer les deux nombres."
+});

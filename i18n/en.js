@@ -3139,3 +3139,14 @@ Object.assign(I18N.en, {
 "4m7inn": "And I could add about ",
 "1asjc8c": "According to the calculator, half of the people with data like mine live to an age between "
 });
+
+Object.assign(I18N.en, {
+"1kxt6wk": "Life expectancy in Israel by age: men 81.0, women 85.5 (CBS 2023)",
+"3cypq8": "Life expectancy in Israel in 2023 according to the CBS: 81.0 years for men and 85.5 for women. A table of the years remaining at each age according to the WHO, the difference between life expectancy and average age at death, and a free calculator.",
+"n9o58c": "How many years remain at each age",
+"1tv706g": "The table is based on the WHO life table for Israel (2019), in years remaining on average. It is a group average and not a prediction for a particular person.",
+"wcs25i": "Men",
+"zff8mc": "Women",
+"1hbd90c": "Average age at death or life expectancy?",
+"1fruxu1": "Many searches ask what the average age at death in Israel is. The standard measure is life expectancy: how many years a person of a given age is expected to live on average, based on the death rates of that year. The average age at death of everyone who dies in a given year is a different number, because it also depends on the age structure of the population. So the two numbers cannot be compared."
+});
