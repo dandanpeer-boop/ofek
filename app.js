@@ -294,7 +294,7 @@
       (S.length > 1 ? L('<div class="step-label">שלב ') + step + L(' מתוך ') + S.length + '</div>' : '') + '<h2>' + esc(s.title) + '</h2><p class="muted">' + esc(s.intro) + '</p>' +
       fieldsHTML(s.fields) +
       L('<div class="nav"><button id="back">חזרה</button><button class="primary" id="next">') + (step === S.length ? L('חשבו את ההערכה') : L('המשך')) + '</button>' +
-      (step === S.length ? '<button id="nextimp">' + L('הראו לי קודם מה אפשר לשפר') + '</button>' : '') + '</div></div>';
+      '</div></div>';
 
     app.querySelectorAll('[data-id]').forEach(function (el) {
       el.addEventListener(el.type === 'number' ? 'input' : 'change', function () {
@@ -327,7 +327,7 @@
     wireUpload();
     wireGarmin();
     document.getElementById('back').onclick = function () { step--; render(); };
-    document.getElementById('next').onclick = function () { if (validate(s)) { if (step === S.length) hideNum = false; step++; render(); } };
+    document.getElementById('next').onclick = function () { if (validate(s)) { if (step === S.length) hideNum = true; step++; render(); } };
     var ni = document.getElementById('nextimp');
     if (ni) ni.onclick = function () { if (validate(s)) { hideNum = true; step++; render(); } };
   }
@@ -1730,11 +1730,17 @@
     });
   }
 
+  // שורת "כמה אפשר להוסיף" בתצוגה שבה ההערכה מוסתרת: מהתרחיש הקיים, בלי חישוב חדש
+  function hiddenGainHTML(inp, r) {
+    var sc = scenario(inp, r); if (!sc) return '';
+    return '<p style="margin:10px 0 0">' + L('לפי המודל, שינויים בהרגלים יכולים להוסיף כ-') + '<b dir="ltr">' + fmt(sc.res.personal.expectedAge - r.personal.expectedAge) + '</b>' + L(' שנים. זו הערכה סטטיסטית ולא הבטחה.') + '</p>';
+  }
+
   function renderResultHidden() {
     var inp = collect(), r = LifeModel.compute(inp);
     app.innerHTML = '<div class="card"><div class="rc-grid"><div class="rc-top">' +
       '<div class="hero"><div class="muted">' + L('ההערכה מוכנה') + '</div>' +
-      '<p style="margin:8px 0 0">' + L('בחרת לראות קודם מה אפשר לשפר. את ההערכה בשנים אפשר להציג בכל רגע, ואין חובה.') + '</p>' +
+      '<p style="margin:8px 0 0">' + L('ההערכה כוללת גיל משוער. אצל חלק מהאנשים מספר כזה מעורר חרדה, ולכן הוא מוסתר כרגע. הוא סטטיסטי, נכון לקבוצות ולא לאדם מסוים. אפשר להציג אותו בכל רגע, או לדלג עליו.') + '</p>' + hiddenGainHTML(inp, r) +
       '<div class="sharerow"><button type="button" class="primary" id="shownum">' + L('הצגת ההערכה') + '</button></div></div></div>' +
       '<div class="rc-disc">' + DISCLAIMER + '</div>' +
       '<div class="rc-left">' + improveHTML(inp, r, true) + '</div>' +
@@ -1817,10 +1823,11 @@
 
     app.innerHTML = '<div class="card"><div class="rc-grid">' +
       '<div class="rc-top" id="rs-pic">' +
-      L('<div class="hero"><div class="muted">הערכה לאנשים עם פרופיל כמו שלך</div><div class="big">') + fmt(p.expectedAge) + '</div>' +
+      '<div class="hero"><div class="muted">' + L('חצי מהאנשים עם נתונים כמו שלך חיים עד גיל שבין') + '</div><div class="big" dir="ltr">' + Math.round(p.p25) + '–' + Math.round(p.p75) + '</div>' +
+      '<div class="sub">' + L('הערכה ממוצעת: ') + '<b dir="ltr">' + fmt(p.expectedAge) + '</b></div>' +
       L('<div class="sub">בממוצע, אנשים עם נתונים כמו שלך חיים עוד כ-') + Math.round(p.remaining) + L(' שנים, עד סביבות שנת ') + year + '</div>' +
       '<div class="delta">' + deltaTxt + '</div>' +
-      L('<div class="sub" style="margin-top:6px">חצי מהאנשים עם נתונים כמו שלך חיים עד גיל שבין <b>') + Math.round(p.p25) + L(' ל-') + Math.round(p.p75) + '</b></div>' +
+      (sc ? '<div class="sub" style="margin-top:6px">' + L('לפי המודל, שינויים בהרגלים יכולים להוסיף כ-') + '<b dir="ltr">' + fmt(sc.res.personal.expectedAge - p.expectedAge) + '</b>' + L(' שנים. זו הערכה סטטיסטית ולא הבטחה.') + '</div>' : '') +
       L('<div class="sharerow"><button type="button" class="sharebtn" id="share">שיתוף התוצאה</button><span class="small muted" id="sharestat" role="status"></span></div>') + '</div>' +
       heroScaleHTML(r, sc) + trioHTML(r, sc, who) +
       refineHTML() + '</div>' + resultTabsHTML() +

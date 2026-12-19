@@ -3125,3 +3125,11 @@ Object.assign(I18N.en, {
 Object.assign(I18N.en, {
 "1pp77ne": "The answer is counted only if you agreed to measurement, and is unrelated to what you entered in the calculator. No name or personal details are saved."
 });
+
+Object.assign(I18N.en, {
+"y1h6xr": "The estimate includes an expected age. For some people a number like this causes anxiety, so it is hidden for now. It is statistical, true for groups and not for a particular person. You can show it at any moment, or skip it.",
+"1kopuho": "According to the model, changes in habits could add about ",
+"onv2qv": " years. This is a statistical estimate, not a promise.",
+"13r8h3l": "Half of the people with data like yours live to an age between",
+"io9nu7": "Average estimate: "
+});

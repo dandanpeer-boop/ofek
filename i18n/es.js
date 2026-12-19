@@ -3123,3 +3123,11 @@ Object.assign(I18N.es, {
 Object.assign(I18N.es, {
 "1pp77ne": "La respuesta solo se cuenta si aceptaste la medición y no tiene relación con lo que introdujiste en la calculadora. No se guardan nombre ni datos personales."
 });
+
+Object.assign(I18N.es, {
+"y1h6xr": "La estimación incluye una edad esperada. A algunas personas un número así les provoca ansiedad, por eso está oculto por ahora. Es estadístico, válido para grupos y no para una persona concreta. Puedes mostrarlo en cualquier momento, o saltártelo.",
+"1kopuho": "Según el modelo, cambios en los hábitos podrían añadir unos ",
+"onv2qv": " años. Es una estimación estadística, no una promesa.",
+"13r8h3l": "La mitad de las personas con datos como los tuyos viven hasta una edad entre",
+"io9nu7": "Estimación media: "
+});

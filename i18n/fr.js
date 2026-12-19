@@ -3123,3 +3123,11 @@ Object.assign(I18N.fr, {
 Object.assign(I18N.fr, {
 "1pp77ne": "La réponse n'est comptée que si vous avez accepté la mesure, sans lien avec ce que vous avez saisi dans le calculateur. Aucun nom ni donnée personnelle n'est conservé."
 });
+
+Object.assign(I18N.fr, {
+"y1h6xr": "L'estimation comprend un âge attendu. Pour certaines personnes, un tel chiffre provoque de l'anxiété ; il est donc masqué pour l'instant. Il est statistique, valable pour des groupes et non pour une personne en particulier. Vous pouvez l'afficher à tout moment, ou l'ignorer.",
+"1kopuho": "Selon le modèle, des changements d'habitudes pourraient ajouter environ ",
+"onv2qv": " ans. C'est une estimation statistique, pas une promesse.",
+"13r8h3l": "La moitié des personnes ayant des données comme les vôtres vivent jusqu'à un âge compris entre",
+"io9nu7": "Estimation moyenne : "
+});
