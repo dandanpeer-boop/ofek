@@ -498,7 +498,7 @@ var TOPICS = [
     ]
   },
   {
-    id: 'usa', title: L('Life expectancy in the United States'), seoTitle: L('Life expectancy in the United States by age and sex: latest CDC data'), icon: 'people', hue: 215, mins: 3, langs: ['en'],
+    id: 'usa', title: L('Life expectancy in the United States'), seoTitle: L('US life expectancy by age: 79.0 years in 2024 (76.5 men, 81.4 women, CDC)'), seoDesc: L('US life expectancy from the CDC: 79.0 years at birth in 2024, 76.5 for men and 81.4 for women, plus the average remaining years at 65, 85 and 100. A quick table and a free calculator for your own age.'), icon: 'people', hue: 215, mins: 3, langs: ['en'],
     short: L('Life expectancy in the United States according to the CDC, and what it means at each age.'),
     answer: L('According to the CDC, life expectancy at birth in the United States was 79.0 years in 2024: 76.5 for males and 81.4 for females.'),
     lead: L('Life expectancy is a group average, not a forecast for one person. These figures come from the CDC\'s National Center for Health Statistics and describe the mortality of a single year.'),
@@ -509,7 +509,9 @@ var TOPICS = [
     ],
     sections: [
       { h: L('The latest figures'), p: [L('The CDC\'s National Vital Statistics Reports (United States Life Tables, 2024) put life expectancy at birth at 79.0 years in 2024, up 0.6 year from 78.4 in 2023. For males it rose from 75.8 to 76.5, and for females from 81.1 to 81.4.')] },
+      { h: L('US life expectancy at a glance'), p: [L('All figures are from the CDC life tables for the United States (2024 unless stated). "More years" means the average remaining life for someone who has reached that age.')], table: { head: [L('Measure'), L('Years')], rows: [["At birth, both sexes","79.0"],["At birth, males","76.5"],["At birth, females","81.4"],["At birth, both sexes, 2023","78.4"],["At age 65 (more years)","19.7"],["At age 85 (more years)","6.7"],["At age 100 (more years)","2.2"]] } },
       { h: L('What a period life table means'), p: [L('A period life table asks what would happen to a group of people if they lived their whole lives under the death rates of one year, here 2024. It is a snapshot of current mortality, not a forecast of how long today\'s newborns will actually live.')] },
+      { h: L('Average age at death or life expectancy?'), p: [L('Many people search for the average age of death in the United States. The standard measure is life expectancy, which asks how many more years a person of a given age can expect to live on average, based on the death rates of one year. The average age of everyone who dies in a given year is a different number, because it also depends on how many people are in each age group. So the two cannot be compared directly.')] },
       { h: L('Life expectancy at older ages'), p: [L('Life expectancy at birth includes people who die young. Someone who reaches 65 has already passed those risks: on 2024 mortality, a person aged 65 could expect to live 19.7 more years, for a total of 84.7. At 85 the average is 6.7 more years (91.7 in total), and at 100 it is 2.2 more years.')] },
       { h: L('The gap between men and women'), p: [L('The difference in life expectancy between the sexes was 4.9 years in 2024. It narrowed from 7.8 years in 1979 to 4.8 in 2010, rose to 5.8 in 2021, and fell back to 4.9 in 2024.')] },
       { h: L('Differences between groups'), p: [L('The same report gives 2024 life expectancy at birth of 81.8 for the Hispanic population, and, among non-Hispanic populations, 85.8 for Asian, 78.9 for White, 74.8 for Black and 71.1 for American Indian and Alaska Native people. These are group averages, and they say little about any one person.')] },
