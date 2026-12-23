@@ -16,7 +16,7 @@
   }
   function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
   function wipe() {
-    var ls = storage(); try { if (ls) { ls.removeItem(STORE); ls.removeItem('ofek-checks'); } } catch (e) { /* */ }
+    var ls = storage(); try { if (ls) { ls.removeItem(STORE); ls.removeItem('ofek-checks'); ls.removeItem('ofek-brand-v1'); } } catch (e) { /* */ }
     data = { country: DEF_COUNTRY };
   }
   (function load() {
@@ -1272,7 +1272,65 @@
   // נבנית מאותם חלקים של מסך התוצאה, בדפדפן בלבד. בלי אבחנה ובלי המלצה על טיפול. sample = דוגמה בדויה.
   var SAMPLE = { country: DEF_COUNTRY, sex: 'm', age: '50', height: '176', weight: '78', smoking: 'never', alcohol: 'light', activity: 'none', sleep: 'short', fruitveg: '1', _mode: 'quick' };
   function optLabel(id, v) { var f = F(id), o = f && f.options ? f.options.filter(function (x) { return x[0] === v; })[0] : null; return o ? o[1] : ''; }
-  function bookletHTML(inp, r, sample) {
+  // ---------- מיתוג החוברת לאנשי מקצוע (22.12.2026, החלטת דן): לוגו, שם העסק ושם הלקוח, במכשיר בלבד ----------
+  // שם הלקוח לא נשמר בכלל (רק בזיכרון עד רענון). הלוגו מוקטן בדפדפן ונשמר כתמונה ב-localStorage.
+  var BRAND = 'ofek-brand-v1', clientName = '';
+  function getBrand() {
+    var ls = storage();
+    try { var b = JSON.parse((ls && ls.getItem(BRAND)) || 'null'); return b && typeof b === 'object' && (b.name || b.logo) ? b : null; } catch (e) { return null; }
+  }
+  function setBrand(b) {
+    var ls = storage(); if (!ls) return;
+    try { if (b && (b.name || b.logo)) ls.setItem(BRAND, JSON.stringify(b)); else ls.removeItem(BRAND); } catch (e) { /* אחסון מלא או חסום */ }
+  }
+  function safeLogo(u) { return typeof u === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : ''; }
+  function brandHead(br, big) {
+    if (!br) return '';
+    var logo = safeLogo(br.logo);
+    return '<div class="bk-brand' + (big ? ' big' : '') + '">' + (logo ? '<img src="' + logo + '" alt="">' : '') +
+      '<div>' + (br.name ? '<b>' + esc(br.name) + '</b>' : '') + (big && br.contact ? '<span dir="auto">' + esc(br.contact) + '</span>' : '') + '</div></div>';
+  }
+  function brandPanel(br, open) {
+    br = br || {};
+    return '<details class="bk-pro"' + (open ? ' open' : '') + '><summary>' + L('מכינים את החוברת ללקוח? הוספת לוגו ושם העסק') + '</summary>' +
+      '<p class="small muted">' + L('הפרטים והלוגו נשמרים רק במכשיר הזה ולא נשלחים לשום מקום. שם הלקוח לא נשמר בכלל.') + '</p>' +
+      '<div class="field"><label for="bk_name">' + L('שם העסק') + '</label><input type="text" id="bk_name" maxlength="60" value="' + esc(br.name || '') + '"></div>' +
+      '<div class="field"><label for="bk_contact">' + L('טלפון, אתר או אינסטגרם (לא חובה)') + '</label><input type="text" id="bk_contact" dir="auto" maxlength="80" value="' + esc(br.contact || '') + '"></div>' +
+      '<div class="field"><label for="bk_client">' + L('שם הלקוח (לא חובה, לא נשמר)') + '</label><input type="text" id="bk_client" maxlength="60" value="' + esc(clientName) + '"></div>' +
+      '<div class="field"><div class="lbl">' + L('לוגו (PNG או JPG)') + '</div><label class="filebtn"><input type="file" id="bk_logo" accept="image/png,image/jpeg,image/webp"><span>' + L('בחירת לוגו') + '</span></label> ' +
+      '<span class="small muted" id="bk_logomsg">' + (safeLogo(br.logo) ? L('יש לוגו שמור.') : '') + '</span></div>' +
+      '<div class="nav"><button id="bk_clear">' + L('הסרת המיתוג') + '</button><button class="primary" id="bk_apply">' + L('עדכון החוברת') + '</button></div></details>';
+  }
+  function wireBrand(inp, r) {
+    var g = function (id) { return document.getElementById(id); }, pending = null;
+    if (!g('bk_apply')) return;
+    g('bk_logo').onchange = function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { g('bk_logomsg').textContent = L('צריך קובץ PNG או JPG.'); return; }
+      var fr = new FileReader();
+      fr.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var s = Math.min(1, 400 / im.width, 160 / im.height), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.width * s)); c.height = Math.max(1, Math.round(im.height * s));
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          pending = c.toDataURL('image/png'); g('bk_logomsg').textContent = L('הלוגו מוכן. לחצו על "עדכון החוברת".');
+        };
+        im.onerror = function () { g('bk_logomsg').textContent = L('לא הצלחנו לקרוא את התמונה.'); };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(f);
+    };
+    g('bk_apply').onclick = function () {
+      var old = getBrand() || {};
+      clientName = g('bk_client').value.trim().slice(0, 60);
+      setBrand({ name: g('bk_name').value.trim().slice(0, 60), contact: g('bk_contact').value.trim().slice(0, 80), logo: pending || old.logo || '' });
+      openBooklet(inp, r, true);
+    };
+    g('bk_clear').onclick = function () { setBrand(null); clientName = ''; openBooklet(inp, r, true); };
+  }
+  function bookletHTML(inp, r, sample, panelOpen) {
+    var br = sample ? null : getBrand(), forWho = sample ? '' : clientName;
     var p = r.personal, b = r.baseline, diff = p.expectedAge - b.expectedAge;
     var who = (inp.sex === 'f' ? L('אישה בת ') : L('גבר בן ')) + r.age + L(' ב') + LIFE_TABLES[inp.country].name;
     var arrow = LANGS[LANG].dir === 'rtl' ? ' ←' : ' →';
@@ -1290,7 +1348,8 @@
     var lines = function (n) { var h = ''; for (var i = 0; i < n; i++) h += '<div class="docline"></div>'; return h; };
 
     // עמוד 1: תקציר
-    var s1 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 1 · התקציר') + '</p><h2>' + L('החוברת האישית שלך') + '</h2>' +
+    var s1 = '<section class="sheet">' + brandHead(br, true) + '<p class="eyebrow">' + L('עמוד 1 · התקציר') + '</p><h2>' + L('החוברת האישית שלך') + '</h2>' +
+      (forWho ? '<p class="bk-for">' + L('הוכן עבור:') + ' <b>' + esc(forWho) + '</b>' + (br && br.name ? ' · ' + L('על ידי') + ' ' + esc(br.name) : '') + '</p>' : '') +
       '<p class="small muted">' + esc(who) + ' · ' + date + ' · myyearsleft.com</p>' +
       '<div class="bk-kpis">' +
         '<div><span>' + L('הגיל המשוער') + '</span><b>' + fmt(p.expectedAge) + '</b></div>' +
@@ -1366,20 +1425,24 @@
     // עמוד 7: חשוב לדעת
     var s7 = '<section class="sheet"><p class="eyebrow">' + L('עמוד 7 · חשוב לדעת') + '</p>' + DISCLAIMER +
       '<p class="small">' + L('החוברת נוצרה בדפדפן שלך, מהתשובות שהזנת. הנתונים שהזנת לא נשלחים לשום מקום. התשובות לא אומתו, וזו אינה אבחנה רפואית.') + '</p>' +
+      (br && br.name ? '<p class="small">' + L('החוברת הוכנה על ידי ') + esc(br.name) + L(' בעזרת המחשבון של אופק. ההערכה וההמלצות נוצרו במחשבון, לפי התשובות שהוזנו.') + '</p>' : '') +
       '<p class="small">' + L('השיטה והמקורות לכל גורם מופיעים באתר:') + ' <a href="' + SiteURL('sources') + '">' + L('מקורות ושיטה') + '</a></p></section>';
 
     var banner = sample ? '<div class="welcome"><b>' + L('דוגמה בדויה.') + '</b> ' + L('כך נראית החוברת שמקבלים בסוף המחשבון. כל הנתונים כאן בדויים: גבר בן 50 שלא עושה פעילות גופנית, ישן פחות מ-6 שעות ואוכל מעט פירות וירקות. החוברת שלך תיבנה מהתשובות שלך.') + '</div>' : '';
     var nav = '<div class="nav">' + (sample ? '<button id="bkback">' + L('חזרה') + '</button><button class="primary" id="bkstart">' + L('למילוי השאלון') + '</button>'
       : '<button id="bkback">' + L('חזרה לתוצאות') + '</button><button class="primary" id="bkprint">' + L('הדפסה / שמירה כ-PDF') + '</button>') + '</div>';
-    return '<div class="card booklet">' + banner + s1 + s2 + s3 + s4 + s5 + s6 + s7 + nav + '</div>';
+    var rest = s2 + s3 + s4 + s5 + s6 + s7;
+    if (br) rest = rest.split('<section class="sheet">').join('<section class="sheet">' + brandHead(br, false));
+    return '<div class="card booklet">' + banner + s1 + rest + (sample ? '' : brandPanel(br, panelOpen)) + nav + '</div>';
   }
 
   function trackBooklet(sample) { try { if (window.gtag) window.gtag('event', 'booklet_open', { sample: sample ? 1 : 0 }); } catch (e) { /* */ } }
 
-  function openBooklet(inp, r) {
-    app.innerHTML = bookletHTML(inp, r, false); window.scrollTo(0, 0); trackBooklet(false);
+  function openBooklet(inp, r, again) {
+    app.innerHTML = bookletHTML(inp, r, false, !!again); window.scrollTo(0, 0); if (!again) trackBooklet(false);
     document.getElementById('bkback').onclick = renderResult;
     document.getElementById('bkprint').onclick = function () { window.print(); };
+    wireBrand(inp, r);
   }
 
   // הדוגמה לא נוגעת בנתונים השמורים: מחליפים את data רק לזמן הבנייה, בלי save()
@@ -1943,12 +2006,66 @@
     document.getElementById('gcalc').onclick = function () { step = hasData ? steps().length + 1 : 1; render(); };
   }
 
+  // ---------- קישור ממולא מראש, למשל מסוכן בינה מלאכותית (23.12.2026, החלטת דן) ----------
+  // #age=50&sex=m&country=USA&smoking=never. החלק שאחרי # לא נשלח לשרת; מוחקים אותו מהכתובת מיד אחרי הקריאה.
+  // הקישור מחליף את התשובות השמורות (לא ממזגים, כדי לא לערבב נתונים של אדם אחר). ערך לא מוכר או מחוץ לטווח לא נכנס.
+  var prefillNote = null;
+  var PREFILL_TYPES = { num: 1, select: 1, choice: 1, multi: 1 };
+  var LAB_IDS = ['sbp', 'dbp', 'tc', 'hdl', 'ldl', 'tg', 'glucose', 'hba1c', 'creatinine', 'crp', 'ggt', 'acr', 'lpa', 'albumin', 'alp', 'wbc', 'lymph', 'mcv', 'rdw'];
+  function parsePrefill(h) {
+    var vals = {}, bad = [];
+    String(h || '').replace(/^#/, '').split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('='), k, v;
+      try { k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i)).trim(); v = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')).trim(); }
+      catch (e) { bad.push((i < 0 ? kv : kv.slice(0, i)).slice(0, 20)); return; }
+      var f = /^[A-Za-z]\w{0,20}$/.test(k) ? fieldById(k) : null, ok = false;
+      if (f && PREFILL_TYPES[f.type] && v !== '') {
+        if (f.type === 'num') { var n = num(v); if (n !== undefined && n >= f.min && n <= f.max) { vals[k] = String(n); ok = true; } }
+        else if (f.type === 'select') { v = v.toUpperCase(); if (LIFE_TABLES[v]) { vals[k] = v; ok = true; } }
+        else {
+          var allowed = f.options.map(function (o) { return o[0]; }).filter(function (x) { return x !== ''; });
+          if (f.type === 'choice') { if (allowed.indexOf(v) >= 0) { vals[k] = v; ok = true; } }
+          else {
+            var list = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+            if (list.length && list.every(function (x) { return allowed.indexOf(x) >= 0; })) { vals[k] = list.filter(function (x, j) { return list.indexOf(x) === j; }); ok = true; }
+          }
+        }
+      }
+      if (!ok) bad.push(k.slice(0, 20));
+    });
+    return { vals: vals, bad: bad };
+  }
+  function applyPrefill(h) {
+    var p = parsePrefill(h), ids = Object.keys(p.vals);
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!ids.length) { step = 0; render(); return; }
+    data = Object.assign({ country: DEF_COUNTRY }, p.vals);
+    if (ids.some(function (k) { return LAB_IDS.indexOf(k) >= 0; })) data.hasLabs = 'yes';
+    var quick = [];
+    QUICK[0].fields.forEach(function (f) { (f.row || [f]).forEach(function (x) { if (x && x.id) quick.push(x.id); }); });
+    setMode(ids.every(function (k) { return quick.indexOf(k) >= 0; }) ? 'quick' : 'full');
+    var ready = num(data.age) !== undefined && !!data.sex;
+    prefillNote = { bad: p.bad, ready: ready };
+    step = ready ? steps().length + 1 : 1;
+    render();
+  }
+  function showPrefillNote() {
+    var n = prefillNote; prefillNote = null;
+    var box = app.querySelector('.card') || app;
+    box.insertAdjacentHTML('afterbegin', '<div class="welcome" id="prefillnote">' +
+      L('מילאנו את המחשבון מהנתונים שהגיעו בקישור. כדאי לבדוק שהם נכונים, ואפשר לעדכן אותם בכל שלב.') +
+      (n.ready ? '' : ' ' + L('חסרים גיל ומין, ולכן נפתח הטופס.')) +
+      (n.bad.length ? ' ' + L('שדות שלא זוהו ולא נכנסו לחישוב: ') + '<span dir="ltr">' + esc(n.bad.join(', ')) + '</span>' : '') + '</div>');
+  }
+
   function render() {
     save();
     if (step === 'guide') renderGuide();
     else if (step <= 0) renderIntro();
     else if (step <= steps().length) renderStep();
     else renderResult();
+    if (prefillNote) showPrefillNote();
     window.scrollTo(0, 0);
   }
 
@@ -1964,6 +2081,7 @@
   window.Calc = {
     open: function (s) { if (s !== undefined) step = s; render(); },
     hasData: function () { return num(data.age) !== undefined && !!data.sex; },
-    sample: openSample
+    sample: openSample,
+    prefill: applyPrefill
   };
 })();

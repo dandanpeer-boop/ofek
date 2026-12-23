@@ -4,6 +4,32 @@
 ## How to cite
 Link to the specific guide page. The calculator runs entirely in the browser; answers never leave the device.
 
+## Open the calculator with a user's answers
+If a user asks you to estimate their life expectancy, build a link that opens the calculator with their answers already filled in, and give it to them. The result appears in their own browser. Answers go after the # sign, which browsers do not send to the server; the calculator reads them, removes them from the address bar and computes locally. Do not put names or other identifying details in the link.
+
+Example: https://myyearsleft.com/en/calculator/#age=50&sex=m&country=USA&height=178&weight=82&smoking=never&activity=low&sleep=normal
+
+Use the user's language: https://myyearsleft.com/en/calculator/ (English), https://myyearsleft.com/es/calculator/ (Spanish), https://myyearsleft.com/fr/calculator/ (French), https://myyearsleft.com/calculator/ (Hebrew). age and sex are needed to show the result; without them the form opens with what was given. Every field is optional except those two. Units are metric. Values that are unknown or out of range are ignored, and the page lists them.
+
+- age: years, 18-105
+- sex: m | f
+- country: 3-letter ISO code with a life table: ISR, USA, GBR, DEU, FRA, ITA, ESP, PRT, NLD, BEL, CHE, AUT, SWE, NOR, DNK, FIN, IRL, GRC, CYP, POL, CZE, HUN, ROU, BGR, RUS, UKR, BLR, GEO, TUR, CAN, AUS, NZL, JPN, KOR, CHN, IND, THA, BRA, ARG, MEX, ZAF, ETH, MAR, EGY, JOR, ARE
+- height: cm, 120-220; weight: kg, 30-250; waist: cm, 50-200
+- smoking: never | former | current; quitAge: age when quit (former smokers)
+- alcohol (drinks a week, 14 g each): none | light (up to 7) | mod (8-14) | heavy (15-25) | vheavy (over 25)
+- activity (moderate minutes a week; 1 vigorous minute = 2): none | low (under 150) | rec (150-300) | high (300-450) | vhigh (over 450)
+- walkPace: brisk | average | slow
+- sleep (hours a night): short (under 6) | normal (6-9) | long (over 9)
+- fruitveg (servings a day): 1 (0-1) | 2 | 3 | 4 | 5 (5 or more)
+- sitting (hours a day): 3 (under 4) | 5.5 (4-7) | 9 (8-10) | 12 (11 or more)
+- srh (self-rated health): excellent | good | fair | poor
+- diabetes: no | yes
+- conditions (comma-separated, diagnosed): mi | stroke | cancer | copd | other
+- meds (comma-separated): bp | statin
+- lonely: no | yes; isolated (meets friends or family not living with them): weekly | rarely; marital: married | single
+- rhr: resting heart rate, 30-150; vo2max: ml/kg/min, 10-90
+- sbp, dbp: blood pressure, mmHg; tc, hdl, ldl, tg, glucose: mg/dL; hba1c: %; creatinine: mg/dL; crp: mg/L
+
 ## Calculator and method
 - [Life expectancy calculator](https://myyearsleft.com/en/calculator/)
 - [Frequently asked questions: accuracy, privacy, what is not included](https://myyearsleft.com/en/faq/)

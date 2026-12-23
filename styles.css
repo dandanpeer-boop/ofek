@@ -717,3 +717,16 @@ a { color: var(--accent); }
 .ga-consent button{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .ga-consent button[data-v="0"]{background:transparent;color:var(--ink);border-color:var(--line)}
 .linkbtn{font:inherit;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+/* מיתוג החוברת לאנשי מקצוע */
+.bk-brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.bk-brand img{max-height:32px;max-width:140px;object-fit:contain}
+.bk-brand>div{flex:1 1 160px;min-width:0}
+.bk-brand b{font-size:14px}
+.bk-brand.big img{max-height:64px;max-width:220px}
+.bk-brand.big b{font-size:1.15rem;display:block}
+.bk-brand span{display:block;font-size:14px;color:var(--muted)}
+.bk-for{margin:-4px 0 10px}
+.bk-pro{margin-top:20px;border:1px dashed var(--line);border-radius:14px;padding:14px 18px}
+.bk-pro summary{cursor:pointer;font-weight:700}
+.bk-pro input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+@media print{.bk-pro{display:none!important}.bk-brand{border-bottom-color:#999}}
