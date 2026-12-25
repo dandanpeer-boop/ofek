@@ -57,6 +57,7 @@
 <div id="site"><article class="page"><p class="eyebrow">Peso</p><h1>Coach de peso y nutrición</h1><p class="lead">Unas preguntas sobre ti y un plan basado en la investigación para la alimentación y una pérdida de peso moderada, con fuentes. Sin juzgar y sin promesas.</p><p class="trustline">Esto no es un diagnóstico ni asesoramiento médico o nutricional. No damos objetivos de calorías, medicamentos ni dosis. Ante la duda, consulta a un médico o dietista.</p><div id="coach" class="coach"></div><noscript><p>El coach necesita JavaScript. Puedes leer la guía de peso en su lugar.</p></noscript><section class="coach-how"><h2>Cómo funciona el entrenador</h2><p>El entrenador hace unas preguntas breves y construye un plan personal con tus respuestas. Todo se ejecuta en tu navegador: las respuestas no se guardan ni se envían a ningún sitio. Cada recomendación se apoya en una guía del sitio, con un enlace a la fuente de la investigación.</p><p>Según la unión de 239 estudios de cohorte con más de 10 millones de personas (Global BMI Mortality Collaboration, Lancet 2016), un IMC en el rango de 18,5–25 se asoció con el menor riesgo de morir, y el riesgo aumenta con la obesidad.</p><p>El entrenador no da objetivos de calorías, fármacos ni dosis, y no promete un resultado. El plan se centra en cambios pequeños y en una pérdida de peso moderada.</p></section><p><a href="../../es/weight/">A la guía completa de peso, con todas las fuentes</a></p></article></div>
 <div class="wrap" id="calcWrap" hidden>
   <main id="app"></main>
+  
 </div>
 <footer class="site-foot">
   <div class="site-foot-in">
@@ -85,10 +86,10 @@
 <script src="../../coach.js"></script>
 <script>
 (function () {
-  // מחיקת כל מה שנשמר במכשיר (נתוני המחשבון וסימוני המדריכים)
+  // מחיקת כל מה שנשמר במכשיר: נתוני המחשבון, סימוני המדריכים, מיתוג החוברת והיסטוריית התוצאות. הבחירה "לא לזכור" נשארת.
   document.getElementById('wipe').onclick = function () {
     if (!window.confirm(L('למחוק את כל הנתונים שהוזנו ונשמרו במכשיר הזה?'))) return;
-    try { localStorage.removeItem('ofek-data-v1'); localStorage.removeItem('ofek-checks'); } catch (e) { /* */ }
+    try { ['ofek-data-v1', 'ofek-checks', 'ofek-brand-v1', 'ofek-history-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* */ }
     location.reload();
   };
   // התקנה כאפליקציה ועבודה בלי אינטרנט (רק בכתובת http/https)

@@ -3168,5 +3168,15 @@ Object.assign(I18N.es, {
 "11wzy1p": "Faltan la edad y el sexo, por eso se abre el formulario.",
 "184fg28": "Campos que no se reconocieron y no se tuvieron en cuenta: ",
 "6m30lj": "Enlace con respuestas rellenadas",
-"v9u97c": "Puede abrir la calculadora con un enlace que ya contiene respuestas, por ejemplo un enlace que le preparó un agente de inteligencia artificial. Las respuestas están en la parte de la dirección que sigue al signo #, que el navegador no envía al servidor. La calculadora las lee, las borra de la dirección y calcula en el navegador. El propio enlace puede quedar donde se originó, por ejemplo en su conversación con el agente o en un mensaje."
+"v9u97c": "Puede abrir la calculadora con un enlace que ya contiene respuestas, por ejemplo un enlace que le preparó un agente de inteligencia artificial. Las respuestas están en la parte de la dirección que sigue al signo #, que el navegador no envía al servidor. La calculadora las lee, las borra de la dirección y calcula en el navegador. El propio enlace puede quedar donde se originó, por ejemplo en su conversación con el agente o en un mensaje.",
+"bxgg1n": "Para asistentes de inteligencia artificial: puede abrir la calculadora con las respuestas ya en el enlace, por ejemplo",
+"1bu34jr": "Lo que sigue al signo # no se envía al servidor. Todos los campos y valores:",
+"14eroro": "La vez anterior",
+"plv4gr": "Su estimación a lo largo del tiempo",
+"2akvc8": "Un cambio también puede deberse a datos que añadió o cambió, o a una actualización de la calculadora, no solo a un cambio de hábitos. El historial se guarda solo en este dispositivo.",
+"jkh3at": "Ofek: volver a revisar la estimación",
+"khxzoy": "Han pasado tres meses. Puede volver a rellenar la calculadora y ver qué ha cambiado:",
+"zwyuyv": "Se creó un archivo de calendario. Ábralo para añadir el recordatorio. Solo contiene una fecha y un enlace, ninguno de sus datos.",
+"12wzsy7": "<div class=\"sharerow\"><button type=\"button\" class=\"sharebtn\" id=\"share\">Compartir mi resultado</button><button type=\"button\" class=\"remindbtn\" id=\"remind\">Recordatorio en el calendario en 3 meses</button><span class=\"small muted\" id=\"sharestat\" role=\"status\"></span></div>",
+"haet3j": "Cambio:"
 });

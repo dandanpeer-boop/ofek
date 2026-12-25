@@ -3168,5 +3168,15 @@ Object.assign(I18N.fr, {
 "11wzy1p": "L’âge et le sexe manquent, le formulaire est donc ouvert.",
 "184fg28": "Champs non reconnus, non pris en compte : ",
 "6m30lj": "Lien prérempli",
-"v9u97c": "Vous pouvez ouvrir le calculateur avec un lien qui contient déjà des réponses, par exemple un lien préparé par un agent d’intelligence artificielle. Les réponses se trouvent dans la partie de l’adresse après le signe #, que le navigateur n’envoie pas au serveur. Le calculateur les lit, les retire de l’adresse et calcule dans le navigateur. Le lien lui-même peut rester là d’où il vient, par exemple dans votre conversation avec l’agent ou dans un message."
+"v9u97c": "Vous pouvez ouvrir le calculateur avec un lien qui contient déjà des réponses, par exemple un lien préparé par un agent d’intelligence artificielle. Les réponses se trouvent dans la partie de l’adresse après le signe #, que le navigateur n’envoie pas au serveur. Le calculateur les lit, les retire de l’adresse et calcule dans le navigateur. Le lien lui-même peut rester là d’où il vient, par exemple dans votre conversation avec l’agent ou dans un message.",
+"bxgg1n": "Pour les assistants d’intelligence artificielle : vous pouvez ouvrir le calculateur avec les réponses déjà dans le lien, par exemple",
+"1bu34jr": "Ce qui suit le signe # n’est pas envoyé au serveur. Tous les champs et valeurs :",
+"14eroro": "La dernière fois",
+"plv4gr": "Votre estimation dans le temps",
+"2akvc8": "Un changement peut aussi venir d’informations ajoutées ou modifiées, ou d’une mise à jour du calculateur, pas seulement d’un changement d’habitudes. L’historique est enregistré uniquement sur cet appareil.",
+"jkh3at": "Ofek : refaire le point sur l’estimation",
+"khxzoy": "Trois mois ont passé. Vous pouvez remplir à nouveau le calculateur et voir ce qui a changé :",
+"zwyuyv": "Un fichier d’agenda a été créé. Ouvrez-le pour ajouter le rappel. Il ne contient qu’une date et un lien, aucune de vos données.",
+"12wzsy7": "<div class=\"sharerow\"><button type=\"button\" class=\"sharebtn\" id=\"share\">Partager mon résultat</button><button type=\"button\" class=\"remindbtn\" id=\"remind\">Rappel dans l’agenda dans 3 mois</button><span class=\"small muted\" id=\"sharestat\" role=\"status\"></span></div>",
+"haet3j": "Changement :"
 });

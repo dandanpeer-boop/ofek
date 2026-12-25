@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <div id="site"><article class="page"><p class="eyebrow">About the site</p><h1>Ask Ofek</h1><p class="lead">Type a question and get the relevant paragraphs from the guides, with a link to read more and to the sources. This is a search of the site's content, not an AI chat: there are no answers that are not written on the site, and nothing you type is sent or saved.</p><div id="ask" class="ask"><form role="search"><label class="ask-l" for="askq">Your question</label><div class="ask-row"><input id="askq" type="search" autocomplete="off" placeholder="For example: how many hours of sleep do I need?"><button class="btn primary" type="submit">Search</button></div></form><p class="ask-h">Example questions</p><div class="ask-chips"></div><div class="ask-out" aria-live="polite"></div></div><noscript><p>Search needs JavaScript. You can browse the guides and the FAQ instead.</p></noscript><p class="disclaimer">General research-based information, not medical advice and not a substitute for a doctor. Before a significant change, especially with an illness or medication, talk to a professional. This site was built with AI and has not yet been reviewed by a doctor, an actuary or a lawyer.</p><div class="cta-row"><a class="btn primary" href="../../en/calculator/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"/></svg>To the calculator</a><a class="btn ghost" href="../../en/faq/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>Frequently asked questions</a></div></article></div>
 <div class="wrap" id="calcWrap" hidden>
   <main id="app"></main>
+  
 </div>
 <footer class="site-foot">
   <div class="site-foot-in">
@@ -94,10 +95,10 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <script src="../../ask.js"></script>
 <script>
 (function () {
-  // מחיקת כל מה שנשמר במכשיר (נתוני המחשבון וסימוני המדריכים)
+  // מחיקת כל מה שנשמר במכשיר: נתוני המחשבון, סימוני המדריכים, מיתוג החוברת והיסטוריית התוצאות. הבחירה "לא לזכור" נשארת.
   document.getElementById('wipe').onclick = function () {
     if (!window.confirm(L('למחוק את כל הנתונים שהוזנו ונשמרו במכשיר הזה?'))) return;
-    try { localStorage.removeItem('ofek-data-v1'); localStorage.removeItem('ofek-checks'); } catch (e) { /* */ }
+    try { ['ofek-data-v1', 'ofek-checks', 'ofek-brand-v1', 'ofek-history-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* */ }
     location.reload();
   };
   // התקנה כאפליקציה ועבודה בלי אינטרנט (רק בכתובת http/https)

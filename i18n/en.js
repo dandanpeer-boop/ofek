@@ -3170,5 +3170,15 @@ Object.assign(I18N.en, {
 "11wzy1p": "Age and sex are missing, so the form is open.",
 "184fg28": "Fields that were not recognised and were left out: ",
 "6m30lj": "Pre-filled link",
-"v9u97c": "You can open the calculator with a link that already contains answers, for example a link an AI agent built for you. The answers sit in the part of the address after the # sign, which the browser does not send to the server. The calculator reads them, removes them from the address and computes in the browser. The link itself may stay wherever it came from, for example in your conversation with the agent or in a message."
+"v9u97c": "You can open the calculator with a link that already contains answers, for example a link an AI agent built for you. The answers sit in the part of the address after the # sign, which the browser does not send to the server. The calculator reads them, removes them from the address and computes in the browser. The link itself may stay wherever it came from, for example in your conversation with the agent or in a message.",
+"bxgg1n": "For AI assistants: you can open the calculator with the answers already in the link, for example",
+"1bu34jr": "Whatever follows the # sign is not sent to the server. All fields and values:",
+"14eroro": "Last time",
+"plv4gr": "Your estimate over time",
+"2akvc8": "A change can also come from details you added or changed, or from an update to the calculator, not only from a change in habits. The history is saved only on this device.",
+"jkh3at": "Ofek: check your estimate again",
+"khxzoy": "Three months have passed. You can fill in the calculator again and see what changed:",
+"zwyuyv": "A calendar file was created. Open it to add the reminder. It holds only a date and a link, none of your data.",
+"12wzsy7": "<div class=\"sharerow\"><button type=\"button\" class=\"sharebtn\" id=\"share\">Share my result</button><button type=\"button\" class=\"remindbtn\" id=\"remind\">Calendar reminder in 3 months</button><span class=\"small muted\" id=\"sharestat\" role=\"status\"></span></div>",
+"haet3j": "Change:"
 });

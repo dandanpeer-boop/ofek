@@ -16,7 +16,7 @@
   }
   function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
   function wipe() {
-    var ls = storage(); try { if (ls) { ls.removeItem(STORE); ls.removeItem('ofek-checks'); ls.removeItem('ofek-brand-v1'); } } catch (e) { /* */ }
+    var ls = storage(); try { if (ls) { ls.removeItem(STORE); ls.removeItem('ofek-checks'); ls.removeItem('ofek-brand-v1'); ls.removeItem('ofek-history-v1'); } } catch (e) { /* */ }
     data = { country: DEF_COUNTRY };
   }
   (function load() {
@@ -1509,6 +1509,76 @@
     window.addEventListener('scroll', mark, { passive: true });
   }
 
+  // ---------- חזרה לאתר (25.12.2026, החלטת דן): היסטוריית תוצאות במכשיר ותזכורת ביומן ----------
+  // ההיסטוריה נשמרת רק אם "לזכור את הנתונים" פעיל. לכל רשומה: תאריך, ההערכה, ומפתח גס של מין ושנת לידה משוערת,
+  // כדי שבמכשיר משותף (למשל אצל מאמן) לא יוצגו שינויים בין שני אנשים שונים. רשומה אחת ליום, עד 80 רשומות.
+  var HIST = 'ofek-history-v1';
+  function personKey(inp) { return inp.sex + ':' + (new Date().getFullYear() - Math.round(inp.age)); }
+  function samePerson(a, b) { var x = String(a).split(':'), y = String(b).split(':'); return x[0] === y[0] && Math.abs(+x[1] - +y[1]) <= 1; }
+  function loadHist() {
+    var ls = storage();
+    try { var h = JSON.parse((ls && ls.getItem(HIST)) || '[]'); return Array.isArray(h) ? h.filter(function (x) { return x && typeof x.d === 'string' && typeof x.e === 'number' && typeof x.k === 'string'; }) : []; } catch (e) { return []; }
+  }
+  function recordHist(inp, r) {
+    var h = loadHist(), k = personKey(inp), d = todayISO(), e = Math.round(r.personal.expectedAge * 10) / 10;
+    var past = h.filter(function (x) { return x.d < d && samePerson(x.k, k); });
+    if (remember) {
+      h = h.filter(function (x) { return !(x.d === d && samePerson(x.k, k)); });
+      h.push({ d: d, k: k, e: e }); if (h.length > 80) h = h.slice(-80);
+      var ls = storage(); try { if (ls) ls.setItem(HIST, JSON.stringify(h)); } catch (err) { /* אחסון מלא או חסום */ }
+    }
+    return { prev: past.length ? past[past.length - 1] : null, series: past.concat([{ d: d, e: e }]) };
+  }
+  function dateTxt(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LANGS[LANG].locale); }
+  function histLineHTML(hist, now) {
+    if (!hist.prev) return '';
+    var d = now - hist.prev.e;
+    return '<div class="sub hist-line">' + L('בפעם הקודמת') + ' (' + dateTxt(hist.prev.d) + '): <b dir="ltr">' + fmt(hist.prev.e) + '</b> · ' + L('שינוי:') + ' ' +
+      (Math.abs(d) < 0.05 ? L('ללא שינוי') : '<b class="' + (d > 0 ? 'pos' : 'neg') + '" dir="ltr">' + signed(d) + '</b> ' + L('שנים')) + '</div>';
+  }
+  function histChartHTML(hist) {
+    var s = hist.series; if (s.length < 2) return '';
+    var W = chartW(), H = 130, px = 34, py = 24;
+    var t = s.map(function (x) { var p = x.d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); });
+    var t0 = t[0], t1 = t[t.length - 1] === t0 ? t0 + 1 : t[t.length - 1];
+    var lo = Math.min.apply(null, s.map(function (x) { return x.e; })) - 1, hi = Math.max.apply(null, s.map(function (x) { return x.e; })) + 1;
+    var X = function (i) { return px + (t[i] - t0) / (t1 - t0) * (W - 2 * px); }, Y = function (v) { return py + (hi - v) / (hi - lo) * (H - 2 * py); };
+    var pts = s.map(function (x, i) { return X(i).toFixed(1) + ',' + Y(x.e).toFixed(1); }).join(' ');
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(s.map(function (x) { return dateTxt(x.d) + ' ' + fmt(x.e); }).join(', ')) + '">' +
+      '<polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' +
+      s.map(function (x, i) { return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.e).toFixed(1) + '" r="4" fill="var(--accent)"/>'; }).join('') +
+      [0, s.length - 1].map(function (i) {
+        return '<text x="' + X(i).toFixed(1) + '" y="' + (Y(s[i].e) - 10).toFixed(1) + '" text-anchor="' + (i ? 'end' : 'start') + '" font-size="13" fill="var(--ink)">' + fmt(s[i].e) + '</text>' +
+          '<text x="' + X(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + (i ? 'end' : 'start') + '" font-size="11" fill="var(--muted)">' + esc(dateTxt(s[i].d)) + '</text>';
+      }).join('') + '</svg>';
+    return '<div class="hist-card"><h3>' + L('ההערכה שלך לאורך זמן') + '</h3><div dir="ltr">' + svg + '</div>' +
+      '<p class="small muted">' + L('השינוי יכול לנבוע גם מפרטים שהוספת או שינית, או מעדכון של המחשבון, ולא רק משינוי בהרגלים. ההיסטוריה נשמרת רק במכשיר הזה.') + '</p></div>';
+  }
+  // תזכורת: קובץ יומן (ics) שנוצר בדפדפן. יש בו רק תאריך, כותרת וקישור לאתר, בלי שום נתון שהוזן.
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function reminderICS(days) {
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var ymd = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); };
+    var now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days), end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+    var url = new URL(SiteURL('calc'), location.href).href;
+    var stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    var title = L('אופק: לבדוק שוב את ההערכה'), desc = L('עברו שלושה חודשים. אפשר למלא שוב את המחשבון ולראות מה השתנה:') + ' ' + url;
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//myyearsleft.com//Ofek//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:' + stamp + '-' + Math.random().toString(36).slice(2, 10) + '@myyearsleft.com', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + ymd(start), 'DTEND;VALUE=DATE:' + ymd(end), 'SUMMARY:' + icsText(title), 'DESCRIPTION:' + icsText(desc), 'URL:' + url,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(title), 'TRIGGER;RELATED=START:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  }
+  function wireReminder() {
+    var b = document.getElementById('remind'); if (!b) return;
+    b.onclick = function () {
+      var blob = new Blob([reminderICS(90)], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'myyearsleft-reminder.ics'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      var st = document.getElementById('sharestat');
+      if (st) st.textContent = L('נוצר קובץ יומן. פתחו אותו כדי להוסיף את התזכורת. יש בו רק תאריך וקישור, בלי הנתונים שלך.');
+    };
+  }
+
   function wireShare(inp, r) {
     var btn = document.getElementById('share'); if (!btn) return;
     btn.onclick = function () {
@@ -1837,12 +1907,14 @@
     function pos(a) { return ((a - lo) / (hi - lo) * 100).toFixed(2); }
     var marks = [{ k: 'avg', v: avg, t: L('ממוצע') }, { k: 'you', v: p.expectedAge, t: L('התוצאה שלך') }];
     if (pot !== null) marks.push({ k: 'pot', v: pot, t: L('עם שינויים') });
-    var last = {}, placed = [];
+    // הרווח המינימלי בין תוויות באותה שורה, לפי רוחב הציר בפיקסלים (תווית רחבה בכ-80 פיקסלים). 25.12.2026: תוויות נדרסו כשהערכים קרובים.
+    var axisW = Math.max(240, (app.clientWidth || 600) - 100), minGap = 88 / axisW;
+    var last = {}, placed = [], maxRow = 0;
     marks.slice().sort(function (a, b) { return a.v - b.v; }).forEach(function (m) {
-      var row = 0; while (last[row] !== undefined && (m.v - last[row]) / (hi - lo) < (window.innerWidth < 520 ? 0.36 : 0.17)) row++;
-      last[row] = m.v; placed.push({ m: m, row: row });
+      var row = 0; while (last[row] !== undefined && (m.v - last[row]) / (hi - lo) < minGap) row++;
+      last[row] = m.v; placed.push({ m: m, row: row }); if (row > maxRow) maxRow = row;
     });
-    var s = '<div class="hs" dir="ltr" role="img" aria-label="' + esc(L('ממוצע') + ' ' + fmt(avg) + ', ' + L('התוצאה שלך') + ' ' + fmt(p.expectedAge) + (pot !== null ? ', ' + L('עם שינויים') + ' ' + fmt(pot) : '')) + '">' +
+    var s = '<div class="hs" dir="ltr"' + (maxRow ? ' style="height:' + (104 + (maxRow + 1) * 46) + 'px"' : '') + ' role="img" aria-label="' + esc(L('ממוצע') + ' ' + fmt(avg) + ', ' + L('התוצאה שלך') + ' ' + fmt(p.expectedAge) + (pot !== null ? ', ' + L('עם שינויים') + ' ' + fmt(pot) : '')) + '">' +
       '<div class="hs-b80" style="left:' + pos(p.p10) + '%;width:' + (pos(p.p90) - pos(p.p10)).toFixed(2) + '%"></div>' +
       '<div class="hs-b50" style="left:' + pos(p.p25) + '%;width:' + (pos(p.p75) - pos(p.p25)).toFixed(2) + '%"></div>';
     placed.forEach(function (x) {
@@ -1880,7 +1952,7 @@
     var deltaTxt = Math.abs(diff) < 0.05 ? L('זהה לממוצע של ') + who + ' (' + fmt(b.expectedAge) + ')'
       : '<b class="' + (diff > 0 ? 'pos' : 'neg') + '" dir="ltr">' + signed(diff) + L('</b> שנים לעומת הממוצע של ') + who + ' (' + fmt(b.expectedAge) + ')';
     var tips = r.contributions.filter(function (c) { return c.years < -0.3 && TIPS[c.id]; }).reverse().map(function (c) { return TIPS[c.id]; });
-    var notes = buildNotes(r), sc = scenario(inp, r);
+    var notes = buildNotes(r), sc = scenario(inp, r), hist = recordHist(inp, r);
     function pct(x) { return x < 0.005 ? L('פחות מ-1%') : Math.round(x * 100) + '%'; }
     var stats = [80, 90, 100].filter(function (t) { return t > r.age; }).map(function (t) {
       return '<div class="stat"><b>' + pct(p['reach' + t]) + L('</b><span>סיכוי להגיע לגיל ') + t + '</span></div>';
@@ -1891,9 +1963,9 @@
       '<div class="hero"><div class="muted">' + L('חצי מהאנשים עם נתונים כמו שלך חיים עד גיל שבין') + '</div><div class="big" dir="ltr">' + Math.round(p.p25) + '–' + Math.round(p.p75) + '</div>' +
       '<div class="sub">' + L('הערכה ממוצעת: ') + '<b dir="ltr">' + fmt(p.expectedAge) + '</b></div>' +
       L('<div class="sub">בממוצע, אנשים עם נתונים כמו שלך חיים עוד כ-') + Math.round(p.remaining) + L(' שנים, עד סביבות שנת ') + year + '</div>' +
-      '<div class="delta">' + deltaTxt + '</div>' +
+      '<div class="delta">' + deltaTxt + '</div>' + histLineHTML(hist, p.expectedAge) +
       (sc ? '<div class="sub" style="margin-top:6px">' + L('לפי המודל, שינויים בהרגלים יכולים להוסיף כ-') + '<b dir="ltr">' + fmt(sc.res.personal.expectedAge - p.expectedAge) + '</b>' + L(' שנים. זו הערכה סטטיסטית ולא הבטחה.') + '</div>' : '') +
-      L('<div class="sharerow"><button type="button" class="sharebtn" id="share">שיתוף התוצאה</button><span class="small muted" id="sharestat" role="status"></span></div>') + '</div>' +
+      L('<div class="sharerow"><button type="button" class="sharebtn" id="share">שיתוף התוצאה</button><button type="button" class="remindbtn" id="remind">תזכורת ביומן בעוד 3 חודשים</button><span class="small muted" id="sharestat" role="status"></span></div>') + '</div>' +
       heroScaleHTML(r, sc) + trioHTML(r, sc, who) +
       refineHTML() + '</div>' + resultTabsHTML() +
       '<div class="rc-disc">' + DISCLAIMER + '</div>' +
@@ -1921,6 +1993,7 @@
       (typeof SiteRender !== 'undefined' && SiteRender.byId && SiteRender.byId('brain') ? '<p class="small muted">' + L('רוב ההרגלים כאן, כמו לחץ דם, עישון, פעילות ובדידות, קשורים גם לסיכון לירידה קוגניטיבית.') + ' <a href="' + SiteURL('topic', 'brain') + '">' + L('למדריך: בריאות המוח') + '</a></p>' : '') +
       '</div>' +
       '<div class="rc-right">' +
+      histChartHTML(hist) +
       trendsHTML(inp, r) +
       othersHTML() +
 
@@ -1943,7 +2016,7 @@
       L('<div class="nav"><button id="back">עריכת הנתונים</button><button class="primary" id="print">הדפסה / שמירה כ-PDF</button></div></div></div></div>');
 
     wireSim(inp, r);
-    wireShare(inp, r); wireResultTabs(); wireBackup(app, function () { renderResult(); });
+    wireShare(inp, r); wireReminder(); wireResultTabs(); wireBackup(app, function () { renderResult(); });
     document.getElementById('back').onclick = function () { step = 1; render(); };
     var rf = document.getElementById('refine'); if (rf) rf.onclick = function () { setMode('full'); step = 1; render(); };
     document.getElementById('print').onclick = function () { window.print(); };

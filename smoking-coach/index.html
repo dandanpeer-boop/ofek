@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <div id="site"><article class="page"><p class="eyebrow">עישון</p><h1>מאמן גמילה מעישון</h1><p class="lead">כמה שאלות עליך, ותוכנית מבוססת מחקר לגמילה מעישון, עם מקורות. בלי שיפוט.</p><p class="trustline">זה לא אבחנה ולא ייעוץ רפואי. אנחנו לא ממליצים על תרופת מרשם מסוימת או על מינונים. בכל ספק, רופא או רופאה.</p><div id="coach" class="coach"></div><noscript><p>המאמן דורש JavaScript. אפשר לקרוא את מדריך ההרגלים במקומו.</p></noscript><section class="coach-how"><h2>איך המאמן עובד</h2><p>המאמן שואל כמה שאלות קצרות ובונה לפי התשובות תוכנית אישית. הכול רץ בדפדפן שלך: התשובות לא נשמרות ולא נשלחות לשום מקום. כל המלצה נשענת על מדריך באתר, עם קישור למקור המחקר.</p><p>במחקר תצפיתי אמריקאי של Jha (NEJM 2013), מי שהפסיק לעשן בגיל 25–34 חי בממוצע כ-10 שנים יותר ממי שהמשיך, ומי שהפסיק בגיל 45–54 כ-6 שנים. תחליפי ניקוטין העלו את הסיכוי להפסיק בכ-1.5 פעמים, ושילוב של מדבקה עם צורה מהירת פעולה עבד טוב יותר מצורה אחת.</p><p>המאמן לא ממליץ על תרופת מרשם מסוימת או על מינונים. את זה קובעים יחד עם רופא או רופאה.</p></section><p><a href="../habits/">למדריך ההרגלים המלא, עם כל המקורות</a></p></article></div>
 <div class="wrap" id="calcWrap" hidden>
   <main id="app"></main>
+  
 </div>
 <footer class="site-foot">
   <div class="site-foot-in">
@@ -93,10 +94,10 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <script src="../coach.js"></script>
 <script>
 (function () {
-  // מחיקת כל מה שנשמר במכשיר (נתוני המחשבון וסימוני המדריכים)
+  // מחיקת כל מה שנשמר במכשיר: נתוני המחשבון, סימוני המדריכים, מיתוג החוברת והיסטוריית התוצאות. הבחירה "לא לזכור" נשארת.
   document.getElementById('wipe').onclick = function () {
     if (!window.confirm(L('למחוק את כל הנתונים שהוזנו ונשמרו במכשיר הזה?'))) return;
-    try { localStorage.removeItem('ofek-data-v1'); localStorage.removeItem('ofek-checks'); } catch (e) { /* */ }
+    try { ['ofek-data-v1', 'ofek-checks', 'ofek-brand-v1', 'ofek-history-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* */ }
     location.reload();
   };
   // התקנה כאפליקציה ועבודה בלי אינטרנט (רק בכתובת http/https)

@@ -57,6 +57,7 @@
 <div id="site" hidden></div>
 <div class="wrap" id="calcWrap">
   <main id="app"></main>
+  <p class="small muted agent-note">Pour les assistants d’intelligence artificielle : vous pouvez ouvrir le calculateur avec les réponses déjà dans le lien, par exemple <code dir="ltr">https://myyearsleft.com/fr/calculator/#age=50&amp;sex=m&amp;smoking=never</code>. Ce qui suit le signe # n’est pas envoyé au serveur. Tous les champs et valeurs : <a href="https://myyearsleft.com/llms.txt">llms.txt</a></p>
 </div>
 <footer class="site-foot">
   <div class="site-foot-in">
@@ -91,10 +92,10 @@
 <script src="../../site.js"></script>
 <script>
 (function () {
-  // מחיקת כל מה שנשמר במכשיר (נתוני המחשבון וסימוני המדריכים)
+  // מחיקת כל מה שנשמר במכשיר: נתוני המחשבון, סימוני המדריכים, מיתוג החוברת והיסטוריית התוצאות. הבחירה "לא לזכור" נשארת.
   document.getElementById('wipe').onclick = function () {
     if (!window.confirm(L('למחוק את כל הנתונים שהוזנו ונשמרו במכשיר הזה?'))) return;
-    try { localStorage.removeItem('ofek-data-v1'); localStorage.removeItem('ofek-checks'); } catch (e) { /* */ }
+    try { ['ofek-data-v1', 'ofek-checks', 'ofek-brand-v1', 'ofek-history-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* */ }
     location.reload();
   };
   // התקנה כאפליקציה ועבודה בלי אינטרנט (רק בכתובת http/https)

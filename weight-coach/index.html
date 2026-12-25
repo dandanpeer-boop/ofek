@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <div id="site"><article class="page"><p class="eyebrow">משקל</p><h1>מאמן משקל ותזונה</h1><p class="lead">כמה שאלות עליך, ותוכנית מבוססת מחקר לתזונה ולירידה מתונה במשקל, עם מקורות. בלי שיפוט ובלי הבטחות.</p><p class="trustline">זה לא אבחנה ולא ייעוץ רפואי או תזונתי. אנחנו לא נותנים יעדי קלוריות, תרופות או מינונים. בכל ספק, רופא או דיאטן.</p><div id="coach" class="coach"></div><noscript><p>המאמן דורש JavaScript. אפשר לקרוא את מדריך המשקל במקומו.</p></noscript><section class="coach-how"><h2>איך המאמן עובד</h2><p>המאמן שואל כמה שאלות קצרות ובונה לפי התשובות תוכנית אישית. הכול רץ בדפדפן שלך: התשובות לא נשמרות ולא נשלחות לשום מקום. כל המלצה נשענת על מדריך באתר, עם קישור למקור המחקר.</p><p>לפי איחוד של 239 מחקרי עוקבה ביותר מ-10 מיליון איש (Global BMI Mortality Collaboration, Lancet 2016), BMI בטווח 18.5–25 נקשר לסיכון הנמוך ביותר למות, והסיכון עולה בהשמנה.</p><p>המאמן לא נותן יעדי קלוריות, תרופות או מינונים, ולא מבטיח תוצאה. התוכנית מתמקדת בשינויים קטנים ובירידה מתונה.</p></section><p><a href="../weight/">למדריך המשקל המלא, עם כל המקורות</a></p></article></div>
 <div class="wrap" id="calcWrap" hidden>
   <main id="app"></main>
+  
 </div>
 <footer class="site-foot">
   <div class="site-foot-in">
@@ -93,10 +94,10 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <script src="../coach.js"></script>
 <script>
 (function () {
-  // מחיקת כל מה שנשמר במכשיר (נתוני המחשבון וסימוני המדריכים)
+  // מחיקת כל מה שנשמר במכשיר: נתוני המחשבון, סימוני המדריכים, מיתוג החוברת והיסטוריית התוצאות. הבחירה "לא לזכור" נשארת.
   document.getElementById('wipe').onclick = function () {
     if (!window.confirm(L('למחוק את כל הנתונים שהוזנו ונשמרו במכשיר הזה?'))) return;
-    try { localStorage.removeItem('ofek-data-v1'); localStorage.removeItem('ofek-checks'); } catch (e) { /* */ }
+    try { ['ofek-data-v1', 'ofek-checks', 'ofek-brand-v1', 'ofek-history-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* */ }
     location.reload();
   };
   // התקנה כאפליקציה ועבודה בלי אינטרנט (רק בכתובת http/https)

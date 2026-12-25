@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <div id="site"><article class="page"><p class="eyebrow">Smoking</p><h1>Smoking-cessation coach</h1><p class="lead">A few questions about you, and a research-based plan for quitting smoking, with sources. No judgment.</p><p class="trustline">This is not a diagnosis or medical advice. We do not recommend a specific prescription drug or doses. When in doubt, ask a doctor.</p><div id="coach" class="coach"></div><noscript><p>The coach requires JavaScript. You can read the habits guide instead.</p></noscript><section class="coach-how"><h2>How the coach works</h2><p>The coach asks a few short questions and builds a personal plan from your answers. Everything runs in your browser: the answers are not saved and are not sent anywhere. Every recommendation rests on a guide on the site, with a link to the research source.</p><p>In an American observational study by Jha (NEJM 2013), those who quit smoking at age 25–34 lived on average about 10 years longer than those who kept smoking, and those who quit at age 45–54 about 6 years. Nicotine replacement raised the chance of quitting by about 1.5 times, and combining a patch with a fast-acting form worked better than one form.</p><p>The coach does not recommend a particular prescription drug or doses. That is decided together with a doctor.</p></section><p><a href="../../en/habits/">To the full habits guide, with all the sources</a></p></article></div>
 <div class="wrap" id="calcWrap" hidden>
   <main id="app"></main>
+  
 </div>
 <footer class="site-foot">
   <div class="site-foot-in">
@@ -94,10 +95,10 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <script src="../../coach.js"></script>
 <script>
 (function () {
-  // מחיקת כל מה שנשמר במכשיר (נתוני המחשבון וסימוני המדריכים)
+  // מחיקת כל מה שנשמר במכשיר: נתוני המחשבון, סימוני המדריכים, מיתוג החוברת והיסטוריית התוצאות. הבחירה "לא לזכור" נשארת.
   document.getElementById('wipe').onclick = function () {
     if (!window.confirm(L('למחוק את כל הנתונים שהוזנו ונשמרו במכשיר הזה?'))) return;
-    try { localStorage.removeItem('ofek-data-v1'); localStorage.removeItem('ofek-checks'); } catch (e) { /* */ }
+    try { ['ofek-data-v1', 'ofek-checks', 'ofek-brand-v1', 'ofek-history-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* */ }
     location.reload();
   };
   // התקנה כאפליקציה ועבודה בלי אינטרנט (רק בכתובת http/https)

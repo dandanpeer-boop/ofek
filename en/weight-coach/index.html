@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <div id="site"><article class="page"><p class="eyebrow">Weight</p><h1>Weight and nutrition coach</h1><p class="lead">A few questions about you, and a research-based plan for nutrition and moderate weight loss, with sources. No judgment and no promises.</p><p class="trustline">This is not a diagnosis or medical or nutritional advice. We do not give calorie targets, medications or doses. When in doubt, ask a doctor or dietitian.</p><div id="coach" class="coach"></div><noscript><p>The coach requires JavaScript. You can read the weight guide instead.</p></noscript><section class="coach-how"><h2>How the coach works</h2><p>The coach asks a few short questions and builds a personal plan from your answers. Everything runs in your browser: the answers are not saved and are not sent anywhere. Every recommendation rests on a guide on the site, with a link to the research source.</p><p>According to a pooling of 239 cohort studies with more than 10 million people (Global BMI Mortality Collaboration, Lancet 2016), a BMI in the range 18.5–25 was linked to the lowest risk of dying, and the risk rises with obesity.</p><p>The coach does not give calorie targets, drugs or doses, and does not promise a result. The plan focuses on small changes and moderate weight loss.</p></section><p><a href="../../en/weight/">To the full weight guide, with all the sources</a></p></article></div>
 <div class="wrap" id="calcWrap" hidden>
   <main id="app"></main>
+  
 </div>
 <footer class="site-foot">
   <div class="site-foot-in">
@@ -94,10 +95,10 @@ document.addEventListener('DOMContentLoaded',function(){if(get()===null)bar();va
 <script src="../../coach.js"></script>
 <script>
 (function () {
-  // מחיקת כל מה שנשמר במכשיר (נתוני המחשבון וסימוני המדריכים)
+  // מחיקת כל מה שנשמר במכשיר: נתוני המחשבון, סימוני המדריכים, מיתוג החוברת והיסטוריית התוצאות. הבחירה "לא לזכור" נשארת.
   document.getElementById('wipe').onclick = function () {
     if (!window.confirm(L('למחוק את כל הנתונים שהוזנו ונשמרו במכשיר הזה?'))) return;
-    try { localStorage.removeItem('ofek-data-v1'); localStorage.removeItem('ofek-checks'); } catch (e) { /* */ }
+    try { ['ofek-data-v1', 'ofek-checks', 'ofek-brand-v1', 'ofek-history-v1'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* */ }
     location.reload();
   };
   // התקנה כאפליקציה ועבודה בלי אינטרנט (רק בכתובת http/https)
